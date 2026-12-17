@@ -68,10 +68,15 @@ import Base from '../layouts/Base.astro';
       b.style.color = on ? '#FAF7F0' : '#1F2219';
     });
     let n = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     cards.forEach((c) => {
       const show = f === 'all' || c.dataset.group === f;
       c.style.display = show ? '' : 'none';
-      if (show) n++;
+      c.classList.remove('pop');
+      if (show) {
+        if (!still) { c.classList.remove('rv'); void c.offsetWidth; c.style.animationDelay = Math.min(n, 7) * 40 + 'ms'; c.classList.add('pop'); }
+        n++;
+      }
     });
     if (count) count.textContent = n;
   }));

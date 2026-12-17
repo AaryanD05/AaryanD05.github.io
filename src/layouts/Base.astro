@@ -59,5 +59,38 @@ const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96
         </div>
       )}
     </div>
+    <script is:inline>
+    (() => {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) {
+        document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+        return;
+      }
+      if (!('IntersectionObserver' in window)) return;
+      const blocky = '.card, .tile, figure, .ph, a';
+      const targets = [];
+      document.querySelectorAll('section > *, #contact').forEach((el) => {
+        if (el.closest('.r') || el.querySelector('.r') || el.closest('.rv-skip') || targets.includes(el)) return;
+        const kids = [...el.children];
+        if (kids.length > 1 && kids.every((k) => k.matches(blocky))) kids.forEach((k) => targets.push(k));
+        else targets.push(el);
+      });
+      const fold = innerHeight * 0.92;
+      const io = new IntersectionObserver((entries) => {
+        let n = 0;
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.style.setProperty('--d', Math.min(n++, 5) * 70 + 'ms');
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      targets.forEach((el) => {
+        if (el.getBoundingClientRect().top < fold) return;   // already on screen at load: leave it alone
+        el.classList.add('rv');
+        io.observe(el);
+      });
+    })();
+    </script>
   </body>
 </html>
