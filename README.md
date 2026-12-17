@@ -33,7 +33,7 @@ Each case study page sets its own accent colour through `Base`. To add a project
 
 - CV: `public/Aaryan_Dwivedi_CV.pdf`. To update it, export a new PDF from Canva and replace this file (same name).
 - Capsule screenshots: the featured homepage tile and the case study use placeholders.
-- SimHUD: the portrait video and the G29 stand render.
+- SimHUD: the G29 stand render.
 - Coil: the HTML mechanism simulation.
 - Latent: three phone screenshots.
 
