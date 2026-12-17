@@ -8,7 +8,7 @@ interface Props {
   description?: string;
   accent?: string;          // hover/focus colour for this page
   width?: number;           // max content width
-  current?: 'home' | 'projects';
+  current?: 'home' | 'projects' | 'about';
   extraFonts?: string;      // extra Google Fonts families for one page
   footer?: boolean;
 }
@@ -32,6 +32,17 @@ const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="aaryan. I design and prototype objects. Product design student at DIDI." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FAF7F0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} />
