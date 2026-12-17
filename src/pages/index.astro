@@ -7,7 +7,7 @@ import { site } from '../data/site';
 
 <section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; padding: 96px 0 72px">
 <div style="flex: 3 1 560px">
-<h1 class="r d1" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(46px, 6.6vw, 86px); line-height: 1.02; letter-spacing: -2.5px">I design and prototype<br><span id="word-pill" style="display: inline-block; vertical-align: bottom; height: 1.08em; overflow: hidden; padding: 0 0.18em; border-radius: 0.22em; background: #D4E4CB; transition: background .6s ease"><span id="word-track" style="display: flex; flex-direction: column; transform: translateY(0em); transition: transform .7s cubic-bezier(.7,0,.2,1)"><span style="height: 1.08em; line-height: 1.08em" data-bg="#D4E4CB">apps.</span><span style="height: 1.08em; line-height: 1.08em" data-bg="#F5D9C4">tools.</span><span style="height: 1.08em; line-height: 1.08em" data-bg="#CFE0F0">dashboards.</span><span style="height: 1.08em; line-height: 1.08em" data-bg="#F3E6B8">objects.</span></span></span></h1>
+<h1 class="r d1" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(46px, 6.6vw, 86px); line-height: 1.02; letter-spacing: -2.5px">I design and prototype<br><span id="word-pill" style="display: inline-block; vertical-align: bottom; height: 1.08em; overflow: hidden; padding: 0 0.18em; border-radius: 0.22em; background: #D4E4CB; transition: background .6s ease, width .7s cubic-bezier(.7,0,.2,1)"><span id="word-track" style="display: flex; flex-direction: column; transform: translateY(0em); transition: transform .7s cubic-bezier(.7,0,.2,1)"><span style="height: 1.08em; line-height: 1.08em" data-bg="#D4E4CB">apps.</span><span style="height: 1.08em; line-height: 1.08em" data-bg="#F5D9C4">tools.</span><span style="height: 1.08em; line-height: 1.08em" data-bg="#CFE0F0">dashboards.</span><span style="height: 1.08em; line-height: 1.08em" data-bg="#F3E6B8">objects.</span></span></span></h1>
 <p class="r d2" style="margin: 32px 0 0; font-size: 19px; line-height: 1.6; color: #4A4E43; max-width: 560px">Aaryan Dwivedi, product design student at DIDI with a maths background from Waterloo. I work across hardware and software, and use AI tools to get from a sketch to a working prototype fast.</p>
 </div>
 <div class="r d3" style="flex: 1 1 280px; background: #FFFFFF; border: 1px solid #ECE6DA; border-radius: 22px; padding: 24px">
@@ -68,7 +68,7 @@ import { site } from '../data/site';
 
 <section id="about" style="display: flex; flex-wrap: wrap; gap: 48px; padding: 100px 0 40px">
 <h2 style="flex: 1 1 300px; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1.5px; line-height: 1.05">Design, built on<br>logic.</h2>
-<p style="flex: 2 1 460px; margin: 0; font-size: 18px; line-height: 1.7; color: #4A4E43">I'm a designer with a grounding in mathematics and computational logic from Waterloo. That background shapes how I design: I like clear constraints, I reason through a problem before I sketch it, and I test ideas by building them. I lean towards products that respect people's attention and keep their data where it belongs.<br><br>Outside the studio I volunteered at DIDI Design Week, building installations and pairing guest designers with student teams, and before that I led my school's photography club.</p>
+<p style="flex: 2 1 460px; margin: 0; font-size: 18px; line-height: 1.7; color: #4A4E43">I'm a designer with a grounding in mathematics and computational logic from Waterloo. That background shapes how I design: I like clear constraints, I reason through a problem before I sketch it, and I test ideas by building them. I lean towards products that respect people's attention and keep their data where it belongs.</p>
 </section>
 
 <footer id="contact" style="margin: 80px 0 40px; padding: 56px; border-radius: 34px; background: #1F2219; color: #FAF7F0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
@@ -85,13 +85,33 @@ import { site } from '../data/site';
   const track = document.getElementById('word-track');
   if (!pill || !track) return;
   const words = [...track.children];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // fit the pill to the word on show, so "apps." doesn't sit in a pill sized for "dashboards."
+  const textW = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  const pad = () => parseFloat(getComputedStyle(pill).fontSize) * 0.36;
+  const fit = (k) => { pill.style.width = Math.ceil(textW(words[k]) + pad()) + 'px'; };
   let i = 0;
-  setInterval(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    i = (i + 1) % words.length;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit(i)); else fit(i);
+  addEventListener('resize', () => fit(i));
+  if (still) return;
+  // a copy of the first word sits at the end, so the loop scrolls forward and then snaps back unseen
+  const ease = track.style.transition;
+  const loop = words[0].cloneNode(true); loop.setAttribute('aria-hidden', 'true'); track.appendChild(loop);
+  const go = () => {
+    i++;
     track.style.transform = `translateY(-${i * 1.08}em)`;
-    pill.style.background = words[i].dataset.bg;
-  }, 2600);
+    const k = i % words.length;
+    pill.style.background = words[k].dataset.bg;
+    fit(k);
+    if (i === words.length) {
+      setTimeout(() => {
+        track.style.transition = 'none'; track.style.transform = 'translateY(0)'; i = 0;
+        void track.offsetWidth; track.style.transition = ease;
+      }, 750);
+    }
+  };
+  let t = setInterval(go, 2600);
+  document.addEventListener('visibilitychange', () => { clearInterval(t); if (!document.hidden) t = setInterval(go, 2600); });
 })();
 </script>
 </Base>
