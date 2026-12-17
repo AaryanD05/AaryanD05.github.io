@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+---
+<footer class="site-footer">
+  <span>© {new Date().getFullYear()} Aaryan Dwivedi</span>
+  <nav aria-label="Contact">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.linkedin}>LinkedIn</a>
+    <a href={site.cv}>CV (PDF)</a>
+  </nav>
+</footer>

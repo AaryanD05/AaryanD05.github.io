@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." accent="#5B4B92" current="projects" extraFonts="family=EB+Garamond:wght@400;500&family=Manrope:wght@400;600">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) 24px; box-sizing: border-box">
+
+<section style="padding: 56px 0 40px">
+<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
+<p class="r d1" style="margin: 36px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #5B4B92">android app / 2026 / solo</p>
+<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(56px, 9vw, 120px); letter-spacing: -4px; line-height: 0.95">Latent</h1>
+<p class="r d2" style="margin: 24px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #46404F; max-width: 800px">A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps.</p>
+</section>
+
+<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #E2DAF2">
+<div data-picture-slot style="flex: 0 1 240px; aspect-ratio: 9 / 19; border-radius: 30px; background: #FAF5EE; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5B4B92">Onboarding</div>
+<div data-picture-slot style="flex: 0 1 240px; aspect-ratio: 9 / 19; border-radius: 30px; background: #FAF5EE; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5B4B92">Browsing a page</div>
+<div data-picture-slot style="flex: 0 1 240px; aspect-ratio: 9 / 19; border-radius: 30px; background: #FAF5EE; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #5B4B92">Blocked screen</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
+<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">role</div>Solo: PRD, UX, visual design and the build, AI-assisted</div>
+<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">platform</div>Android</div>
+<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">built with</div>React Native, TypeScript, WebView, a small Kotlin module</div>
+<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">status</div>v1.0 stable, then a v1.1 polish release (March 2026)</div>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
+<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / the problem</p>
+<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
+<p style="margin: 0; font-size: 19px">Tools for cutting down social media rely on willpower at the exact moment you have the least of it. App blockers get toggled off, screen time warnings get dismissed, and the web versions of every feed are one browser tab away.</p>
+<div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #E2DAF2; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">There's no browser that's limited by default, where the limit can't be undone in the same impulsive moment you want to break it.</div>
+</div>
+</section>
+
+<section style="padding: 88px 0 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
+<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / the idea</p>
+<div style="flex: 3 1 560px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">The limitation is the product</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">You set Latent as your default browser once. After that it's invisible: tap a link in a message or an email and it opens normally. Tap one to a site you've blocked, and you get a quiet screen instead. With no address bar, there's no way to go looking.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
+<div class="card" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px">Invisible by default</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">It shouldn't feel like a tool you're using. It should feel like nothing, until a link is tapped.</p></div>
+<div class="card" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px">Structural, not willpower</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The limit lives in the architecture, not in a reminder or a warning. Blocked means blocked.</p></div>
+<div class="card" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px">Calm when it surfaces</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The block screen is quiet and non-judgemental. No red, no alarm, just one line.</p></div>
+</div>
+<div style="margin-top: 32px; padding: 32px 36px; border-radius: 26px; background: #1F2219; color: #FAF7F0">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #C9B8EE">left out on purpose</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px">
+<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Address bar</span>
+<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Search</span>
+<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Extensions</span>
+<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Usage stats</span>
+<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Notifications</span>
+<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Social features</span>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: #C9C5BA">Each one is a way back in. The options menu holds three things, blocklist, find on page and share, and the PRD says it shouldn't grow without a strong reason.</p>
+</div>
+</section>
+
+<section style="padding: 88px 0 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
+<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / friction</p>
+<div style="flex: 3 1 560px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Getting the friction right</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Unblocking a site has to be possible, but never impulsive. Not a password, just time. It took three tries to get the interaction right.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
+<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">try 1 / tap and wait</p><p style="margin: 10px 0 0; font-weight: 600; font-size: 17px">A tap started a 4-second countdown</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The label said "Hold ×" but the gesture was a tap. The mismatch made it confusing.</p></div>
+<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">try 2 / short hold</p><p style="margin: 10px 0 0; font-weight: 600; font-size: 17px">An 800 ms long-press</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Honest about the gesture, and it cut about 60 lines of timer logic. But it was easy to trigger by accident.</p></div>
+<div class="card" style="padding: 26px; border-radius: 22px; background: #E2DAF2"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B4B92">try 3 / shipped</p><p style="margin: 10px 0 0; font-weight: 600; font-size: 17px">A 4-second hold you can feel</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #46404F">A light buzz at one, two and three seconds, then a strong one when the site comes off the list.</p>
+<div aria-hidden="true" style="margin-top: 18px; height: 8px; border-radius: 4px; background: #CDC0E8; overflow: hidden"><div class="holdbar" style="height: 100%; width: 60%; background: #5B4B92; border-radius: 4px"></div></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 40px">
+<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">onboarding</p>
+<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">Becoming the default browser is the one step everything depends on. v1.0 sent people into Android Settings to dig for it. v1.1 shows the system's own "set as default" dialog on Android 10 and up, and only falls back to Settings on older phones.</p>
+</div>
+</section>
+
+<section style="padding: 88px 0 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
+<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / visual design</p>
+<div style="flex: 3 1 560px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Sahara: warm minimalism</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">A small design system I wrote for the app. Warm linen instead of cold white, an editorial serif against a geometric sans, and whitespace as the main tool. Even the greys lean warm.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px">
+<div style="flex: 2 1 420px; padding: 48px 40px; border-radius: 24px; background: #FAF5EE; border: 1px solid #E5DDD2; display: flex; flex-direction: column; justify-content: center; min-height: 280px">
+<p style="margin: 0; font-family: 'EB Garamond', serif; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; color: #3A302A">You blocked<br>this one.</p>
+<p style="margin: 20px 0 0; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; color: #C2652A">← Go back</p>
+<p style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">the block screen's copy, set in Sahara. It fades in over 800 ms after a 200 ms pause: 300 ms felt like a snap.</p>
+</div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; min-height: 70px; padding: 16px 18px; border-radius: 18px; background: #C2652A; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 600; font-size: 15px">Burnt sienna</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">#C2652A</span></div>
+<div style="flex: 1; min-height: 70px; padding: 16px 18px; border-radius: 18px; background: #FAF5EE; border: 1px solid #E5DDD2; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 600; font-size: 15px">Warm linen</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">#FAF5EE</span></div>
+<div style="flex: 1; min-height: 70px; padding: 16px 18px; border-radius: 18px; background: #8C3C3C; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 600; font-size: 15px">Dusty rose</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">#8C3C3C</span></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 88px 0 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
+<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / speed</p>
+<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">A browser that only exists when you tap a link has to open instantly, or the delay becomes its own kind of friction. Startup reads run in parallel before the interface loads, the window background matches the app so there's no white flash, and background tabs unload to keep memory down.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-top: 32px">
+<div style="padding: 22px; border-radius: 20px; background: #E2DAF2"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">~150 ms</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #46404F">cold start in the release build</p></div>
+<div style="padding: 22px; border-radius: 20px; background: #E2DAF2"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">3</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #46404F">web views kept alive at most</p></div>
+<div style="padding: 22px; border-radius: 20px; background: #E2DAF2"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">0</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #46404F">servers: the blocklist and history stay on the phone</p></div>
+</div>
+</section>
+
+<section style="padding: 88px 0 0">
+<p style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / what I learned</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
+<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Removing is a feature</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Writing down what Latent would never have kept the scope honest.</p></div>
+<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Labels have to match gestures</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">"Hold" on a tap broke trust in the whole blocklist screen.</p></div>
+<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Friction needs feedback</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">A long hold feels broken without haptics. With them, it feels deliberate.</p></div>
+</div>
+</section>
+
+<a href="/work/restride/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #F5D9C4; text-decoration: none">
+<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4A26">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">Restride</p></div>
+<span class="go" style="font-size: 36px">→</span>
+</a>
+
+</div>
+</Base>
