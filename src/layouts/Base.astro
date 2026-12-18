@@ -80,11 +80,11 @@ const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96
         let n = 0;
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.style.setProperty('--d', Math.min(n++, 5) * 70 + 'ms');
+          e.target.style.setProperty('--d', Math.min(n++, 4) * 50 + 'ms');
           e.target.classList.add('in');
           io.unobserve(e.target);
         });
-      }, { rootMargin: '0px 0px -8% 0px' });
+      }, { rootMargin: '0px 0px 12% 0px' });
       targets.forEach((el) => {
         if (el.getBoundingClientRect().top < fold) return;   // already on screen at load: leave it alone
         el.classList.add('rv');
