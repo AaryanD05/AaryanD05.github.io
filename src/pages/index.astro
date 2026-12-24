@@ -126,7 +126,7 @@ const work = [
   .list { list-style: none; margin-top: 24px; }
   .list a { display: grid; grid-template-columns: 72px 1fr; gap: 0 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; }
   .list .th { grid-row: 1 / 3; width: 72px; height: 72px; background: #fff; border-radius: 6px; overflow: hidden; } .list img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .list img[src^="/bench"] { object-fit: contain; object-position: center; padding: 6px; }
+  .list img[src*="bench/"] { object-fit: contain; object-position: center; padding: 6px; }
   .list .disp { font-size: clamp(21px, 3.4vw, 42px); align-self: end; transition: font-variation-settings .25s; } .list .ln { align-self: start; color: var(--muted); line-height: 1.35; } .list .yr { display: none; }
   .list a:hover .disp { font-variation-settings: 'wdth' 140; }
   @media (min-width: 800px) { .list a { grid-template-columns: 72px 5fr 5fr 100px; gap: 28px; } .list .th { grid-row: auto; } .list .disp, .list .ln { align-self: center; } .list .yr { display: block; text-align: right; color: var(--muted); } }
