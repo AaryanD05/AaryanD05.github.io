@@ -27,24 +27,24 @@ import Base from '../../layouts/Base.astro';
 <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / overview</p>
 <div style="flex: 3 1 560px; font-size: 19px; line-height: 1.7; color: #34382F">
-<p style="margin: 0">Capsule is an Android app I designed and built on my own. You capture text, voice, photos and files in seconds, and on-device AI makes all of it searchable by meaning. No account, no cloud, no third-party servers.</p>
-<p style="margin: 20px 0 0">It started as a notes app, went to testers through Google Play, and turned into a journal once testing showed what was missing.</p>
+<p style="margin: 0">Capture text, voice, photos and files in seconds, and on-device AI makes them searchable by meaning. No account, no cloud.</p>
+<p style="margin: 20px 0 0">It started as a notes app and became a journal once testing showed what was missing.</p>
 </div>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / the problem</p>
 <div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<p style="margin: 0">Note apps give you a tool but no reason to use it. Their best features, fast capture and search by meaning, only pay off if you use them often, and search only helps when you already think to search. Most of them also sync your personal writing to someone's cloud by default.</p>
-<div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #D4E4CB; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">People who want to record their days need an app that gives them a daily reason to capture, files each capture for them, and brings things back when they matter, without sending any of it to third-party servers.</div>
+<p style="margin: 0">Note apps give you a tool but no reason to use it. Fast capture and good search only pay off if you come back often, and most sync your personal writing to a cloud by default.</p>
+<div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #D4E4CB; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">People need a daily reason to capture, an app that does the filing, and things brought back when they matter, all without third-party servers.</div>
 </div>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / where it started</p>
 <div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<p style="margin: 0">Capsule grew out of a university project about an always-listening capture device. I dropped passive recording quickly: it's too invasive for something this personal. Capture had to be a choice, so the job became making that choice as fast as possible.</p>
-<p style="margin: 20px 0 0">I used mymind as research. It proved search by meaning beats folders, but it's cloud-based, paid and built for visual inspiration. I wanted the opposite: free, on the phone, and built for the practical things people lose, like backup codes and travel documents.</p>
+<p style="margin: 0">It grew out of a university project about an always-listening device. That was too invasive for something this personal, so capture became a choice, and the job was making it fast.</p>
+<p style="margin: 20px 0 0">mymind proved search by meaning beats folders, but it's cloud-based, paid and built for visual inspiration. I wanted free, on the phone, and built for things people lose, like backup codes and travel documents.</p>
 </div>
 </section>
 
@@ -53,14 +53,14 @@ import Base from '../../layouts/Base.astro';
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / version one</p>
 <div style="flex: 3 1 560px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Dump and retrieve</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">One rule: you never organise anything. No folders, no tags. You dump a thought, a voice note, a screenshot or a file, and the app does the retrieving. Everything runs on the device, and each piece came with its own tradeoff.</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">One rule: you never organise anything. No folders, no tags. Everything runs on the device, and each piece came with a tradeoff.</p>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 36px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #2F5D3A">voice</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The phone's own speech recogniser when it has one, Vosk when it doesn't. The 1 GB accurate model is opt-in, not forced on everyone.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4A26">images</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">ML Kit reads text inside screenshots and photos on the device, which is what makes them findable.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #305A85">search</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Notes become embeddings, so "passport stuff" finds a note that never says passport. Long notes are chunked so buried details still surface.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B4B92">storage</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">A block-based note model in Room, so one note holds text, voice, images and files. No account, no sync, a 14-day trash.</p></div>
+<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #2F5D3A">voice</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The phone's own speech recogniser, or Vosk if it has none. The 1 GB accurate model is opt-in.</p></div>
+<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4A26">images</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">ML Kit reads the text inside screenshots and photos.</p></div>
+<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #305A85">search</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">"Passport stuff" finds a note that never says passport, and long notes are chunked so buried details surface.</p></div>
+<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B4B92">storage</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">One note holds text, voice, images and files. No sync, a 14-day trash.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #E9EFE4">
 <img src="/images/capsule-v1-feed.png" alt="Capsule v1 home: notes as cards in a two-column grid, with search and type filters above" width="720" height="1600" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
@@ -74,7 +74,7 @@ import Base from '../../layouts/Base.astro';
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / testing</p>
 <div style="flex: 3 1 560px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">What testers told me</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">I took it through Google Play's release process, from signed bundles to the closed testing track, and tested with friends and family. Four things kept coming back.</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">I ran a closed test on Google Play with friends and family. Four things kept coming back.</p>
 </div>
 </div>
 <div style="margin-top: 32px; overflow-x: auto">
@@ -124,12 +124,12 @@ import Base from '../../layouts/Base.astro';
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">07 / the redesign</p>
 <div style="flex: 3 1 560px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Designing around the day</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">The app now has two places. Capture and search work from both, and a note with dates shows up on Today while those dates are on, so the two connect without the user linking anything.</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">The app now has two places, and a note with dates shows up on Today while those dates are on.</p>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div style="padding: 28px; border-radius: 24px; background: #D4E4CB"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.8px">Days</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #34402F">A journal of quick, timestamped moments. Every capture lands under today with no title to fill in.</p></div>
-<div style="padding: 28px; border-radius: 24px; background: #CFE0F0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.8px">Notes</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #36465A">Titled bundles of planned material, like a trip folder, that you can share whole.</p></div>
+<div style="padding: 28px; border-radius: 24px; background: #D4E4CB"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.8px">Days</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #34402F">Quick, timestamped moments. No title to fill in.</p></div>
+<div style="padding: 28px; border-radius: 24px; background: #CFE0F0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.8px">Notes</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #36465A">Titled bundles you can share whole, like a trip folder.</p></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #E9EFE4">
 <img src="/images/capsule-today-reflected.png" alt="Today after reflecting: the evening reflection pinned above the day's moments" width="412" height="915" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
@@ -151,26 +151,26 @@ import Base from '../../layouts/Base.astro';
 </table>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; margin-top: 40px; font-size: 15px; line-height: 1.6; color: #34382F">
-<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Capture</h3>One sheet for text, voice, photo or file. A toggle at the top picks moment or note, and moments save to today, so the common path has no decisions.</div>
-<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Close out the day</h3>After three or more moments, an evening card offers to reflect, with a calmer layout, a prompt from the day and an optional mood. "Not tonight" carries no penalty.</div>
-<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Small rules</h3>Days run 4 AM to 4 AM, so a late night still counts as today. Moments and notes convert into each other. Search shows word and meaning matches separately.</div>
+<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Capture</h3>One sheet for text, voice, photo or file. Moments save straight to today, so the common path has no decisions.</div>
+<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Close out the day</h3>After three or more moments, an evening card offers a prompt from the day and an optional mood. "Not tonight" carries no penalty.</div>
+<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Small rules</h3>Days run 4 AM to 4 AM, so a late night still counts as today. Moments and notes convert into each other.</div>
 </div>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">08 / tradeoffs</p>
 <div style="flex: 3 1 560px; display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.6; color: #34382F">
-<p style="margin: 0"><strong style="color: #1F2219">You start every capture.</strong> No always-on recording. The person decides what gets kept.</p>
+<p style="margin: 0"><strong style="color: #1F2219">You start every capture.</strong> No always-on recording.</p>
 <p style="margin: 0"><strong style="color: #1F2219">No third-party servers.</strong> My first PRD said no data leaves the phone. That stopped being true once sharing existed, so I rewrote it.</p>
-<p style="margin: 0"><strong style="color: #1F2219">No sorting at capture time.</strong> I considered splitting into Journals and Scraps, then dropped it. It's a two-folder system in disguise.</p>
-<p style="margin: 0"><strong style="color: #1F2219">AI as an extra.</strong> Meaning search runs on a small on-device model. Anything heavier stays optional, and keyword search stays alongside it.</p>
+<p style="margin: 0"><strong style="color: #1F2219">No sorting at capture time.</strong> I dropped a Journals and Scraps split: it's two folders in disguise.</p>
+<p style="margin: 0"><strong style="color: #1F2219">AI as an extra.</strong> Meaning search runs on a small on-device model, and anything heavier is optional.</p>
 </div>
 </section>
 
 <section style="padding: 88px 0 0">
 <div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
 <p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">09 / where it stands</p>
-<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">The journal version runs on my phone. Next it goes to testers through Play Console, measured against targets I set before building. These are targets, not results yet.</p>
+<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">The journal version runs on my phone, and testers get it next. These are targets, not results yet.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-top: 32px">
 <div style="padding: 22px; border-radius: 20px; background: #D4E4CB"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">0</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #34402F">decisions before a quick capture saves</p></div>

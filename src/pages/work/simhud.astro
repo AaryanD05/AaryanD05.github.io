@@ -22,19 +22,19 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 <Dock items={[['summary', 'Summary'], ['wheel', 'On the wheel'], ['glance', 'The dash'], ['heart', 'Heart rate'], ['trust', 'Accuracy'], ['fits', 'Setup'], ['next', 'Next']]} />
 <div class="wrap">
 <div class="lead"><Summary
-  problem="Real race cars put the important numbers behind the wheel. GT7 has no second screen, and its telemetry doesn't even send a running lap time or a live delta."
-  made="A dash I can read in a glance mid-corner, on a phone mounted to my wheel, with my heart rate on the same screen."
+  problem="GT7 has no second screen, and its telemetry doesn't send a running lap time or a live delta."
+  made="A dash I can read mid-corner, on a phone mounted to my wheel."
   result="It runs live with a PS4 and a Bluetooth heart rate tracker. Lap times match the game's own to one tick, 16.6 ms."
   facts={[['Role', 'Solo: product, UX and dashboard design. Built with AI assistance.'], ['Runs on', 'Any browser on the home network. Server on a PC or Raspberry Pi.'], ['Built with', 'Python (aiohttp, bleak), WebSockets, HTML, CSS, JavaScript'], ['Year', '2026']]} /></div>
 
 <section class="sec split" id="wheel">
-  <div class="prose"><h2>On the wheel</h2><p style="margin-top: 14px">The finished dash running live during a race: shift lights, delta and heart rate updating in real time.</p></div>
+  <div class="prose"><h2>On the wheel</h2><p style="margin-top: 14px">Running live during a race.</p></div>
   <video src="/videos/simhud-demo.mp4" poster="/images/simhud-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="SimHUD running on a phone mounted on the wheel during a race in Gran Turismo 7"></video>
 </section>
 
 <section class="sec" id="glance">
   <h2>Read it in a glance</h2>
-  <p>At 250 km/h you get a fraction of a second to look down. So colour and size carry the meaning, and anything that doesn't matter right now stays hidden. It's a web page, so when you turn the phone upright the same parts restack with gear first.</p>
+  <p>At 250 km/h you get a fraction of a second to look down. Colour and size carry the meaning, and anything that doesn't matter right now stays hidden.</p>
   <div class="lab">
     <div class="keys" role="group" aria-label="Change the dash"><button class="key" type="button" id="k-up" aria-pressed="false">Upright</button><button class="key" type="button" id="k-hr" aria-pressed="true">Heart rate</button><button class="key" type="button" id="k-fuel" aria-pressed="false">Low fuel</button></div>
     <div class="stage"><div class="phone" id="labphone"><Dash id="lab" class="nofuel" /></div></div>
@@ -43,14 +43,14 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   <h3 class="sub">What each part tells you</h3>
   <dl class="pts four">
     <div><dt>Shift lights</dt><dd>Fifteen lights fill green, red, then blue toward each car's own shift point, then all flash blue.</dd></div>
-    <div><dt>Delta</dt><dd>A bar grows left in green when you're gaining on your best lap and right in red when you're losing. The whole card tints to match.</dd></div>
-    <div><dt>Tyres</dt><dd>Temperatures on a smooth scale from blue for cold through green for optimal to red for overheating.</dd></div>
-    <div><dt>Only when it matters</dt><dd>Fuel appears when it's getting tight, heart rate while it's live. With neither, speed takes the space.</dd></div>
+    <div><dt>Delta</dt><dd>Green and left when you're gaining on your best lap, red and right when you're losing.</dd></div>
+    <div><dt>Tyres</dt><dd>Blue is cold, green is optimal, red is overheating.</dd></div>
+    <div><dt>Only when it matters</dt><dd>Fuel appears when it's tight, heart rate while it's live.</dd></div>
   </dl>
 </section>
 
 <section class="sec split" id="heart">
-  <div><h2>Zones for sitting still</h2><p class="hp">Exercise zones don't fit racing. Your heart rate in a sim comes from focus and adrenaline, so it sits well below workout levels. I split the range below "moderate" into three zones of its own, and kept the top two matching exercise thresholds.</p></div>
+  <div><h2>Zones for sitting still</h2><p class="hp">In a sim, your heart rate comes from focus and adrenaline, well below workout levels. So I split the range below "moderate" into three zones of its own.</p></div>
   <div class="pulse" id="pulse">
     <p class="bpm"><span class="hrt" aria-hidden="true">♥</span><output id="bpm" for="bpmr">92</output><span class="u">bpm</span></p>
     <p class="disp" id="zone">Focused</p>
@@ -61,7 +61,7 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 
 <section class="sec" id="trust">
   <h2>Numbers you can believe</h2>
-  <p>A dash is useless if you can't trust it, so I measured everything against the game.</p>
+  <p>All measured against the game.</p>
   <Stats items={[['1', 'tick', 'Lap time match', "16.6 ms, against GT7's own times"], ['6', 'ms', 'Delta error', 'At the finish line, on a recorded run'], ['60', 'Hz', 'Telemetry', 'Pushed live to every screen'], ['220k', '', 'Packets checked', 'Recorded, and searched for hidden fields']]} />
   <details class="more"><summary>How the timing works</summary><div class="prose">
     <p><strong>Lap time.</strong> GT7 doesn't send one, so SimHUD counts game ticks instead of clock time, which Wi-Fi lag can't touch. It recalibrates after every lap, because live play runs at 60 Hz and replays at 59.94 Hz.</p>
@@ -71,7 +71,7 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 
 <section class="sec" id="fits">
   <h2>No terminal needed</h2>
-  <p>Finding the console, pairing the band and every setting happen on a setup page in the browser. A drag-and-drop layout editor lets you sketch changes to the dash before committing to them.</p>
+  <p>Setup happens in the browser, and a drag-and-drop editor lets you try changes to the dash first.</p>
   <div class="shots"><img src="/images/simhud-layout-editor.jpg" alt="SimHUD layout editor with draggable dashboard boxes" width="1600" height="900" loading="lazy" /><img src="/images/simhud-setup.jpg" alt="SimHUD setup page with console, heart rate band and settings" width="775" height="1600" loading="lazy" /></div>
   <details class="more"><summary>What runs where</summary><div class="prose"><p>The PS4 or PS5 sends telemetry over UDP, 60 packets a second, and the heart rate tracker broadcasts over Bluetooth LE. A small server on a PC or Raspberry Pi decrypts GT7's feed, works out the lap timing and delta, and pushes it all to every phone, tablet or laptop that's open. A slow screen gets the newest frame instead of a backlog, so it never holds up the others.</p></div></details>
 </section>
@@ -79,9 +79,9 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 <section class="sec" id="next">
   <h2>What's next, and what stuck</h2>
   <dl class="pts three">
-    <div><dt>A home on the wheel</dt><dd>A 3D-printed mount for my Logitech G29, so the phone sits where a real dash would.</dd></div>
-    <div><dt>Running on the Pi</dt><dd>It's built to run headless on a Raspberry Pi 3B wired to the router, using about 2 to 4% of one core. That takes the laptop out of the setup.</dd></div>
-    <div><dt>What I learned</dt><dd>Showing fuel only when it's tight made the dash calmer than any layout change did. And standard heart rate zones were wrong for someone sitting still, so the context set the numbers.</dd></div>
+    <div><dt>A home on the wheel</dt><dd>A 3D-printed mount for my Logitech G29.</dd></div>
+    <div><dt>Running on the Pi</dt><dd>A Raspberry Pi 3B wired to the router replaces the laptop, using about 2 to 4% of one core.</dd></div>
+    <div><dt>What I learned</dt><dd>Showing fuel only when it's tight calmed the dash more than any layout change.</dd></div>
   </dl>
 </section>
 <Next href="/work/latent/" name="Latent" line="A browser without a front door" img="/images/latent-browsing.png" w={368} h={834} />

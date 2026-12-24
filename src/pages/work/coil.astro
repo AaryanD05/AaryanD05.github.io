@@ -27,16 +27,16 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 
 <div class="wrap">
 <div class="lead"><Summary
-  problem="Every shot from a squeeze stapler means fighting a spring. The load lands on a narrow edge in your palm, there's a gap that pinches, and your wrist bends to brace."
-  made="A staple gun that stores the effort in a spring you wind. One wind gives three staples, and each one takes a light press."
+  problem="Every shot from a squeeze stapler means fighting a spring. The load lands on a narrow edge in your palm, and your wrist bends to brace."
+  made="A staple gun that stores the effort in a spring. One wind gives three staples, each with a light press."
   result="An MDF model for size, a 3D-printed rig that proved the mechanism, and a final CAD model of 45 pieces. A full-size print is next."
   facts={[['Role', 'Solo: teardown, concepts, sketching, SolidWorks, prototyping'], ['Course', 'PrW301 Design and Manufacturing, DIDI, with Dr. Raffi Tchakerian'], ['Tools', 'SolidWorks, 3D printing in PLA, laser-cut MDF'], ['When', 'Sep to Dec 2026']]} /></div>
 
 <section class="sec" id="ideas">
   <h2>Borrowing from other tools</h2>
-  <p>I started by taking apart a ValueMax squeeze stapler, then explored ten ways to store and release the energy, each taken from a tool that already solves part of the problem. Three of them combined into Coil.</p>
+  <p>I took apart a ValueMax squeeze stapler, then explored ten ways other tools store and release energy. Three of them became Coil.</p>
   <dl class="pts three">
-    <div><dt>Crossbow winch</dt><dd>Wind it up, then a trigger lets the stored energy go.</dd></div>
+    <div><dt>Crossbow winch</dt><dd>Wind it up, then trigger the release.</dd></div>
     <div><dt>Centre punch</dt><dd>Push against the work to fire.</dd></div>
     <div><dt>Escapement</dt><dd>Charge once, spend it over three shots.</dd></div>
   </dl>
@@ -45,7 +45,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 
 <section class="sec" id="form">
   <h2>Three rounds of housing</h2>
-  <p>Round one wrapped five housing shapes around the same mechanism, and the knife won: a long body with the grip in line with the nose. Rounds two and three refined it into one body around the spring drum and tested how the hand sits on it. A closed D handle beat an open one.</p>
+  <p>The knife won round one out of five shapes: a long body with the grip in line with the nose. Rounds two and three wrapped it around the spring drum, and a closed D handle beat an open one.</p>
   <div class="rail" tabindex="0" role="group" aria-label="Form studies">
     <figure><div class="pic"><img src="/images/coil-p16_2.jpg" alt="Open handle variant held in a hand" loading="lazy" /></div><figcaption>Round 3, open handle</figcaption></figure>
     <figure><div class="pic"><img src="/images/coil-p16_3.jpg" alt="Closed D handle held in a hand" loading="lazy" /></div><figcaption>Round 3, closed D. This one won.</figcaption></figure>
@@ -53,7 +53,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
     <figure><div class="pic"><img src="/images/coil-p25_1.jpg" alt="Final Coil form from the back, crank folded into its pocket" loading="lazy" /></div><figcaption>Final form, 144 × 132 × 30 mm</figcaption></figure>
   </div>
   <h3 class="sub">Checking it by hand</h3>
-  <p>Stacked MDF sheets checked the size and the grip opening in a real hand. A 3D-printed rig proved the mechanism's logic. My first mini print jammed constantly from FDM friction and tight fits, so I set new clearance rules before printing again.</p>
+  <p>MDF checked the size and grip, and a 3D-printed rig proved the mechanism. My first mini print jammed constantly from friction and tight fits, so I set new clearance rules.</p>
   <div class="rail" tabindex="0" role="group" aria-label="Prototypes">
     <figure><div class="pic fill"><img src="/images/coil-p20_1.jpg" alt="MDF mock-up held in a hand, fingers through the grip opening" loading="lazy" /></div><figcaption>MDF stack, checking finger room</figcaption></figure>
     <figure><div class="pic fill"><img src="/images/coil-p20_2.jpg" alt="MDF mock-up held from the side" loading="lazy" /></div><figcaption>Same model, checking thickness</figcaption></figure>
@@ -73,10 +73,10 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
   <Stats items={[['1.77', 'J', 'Energy per staple', 'Enough to seat it fully in wood'], ['10', 'N', 'Push at the nose', 'Plus 4 N on the thumb button'], ['14', 'N', 'Force to wind', 'At most, on the crank knob'], ['~6', 'x', 'Safety factor', 'On the busiest pivot']]} />
   <h3 class="sub">What that gives you</h3>
   <dl class="pts four">
-    <div><dt>Fires only when you mean it</dt><dd>Hold the thumb button or the nose won't fire. It sits in line with the grip, so the thumb rests on it without shifting.</dd></div>
-    <div><dt>Shows what's left</dt><dd>A round window on the drum shows the spring from FULL to EMPTY.</dd></div>
-    <div><dt>Works in either hand</dt><dd>The folding crank snaps onto either face, and both faces carry the window.</dd></div>
-    <div><dt>Keeps the wrist straight</dt><dd>The grip runs parallel to the surface, so the push goes straight down the forearm.</dd></div>
+    <div><dt>Fires only when you mean it</dt><dd>The nose won't fire unless the thumb button is held, right where your thumb rests.</dd></div>
+    <div><dt>Shows what's left</dt><dd>A window on the drum reads from FULL to EMPTY.</dd></div>
+    <div><dt>Works in either hand</dt><dd>The crank snaps onto either face, and both have the window.</dd></div>
+    <div><dt>Keeps the wrist straight</dt><dd>The push goes straight down the forearm.</dd></div>
   </dl>
 </section>
 
@@ -90,8 +90,8 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
   <div class="split"><div><h2>Designed to be made</h2><p class="intro">The CAD went from 67 bodies in rev B to 49 in rev D: 41 part numbers, 45 pieces. Springs, pins, gears and the clutch are catalogue parts.</p></div>
     <figure><img class="ex" src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" width="1400" height="1151" loading="lazy" /></figure></div>
   <dl class="pts three">
-    <div><dt>One datum</dt><dd>Every pivot pin presses into a single stamped steel back plate, so the mechanism is built and tested before the shells close.</dd></div>
-    <div><dt>Few fasteners</dt><dd>Press-fit pins, no nuts or clips, and shells that close with snap hooks and one screw.</dd></div>
+    <div><dt>One datum</dt><dd>Every pivot pin presses into one steel back plate, so the mechanism is tested before the shells close.</dd></div>
+    <div><dt>Few fasteners</dt><dd>Press-fit pins, snap hooks and one screw.</dd></div>
     <div><dt>Right process per part</dt><dd>Two-shot ABS/PC shells with a TPE grip, a sintered steel cam, a metal-injection-moulded striker, POM gears.</dd></div>
   </dl>
 </section>
@@ -99,9 +99,9 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 <section class="sec" id="ahead">
   <h2>What's next, and what stuck</h2>
   <dl class="pts three">
-    <div><dt>Test the grip</dt><dd>The 78 mm opening is under the 100 mm guideline, so big or gloved hands may find it tight. That still needs testing with real hands.</dd></div>
-    <div><dt>Print it full size</dt><dd>One 1:1 assembly that shows the form, staple loading and roughly how the mechanism feels in use.</dd></div>
-    <div><dt>What I learned</dt><dd>The energy still has to come from the hand, and winding spreads it out where it's easy. A mechanism that works in CAD can jam in PLA, so clearances have to suit the process.</dd></div>
+    <div><dt>Test the grip</dt><dd>The 78 mm opening is under the 100 mm guideline, so big or gloved hands may find it tight.</dd></div>
+    <div><dt>Print it full size</dt><dd>One 1:1 assembly, to see the form, the loading and roughly how it feels.</dd></div>
+    <div><dt>What I learned</dt><dd>Winding doesn't remove the effort, it spreads it out. And what works in CAD can jam in PLA.</dd></div>
   </dl>
 </section>
 <Next href="/work/simhud/" name="SimHUD" line="A race dash for Gran Turismo 7 on any phone" img="/images/simhud-race-phone-landscape.jpg" w={1600} h={739} wide />
