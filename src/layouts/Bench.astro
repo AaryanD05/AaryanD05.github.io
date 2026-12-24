@@ -1,16 +1,21 @@
 ---
-// Layout for the redesigned pages. Pages still on the old design use Base.astro.
+// Layout for every page.
 import '../styles/bench.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description?: string; theme?: 'home' | 'coil' | 'simhud' | 'latent'; extraFonts?: string }
-const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', extraFonts } = Astro.props;
+interface Props { title: string; description?: string; current?: 'home' | 'projects' | 'about'; theme?: 'home' | 'coil' | 'simhud' | 'latent' | 'capsule' | 'heinz' | 'valence' | 'restride' | 'wallport'; extraFonts?: string }
+const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', current = theme === 'home' ? 'home' : 'projects', extraFonts } = Astro.props;
 // Each project uses the typeface of the product itself. Bricolage stays everywhere for the shared header and footer.
 const type = {
   home: 'family=Geist:wght@400;600',
   coil: 'family=Inter:wght@400;600;700',
   simhud: 'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600',
   latent: 'family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600',
+  capsule: 'family=Google+Sans+Flex:wght,ROND@700,100&family=Roboto:wght@400;500;700',
+  heinz: 'family=Alegreya+Sans:wght@400;700;800',
+  valence: 'family=Rajdhani:wght@500;600&family=Geist:wght@400;600',
+  restride: 'family=Noto+Sans:wght@400;600;800',
+  wallport: 'family=Jost:wght@400;500;600',
 }[theme];
 const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&' + type + (extraFonts ? `&${extraFonts}` : '');
 ---
@@ -37,8 +42,9 @@ const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96
   </head>
   <body class={`p-${theme}`}>
     <a class="skip" href="#main">Skip to content</a>
-    <Header current={theme === 'home' ? 'home' : 'projects'} />
+    <Header current={current} />
     <main id="main"><slot /></main>
     <Footer />
+    <script>import '../scripts/rail';</script>
   </body>
 </html>

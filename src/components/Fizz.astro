@@ -1,0 +1,78 @@
+---
+// The Valence head and bottle. mode "honest" shows its reading and lets you stop; "hidden" is phase 2, and does neither.
+interface Props { mode: 'honest' | 'hidden'; keyText: string; hint: string }
+const { mode, keyText, hint } = Astro.props;
+const bubbles = Array.from({ length: 26 }, (_, i) => ({ x: 128 + ((i * 47) % 104), d: (i * 0.37) % 2.2, r: 2 + (i % 4) * 0.8 }));
+---
+<div class="fz" data-mode={mode}>
+  <svg viewBox="0 0 360 500" role="img" aria-label="Drawing of the Valence soda maker: a black column with two light strips, a small display, a lever and a bottle">
+    <defs><linearGradient id={`b-${mode}`} x1="0" x2="1"><stop offset="0" stop-color="#262A28" /><stop offset=".25" stop-color="#1B1E1D" /><stop offset="1" stop-color="#050606" /></linearGradient><linearGradient id={`s-${mode}`} x1="0" x2="1"><stop offset="0" stop-color="#6E7673" /><stop offset=".4" stop-color="#E4E9E6" /><stop offset="1" stop-color="#59605D" /></linearGradient></defs>
+    <path d="M78 190h204v282H78z" fill={`url(#b-${mode})`} stroke="#343A37" />
+    <g class="lever"><path d="M296 118 332 28" stroke={`url(#s-${mode})`} stroke-width="21" stroke-linecap="round" /></g><circle cx="296" cy="120" r="21" fill="#A9B1AD" /><circle cx="296" cy="120" r="12" fill="#6B7370" />
+    <path d="M62 30q118-26 236 0v174q-118 20-236 0z" fill={`url(#b-${mode})`} stroke="#3B423F" />
+    <rect x="118" y="86" width="124" height="54" rx="27" fill="#030403" stroke="#3E4642" stroke-width="2" />
+    <g class="strips">{[82, 264].map((x) => <g transform={`translate(${x} 46)`}><rect width="12" height="140" rx="6" fill="#0C2212" /><rect class="zone" x="-5" width="22" height="0" rx="5" /><rect class="fill" width="12" height="140" rx="6" /></g>)}</g>
+    <text class="d1" x="180" y="118" text-anchor="middle">Valence</text><text class="d2" x="180" y="131" text-anchor="middle"></text>
+    <path d="M140 204h80v22h-80z" fill={`url(#s-${mode})`} />
+    <path d="M150 226h60v14c0 26 42 34 42 80v128a14 14 0 0 1-14 14H122a14 14 0 0 1-14-14V320c0-46 42-54 42-80z" fill="rgba(210,235,225,.1)" stroke="#8FA09A" stroke-width="2" />
+    <path d="M109 326h142v122a14 14 0 0 1-14 14H123a14 14 0 0 1-14-14z" fill="rgba(150,215,195,.2)" /><path d="M176 226h8v128h-8z" fill="#B9C2BD" />
+    <g class="bub">{bubbles.map((b, i) => <circle cx={b.x} cy="452" r={b.r} style={`--i: ${i}; animation-delay: -${b.d}s`} />)}</g>
+    <path d="M54 472h252a14 14 0 0 1 0 26H54a14 14 0 0 1 0-26z" fill="#1A1D1C" stroke="#4B534F" />
+  </svg>
+  <div class="fz-c"><button class="key" type="button">{keyText}</button><p class="note" aria-live="polite">{hint}</p></div>
+</div>
+<style>
+  .fz { width: min(100%, 370px); margin-inline: auto; } svg { width: 100%; display: block; }
+  .d1, .d2 { fill: #F1F6F3; font: 600 19px 'Rajdhani', sans-serif; } .two .d1 { translate: 0 -11px; font-size: 16px; } .two .d2 { font-size: 16px; translate: 0 -1px; }
+  .fill { fill: #56E879; transform-box: fill-box; transform-origin: bottom; transform: scaleY(var(--v, 0)); filter: drop-shadow(0 0 7px #56E879); } .zone { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; transition: opacity .25s; } .sug .zone { opacity: 1; }
+  .lever { transform-origin: 296px 120px; transition: transform .35s cubic-bezier(.3,0,.2,1); } .on .lever { transform: rotate(48deg); }
+  .bub circle { fill: #E9FFF5; opacity: 0; } .gas .bub circle { animation: up 2.2s linear infinite; } .gas .bub circle { visibility: hidden; } .gas .bub :global(.v) { visibility: visible !important; } @keyframes up { 0% { opacity: 0; transform: none; } 10% { opacity: .85; } 90% { opacity: .85; } 100% { opacity: 0; transform: translate(4px, -124px); } }
+  .fz-c { margin-top: 24px; text-align: center; } .fz-c .key { touch-action: none; } .fz-c .note { margin-top: 18px; min-height: 4.5em; font-size: 16px; }
+</style>
+<script>
+  import { hold } from '../scripts/hold';
+  import { log, buzz } from '../scripts/moments';
+  const MAX = 4.5, bands = { high: [3.5, 4.5], low: [1, 2] } as const;
+  document.querySelectorAll<HTMLElement>('.fz').forEach((el) => {
+    const honest = el.dataset.mode === 'honest', key = el.querySelector('button')!, say = el.querySelector('.note')!, d1 = el.querySelector('.d1')!, d2 = el.querySelector('.d2')!;
+    const zones = el.querySelectorAll('.zone'), bub = el.querySelectorAll('.bub circle');
+    const show = (a: string, b = '') => { d1.textContent = a; d2.textContent = b; el.classList.toggle('two', !!b); };
+    let raf = 0, moved = 0, lx = 0, ly = 0, v = 0, band: 'high' | 'low' | '' = '', state = 'idle', target = 0;
+    const set = () => { el.style.setProperty('--v', String(v / MAX)); bub.forEach((c, i) => c.classList.toggle('v', i < (v / MAX) * bub.length)); el.classList.toggle('gas', v > 0); };
+    addEventListener('pointermove', (e) => { if (state !== 'sense') return; if (lx || ly) moved += Math.hypot(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY; });
+    // How much the pointer wandered during the reading stands in for the lever's grip sensors
+    const judge = () => { band = moved < 5 ? 'high' : moved > 70 ? 'low' : ''; };
+    hold(key, () => {
+      cancelAnimationFrame(raf); moved = lx = ly = v = 0; band = ''; set(); el.classList.add('on'); el.classList.remove('sug'); state = 'sense'; buzz(10);
+      if (honest) { show('Sensing...'); say.textContent = 'Reading your grip. Keep holding.'; } else { show('Fizzing'); say.textContent = 'Let go whenever you like.'; }
+      const t0 = performance.now(); let last = t0;
+      const f = (n: number) => {
+        const dt = Math.min(0.05, (n - last) / 1000); last = n;
+        if (state === 'sense' && n - t0 > (honest ? 1500 : 700)) {
+          judge(); state = 'gas'; target = band === 'high' ? 4 : band === 'low' ? 1.5 : 2.7;
+          if (honest) {
+            if (band) { const [a, b] = bands[band]; zones.forEach((z) => { z.setAttribute('y', String(140 * (1 - b / MAX))); z.setAttribute('height', String((140 * (b - a)) / MAX)); }); el.classList.add('sug'); show('Suggested', `Level - ${band.toUpperCase()}`); say.textContent = band === 'high' ? 'Very still, so it suggests more fizz. Let go when you want to stop.' : 'A restless grip, so it suggests less fizz. Let go when you want to stop.'; }
+            else { show('Your call'); say.textContent = 'You seem neutral, so it suggests nothing. Let go when you want to stop.'; }
+          }
+        }
+        if (state === 'gas') { v = Math.min(honest ? MAX : target, v + dt * 0.95); set(); if (!honest && v >= target) { end(); return; } }
+        raf = requestAnimationFrame(f);
+      };
+      raf = requestAnimationFrame(f);
+    }, () => { if (state !== 'idle') end(); });
+    const end = () => {
+      cancelAnimationFrame(raf); const was = state; state = 'idle'; el.classList.remove('on');
+      if (honest) {
+        if (was === 'sense') { show('Valence'); say.textContent = 'Hold a little longer so it can read your grip.'; return; }
+        const s = v.toFixed(1); show(`${s} vol`);
+        say.textContent = band ? `You stopped at ${s}. It suggested ${bands[band].map((x) => x.toFixed(1)).join(' to ')}. Either is fine by it.` : `You stopped at ${s}. It had no opinion.`;
+        log('fizz', () => `Made soda at ${s} vol/vol`);
+      } else {
+        // Whenever you let go, it carries on to the level it picked
+        if (was === 'sense') judge(); target = band === 'high' ? 4 : band === 'low' ? 1.5 : 2.7; el.classList.add('on');
+        const go = (n: number) => { v = Math.min(target, v + Math.min(0.05, (n - last2) / 1000) * 1.6); last2 = n; set(); if (v < target) { raf = requestAnimationFrame(go); return; } el.classList.remove('on'); show('Optimal'); say.textContent = `Done, at ${target.toFixed(1)}. It read your grip and picked that level, whenever you let go. It never told you.`; };
+        let last2 = performance.now(); raf = requestAnimationFrame(go);
+      }
+    };
+  });
+</script>

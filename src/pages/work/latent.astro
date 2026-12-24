@@ -123,7 +123,7 @@ const icons = ['M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z', 'm12 4-
   @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; padding-block: 32px 72px; } .tries { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <script>
-  import { hold } from '../../scripts/dash';
+  import { hold } from '../../scripts/hold';
   import { log, buzz } from '../../scripts/moments';
   const $ = (id: string) => document.getElementById(id)!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

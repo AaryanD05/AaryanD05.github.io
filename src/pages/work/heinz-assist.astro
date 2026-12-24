@@ -1,141 +1,117 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Bench from '../../layouts/Bench.astro';
+import Summary from '../../components/Summary.astro';
+import Dock from '../../components/Dock.astro';
+import Next from '../../components/Next.astro';
+const mats = [
+  { id: 'pla', name: 'Rigid PLA', hint: 'The first print', key: 'Push the bottle in' },
+  { id: 'tpu', name: 'Flexible TPU', hint: 'The fix', key: 'Push the bottle in' },
+];
 ---
-<Base title="Heinz-Assist | Aaryan Dwivedi" description="A ketchup bottle stand anyone can pour with, printable at home. Best in class out of eight teams." accent="#9A3B2E" current="projects">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 24px; box-sizing: border-box">
+<Bench title="Heinz-Assist | Aaryan Dwivedi" description="A ketchup bottle stand anyone can pour with, printable at home. Best in class out of eight teams." theme="heinz">
+<section class="hero"><div class="wrap h">
+  <div class="ht"><h1>Heinz-Assist</h1><p class="lede">A ketchup bottle stand anyone can pour with, printable at home.</p>
+    <div class="keys"><button class="key" type="button" id="pour">Hold to pour</button><button class="key wipe" type="button" id="wipe" hidden>Clean plate</button></div>
+    <p class="note" id="say" aria-live="polite">No squeezing. The stand holds the angle.</p></div>
+  <div class="serve"><div class="plate" aria-hidden="true"><i class="pool" id="pool"></i></div><i class="stream" id="stream" aria-hidden="true"></i><img src="/bench/ketchup.webp" width="427" height="731" alt="The final red stand holding a ketchup bottle at a pouring angle" id="bottle" /><p class="cap">AI-generated concept image</p></div>
+</div></section>
+<Dock items={[['summary', 'Summary'], ['pump', 'Not a pump'], ['tries', 'First tries'], ['test', 'Testing'], ['fix', 'The fix'], ['ahead', 'Next']]} />
+<div class="wrap">
+<div class="lead"><Summary
+  problem="Grip it, flip it, aim, squeeze. For someone with a limb disability, any of those can be the step that stops them."
+  made="A stand for the existing bottle that holds it at the pouring angle, simple enough to print at home."
+  result="Best in class out of 8 teams. Tested with six children, then rebuilt in a softer material."
+  facts={[['Team', 'With Hazza: research, concepts, CAD, printing and testing'], ['For', 'People of Determination with limited grip or fine motor control'], ['Made with', 'CAD, 3D printing in PLA and TPU'], ['When', 'Sep to Dec 2025']]} /></div>
 
-<section style="padding: 40px 0 28px">
-<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
-<p class="r d1" style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #9A3B2E">inclusive design / 3D printing / 2025</p>
-<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(52px, 7.5vw, 100px); letter-spacing: -3.5px; line-height: 0.95">Heinz-Assist</h1>
-<p class="r d2" style="margin: 18px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #5C2A22; max-width: 800px">A ketchup bottle stand anyone can pour with, printable at home. Best in class out of eight teams.</p>
+<section class="sec" id="pump">
+  <h2>The obvious answer didn't work</h2>
+  <p>Everyone suggests a pump. We ruled it out early.</p>
+  <dl class="pts three">
+    <div><dt>Thick fluid</dt><dd>Ketchup is non-Newtonian, so pumping it takes a lot of pressure.</dd></div>
+    <div><dt>Drips</dt><dd>Pumps leave a drip that dries into a crust.</dd></div>
+    <div><dt>The bottle already works</dt><dd>At the right angle, gravity does the work. So we designed a holder, not a mechanism.</dd></div>
+  </dl>
 </section>
-<figure style="margin: 0">
-<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #F3D3CC">
-<img src="/images/heinz-final-concept.png" alt="Concept image of the final red TPU stand holding a ketchup bottle" style="display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; border-radius: 16px">
-</div>
-<figcaption style="margin-top: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">the final TPU stand (AI-generated concept image)</figcaption>
-</figure>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">team</div>With Hazza: research, concepts, CAD, printing and testing</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">for</div>People of Determination with limited grip or fine motor control</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">outcome</div>Best in class out of 8 teams</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">timeline</div>Sep to Dec 2025</div>
-</div>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / the problem</p>
-<div style="flex: 3 1 560px">
-<p style="margin: 0 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Grip it, flip it, aim, squeeze. For someone with a limb disability, any of those can be the step that stops them.</p>
-</div>
-</div><div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #F3D3CC; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">Design an attachment for the existing bottle that they can use on their own.</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / why not a pump</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">The obvious answer didn't work</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Everyone suggests a pump. We ruled it out early.</p>
-</div>
-</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">thick fluid</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Ketchup is non-Newtonian, so pumping it takes a lot of pressure.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">drips</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Pumps leave a drip that dries into a crust.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">the bottle already works</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">At the right angle, gravity does the work. So we designed a holder, not a mechanism.</p></div>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / directions</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">A station and a portable stand</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">We each took one, and tested both with rough prints on a real bottle.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/heinz-sketch.jpg" alt="Pencil sketch of a station that holds the bottle upside down" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Station sketch</figcaption></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/heinz-portable.jpg" alt="Four CAD views of a portable cradle" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Portable cradle CAD</figcaption></figure>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #FAEBE8">
-<img src="/images/heinz-rough1.png" alt="Light blue rough print holding a bottle on an arm" style="display: block; height: 320px; max-width: 100%; width: auto">
-<img src="/images/heinz-rough2.png" alt="Red rough print clipped to a ketchup bottle" style="display: block; height: 320px; max-width: 100%; width: auto">
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / availability</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Accessible means available too</h2>
 
-</div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; margin-top: 32px; padding: 36px 40px; border-radius: 26px; background: #1F2219; color: #FAF7F0">
-<div style="flex: 1 1 320px">
-<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #F2A493">distributed design</p>
-<p style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.35; letter-spacing: -0.6px">We simplified the geometry for home 3D printing, so anyone can make one with no shipping.</p>
-</div>
+<section class="sec" id="tries">
+  <h2>A station, a cradle, then both</h2>
+  <p>We each took one direction and tried it on a real bottle. Merged, they became a blocky stand built only to test the angle with real users.</p>
+  <div class="rail" tabindex="0" role="group" aria-label="Early versions">
+    <figure><div class="pic"><img src="/images/heinz-sketch.jpg" alt="Pencil sketch of a station that holds the bottle upside down over a plate" loading="lazy" /></div><figcaption>Station</figcaption></figure>
+    <figure><div class="pic pad"><img src="/images/heinz-portable.jpg" alt="Four CAD views of a portable cradle" loading="lazy" /></div><figcaption>Portable cradle</figcaption></figure>
+    <figure><div class="pic pad"><img src="/images/heinz-rough1.png" alt="Light blue rough print holding a bottle on an arm" loading="lazy" /></div><figcaption>Station, printed</figcaption></figure>
+    <figure><div class="pic pad"><img src="/images/heinz-rough2.png" alt="Red rough print clipped to a ketchup bottle" loading="lazy" /></div><figcaption>Cradle, printed</figcaption></figure>
+    <figure><div class="pic pad"><img src="/images/heinz-modified.jpg" alt="Wireframe of the blocky combined stand" loading="lazy" /></div><figcaption>Combined</figcaption></figure>
+  </div>
+</section>
 
-</div>
+<section class="sec" id="test">
+  <div class="split"><div><h2>What six children taught us</h2>
+    <dl class="pts one">
+      <div><dt>The arms snapped</dt><dd>Rigid PLA couldn't take the tight fit.</dd></div>
+      <div><dt>The edges hurt</dt><dd>Sharp corners dug into palms.</dd></div>
+      <div><dt>It did more than pour</dt><dd>People used it to steady the bottle while opening the cap, and to store it.</dd></div>
+    </dl></div>
+    <figure><img class="shot" src="/images/heinz-test.jpg" alt="A child using the red 3D-printed stand to pour ketchup onto a plate" width="1280" height="1200" loading="lazy" /><figcaption>Testing the first printed stand</figcaption></figure></div>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / combined concept</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">One rigid block to test the angle</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Both ideas merged into a blocky PLA stand, built only to test the angle and stability with real users.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 100%"><div style="aspect-ratio: 16 / 9; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/heinz-modified.jpg" alt="Wireframe of the blocky combined stand holding a bottle at an angle" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Combined concept</figcaption></figure>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / testing</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">What six children taught us</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">We tested it with six children of determination. Two things failed, and one surprised us.</p>
-</div>
-</div><figure style="margin: 32px 0 0"><div style="display: flex; justify-content: center; padding: clamp(20px, 3vw, 32px); border-radius: 26px; background: #F3D3CC"><img src="/images/heinz-test.jpg" alt="A child using the red 3D-printed stand to pour ketchup onto a plate during testing" loading="lazy" style="display: block; max-width: 100%; max-height: 460px; width: auto; height: auto; border-radius: 16px"></div><figcaption style="margin-top: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">testing the first printed stand</figcaption></figure><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">failed</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The rigid PLA arms snapped off under the tight fit.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">failed</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The sharp edges dug into palms.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">surprise</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">People also used it to hold the bottle steady for opening the cap, and to store it.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/heinz-arms.jpg" alt="CAD of the stand with the arm that snapped circled" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Where the arms snapped</figcaption></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/heinz-edges.jpg" alt="CAD of the block with the sharp edge marked" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">The edge that dug into palms</figcaption></figure>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">07 / the fix</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Softer, and flexible where it grips</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">We rounded every corner and moved the arms from rigid PLA to flexible TPU, so they hug the bottle instead of snapping. Then we break-tested it.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/heinz-drawing.jpg" alt="Technical drawing of the TPU stand assembly" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">TPU stand assembly drawing</figcaption></figure>
-<figure style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FAEBE8; overflow: hidden; display: flex; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box"><img src="/images/heinz-final-concept.png" alt="Concept image of the final red TPU stand holding a ketchup bottle" style="max-width: 100%; max-height: 100%; width: auto; height: auto; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">The final TPU version (AI-generated concept image)</figcaption></figure>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">08 / what's next</p>
-<div style="flex: 3 1 560px">
 
-</div>
-</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">01</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Tune the infill and surface for strength and comfort.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">02</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Release the files open source.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">03</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">A cap-assist tool, and scaling to fit other bottles.</p></div>
-</div>
+<section class="sec" id="fix">
+  <h2>Softer where it grips</h2>
+  <p>We rounded every corner and swapped the material. Try both.</p>
+  <div class="mats">{mats.map((m) => <div class="mat-t" data-m={m.id}>
+    <svg viewBox="0 -76 300 322" aria-hidden="true">
+      <g class="btl"><path d="M112 8h76a14 14 0 0 1 14 14v72c0 14-8 20-8 34s8 20 8 34a52 40 0 0 1-104 0c0-14 8-20 8-34s-8-20-8-34V22a14 14 0 0 1 14-14Z" fill="#8E1A10" /><path d="M118 30h64l8 12v44l-14 14h-52l-14-14V42Z" fill="#F4EDD6" /><path d="M128 52h44M132 64h36M138 76h24" stroke="#2B1511" stroke-width="5" /></g>
+      <path class="body" d="M70 168h160v74H70Z" />
+      <path class="scoop" d="M92 168a58 44 0 0 0 116 0Z" />
+      <g class="arm l"><path d="M72 172V92l26-10 6 12-14 10v68Z" /></g><g class="arm r"><path d="M228 172V92l-26-10-6 12 14 10v68Z" /></g>
+    </svg>
+    <h3>{m.name}</h3><p class="st" aria-live="polite">{m.hint}</p>
+    <button class="key" type="button" aria-label={`${m.key}, ${m.name}`}>{m.key}</button>
+  </div>)}</div>
+  <div class="two">
+    <figure><div class="pic pad"><img src="/images/heinz-drawing.jpg" alt="Technical drawing of the TPU stand assembly" width="800" height="564" loading="lazy" /></div><figcaption>TPU stand assembly</figcaption></figure>
+    <p class="big">Accessible also means available. Anyone with a 3D printer can make one, with no shipping.</p>
+  </div>
 </section>
-<section style="padding: 88px 0 0">
-<p style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">09 / what I learned</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Test the obvious answer first</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Ruling out the pump early saved us from designing the wrong thing well.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Users find uses you didn't design</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The stand became a cap-opening aid and storage.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Material is part of the interaction</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Switching PLA for TPU fixed both the snapping and the grip.</p></div>
-</div>
+
+<section class="sec" id="ahead">
+  <h2>What's next, and what stuck</h2>
+  <dl class="pts three">
+    <div><dt>Release the files</dt><dd>Open source, with tuned infill and surface settings.</dd></div>
+    <div><dt>Fit other bottles</dt><dd>Parametric scaling, and a tool for opening caps.</dd></div>
+    <div><dt>What I learned</dt><dd>Users find uses you didn't design, and material is part of the interaction.</dd></div>
+  </dl>
 </section>
-<a href="/work/valence/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #DCE5DF; text-decoration: none">
-<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">Valence</p></div>
-<span class="go" style="font-size: 36px">→</span>
-</a>
+<Next href="/work/valence/" name="Valence" line="A soda maker that reads your state" img="/images/valence-render1.jpg" w={665} h={1037} />
 </div>
-</Base>
+<style>
+  .h { padding-block: 40px 56px; display: grid; gap: 24px 48px; } .hero h1 { font-size: clamp(60px, 11.4vw, 160px); line-height: .86; color: var(--accent); }
+  .ht .keys { margin-top: 30px; } .key { font-size: 18px; } .ht .note { margin-top: 18px; min-height: 1.5em; font-size: 18px; } .wipe { background: #fff; box-shadow: 0 5px 0 #D3B98F; }
+  .serve { position: relative; width: min(58vw, 330px); margin: 0 auto 62px; } .serve img { position: relative; width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .14s; } .serve.on img { transform: scale(1.015, .98); }
+  .plate { position: absolute; left: -26%; bottom: -8%; width: 108%; aspect-ratio: 2.5; border-radius: 50%; background: radial-gradient(ellipse at 50% 46%, #FFFDF8 0 57%, #E9DFD0 58% 60%, #FBF5EA 61%); box-shadow: 0 10px 22px -4px rgba(90,50,10,.4); }
+  .pool { position: absolute; left: 49%; top: 50%; width: calc(var(--p, 0) * 60%); aspect-ratio: 2.5; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse at 36% 28%, #EE5A46 0 5%, #C4200F 26%, #A3140A 78%, #8C0E07); }
+  .stream { position: absolute; z-index: 1; left: 27%; top: 79%; width: 4.2%; height: 19%; translate: -50% 0; border-radius: 0 0 9px 9px; background: linear-gradient(90deg, #8C0E07, #DE3A26 40%, #8C0E07); transform: scaleY(0); transform-origin: bottom; transition: transform .16s ease-in; } .on .stream { transform: none; transform-origin: top; }
+  .cap { position: absolute; right: -4px; bottom: -72px; font-size: 15px; color: var(--muted); }
+  .pic.pad { padding: 14px; } .pts.one { grid-template-columns: 1fr; } .shot { width: 100%; height: auto; border-radius: 10px; }
+  .mats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; } .mat-t { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 2.6vw, 32px); display: flex; flex-direction: column; align-items: flex-start; }
+  .mat-t svg { width: 100%; max-width: 380px; align-self: center; overflow: visible; margin-block: 0 14px; } .mat-t h3 { font-size: clamp(22px, 2.6vw, 32px); } .st { min-height: 3em; margin-bottom: 8px; color: var(--muted); } .mat-t .key { margin-top: auto; }
+  .body, .arm path { fill: #D02A20; } .scoop { fill: #9C1A12; } [data-m="tpu"] .body { d: path("M88 168h124a18 18 0 0 1 18 18v38a18 18 0 0 1-18 18H88a18 18 0 0 1-18-18v-38a18 18 0 0 1 18-18Z"); }
+  .btl { transform: translateY(-80px); transition: transform .5s cubic-bezier(.5,0,.8,.6); } .arm { transform-box: fill-box; transition: transform .22s .24s; } .arm.l { transform-origin: 20% 100%; } .arm.r { transform-origin: 80% 100%; }
+  .in .btl { transform: translateY(6px); transition: transform .5s cubic-bezier(.3,0,.3,1); }
+  [data-m="tpu"].in .arm.l { animation: flexl .75s; } [data-m="tpu"].in .arm.r { animation: flexr .75s; } @keyframes flexl { 0%, 20%, 100% { transform: none; } 55% { transform: rotate(-17deg); } 82% { transform: rotate(3deg); } } @keyframes flexr { 0%, 20%, 100% { transform: none; } 55% { transform: rotate(17deg); } 82% { transform: rotate(-3deg); } }
+  [data-m="pla"].in .arm.l { transform: translate(-46px, 58px) rotate(-96deg); transition: transform .5s .26s cubic-bezier(.3,0,.8,.7); } [data-m="pla"].in .arm.r { transform: translate(44px, 60px) rotate(112deg); transition: transform .55s .28s cubic-bezier(.3,0,.8,.7); }
+  [data-m="pla"].in .btl { transform: translateY(6px) rotate(5deg); transform-origin: 150px 190px; }
+  .two { display: grid; gap: 26px 56px; margin-top: 36px; align-items: center; } .two .pic { background: #fff; border-radius: 10px; } .two .pic img { width: 100%; height: auto; } .two .big { margin: 0; }
+  @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; } .two { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  import { hold } from '../../scripts/hold';
+  import { log, buzz } from '../../scripts/moments';
+  const $ = (id: string) => document.getElementById(id)!;
+  const serve = $('bottle').parentElement!, pool = $('pool'), wipe = $('wipe'); let v = 0, raf = 0;
+  const set = () => pool.style.setProperty('--p', String(Math.sqrt(v)));
+  hold($('pour'), () => { serve.classList.add('on'); wipe.hidden = false; buzz(10); let last = performance.now() + 150; const f = (n: number) => { if (n > last) { v = Math.min(1, v + ((n - last) / 1000) * 0.18); last = n; set(); if (v >= 1) $('say').textContent = "That's plenty of ketchup."; } raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); log('pour', () => 'Poured ketchup, no squeezing'); }, () => { cancelAnimationFrame(raf); serve.classList.remove('on'); });
+  wipe.addEventListener('click', () => { v = 0; set(); wipe.hidden = true; $('say').textContent = 'No squeezing. The stand holds the angle.'; $('pour').focus({ preventScroll: true }); });
+  document.querySelectorAll<HTMLElement>('.mat-t').forEach((m) => { const b = m.querySelector('button')!, st = m.querySelector('.st')!, pla = m.dataset.m === 'pla', hint = st.textContent!; b.addEventListener('click', () => { const on = m.classList.toggle('in'); b.textContent = on ? (pla ? 'Print another' : 'Take it out') : 'Push the bottle in'; b.removeAttribute('aria-label'); st.textContent = on ? (pla ? 'Snap. The arms are too brittle for a tight fit.' : 'The arms bend, then hug the bottle.') : hint; if (on) setTimeout(() => buzz(pla ? [20, 30, 60] : 12), 280); log(pla ? 'snap' : 'flex', () => (pla ? 'Snapped the arms off a ketchup stand' : 'Fitted a bottle in the softer stand')); }); });
+</script>
+</Bench>

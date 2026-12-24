@@ -16,11 +16,11 @@ const work = [
 const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241B'], ['tools', '#7A4B36'], ['dashboards', '#1D5FB8']];
 ---
 <Bench title="Aaryan Dwivedi | Product designer" extraFonts="family=Barlow+Condensed:wght@600;700&family=Roboto:wght@400;500;700">
-<section class="intro"><div class="wrap">
-  <h1>I'm Aaryan, and I design <br /><span class="vh">apps, products and objects.</span><span class="pill" id="pill" aria-hidden="true"><span class="track" id="track">{words.map(([w, c]) => <span data-bg={c}>{w}</span>)}</span></span></h1>
-  <p>Product design student at DIDI, with a maths background from Waterloo. Everything on the bench works, so have a go.</p>
-</div></section>
 <section class="mat mat-bg" id="mat" aria-label="Workbench">
+  <div class="wrap"><div class="paper intro">
+  <h1>I'm Aaryan, and I design <br /><span class="vh">apps, products and objects.</span><span class="pill" id="pill" aria-hidden="true"><span class="track" id="track">{words.map(([w, c]) => <span data-bg={c}>{w}</span>)}</span></span></h1>
+  <p>Product design student at DIDI, with a maths background from Waterloo. Everything on this bench works, so have a go.</p>
+</div></div>
   <div class="marks" id="marks" aria-hidden="true"></div>
   <div class="wrap grid">
     <div class="obj o-dash" data-obj>
@@ -82,11 +82,10 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
 </div>
 
 <style>
-  .mat { position: relative; color: #fff; overflow: clip; padding-bottom: 36px; }
+  .mat { position: relative; color: #fff; overflow: clip; padding-block: 34px 36px; background-position: 0 -72px; }
   .marks { position: absolute; inset: 0; pointer-events: none; }
   .marks :global(.staple) { position: absolute; width: 20px; height: 5px; border-radius: 2px; background: linear-gradient(#F1F4F5, #9AA3A8); box-shadow: 0 1.5px 1px rgba(0,0,0,.4); }
-  .intro { background: var(--bg); } .intro .wrap { padding-block: clamp(20px, 3.4vw, 48px) clamp(34px, 4.4vw, 64px); }
-  .intro h1 { font-size: clamp(44px, 7.2vw, 104px); line-height: 1.04; letter-spacing: -.035em; text-wrap: wrap; }
+  .intro h1 { font-size: clamp(44px, 6.5vw, 94px); line-height: 1.04; letter-spacing: -.035em; text-wrap: wrap; }
   .intro p { margin-top: 22px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 40em; color: var(--muted); }
   .pill { display: inline-block; vertical-align: bottom; height: 1.12em; overflow: hidden; border-radius: .18em; color: #fff; background: #9D5534; width: 2.4em; transition: background .6s, width .6s cubic-bezier(.7,0,.2,1); }
   .track { display: block; transition: transform .6s cubic-bezier(.7,0,.2,1); } .track :global(span) { display: block; width: max-content; height: 1.12em; line-height: 1.04; padding-inline: .16em; }
@@ -123,7 +122,7 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   .sheet { position: absolute; inset: auto 0 0; background: #F3F0EF; border-radius: 26px 26px 0 0; padding: 18px 14px; box-shadow: 0 0 0 999px rgba(30,20,15,.45); animation: up .28s cubic-bezier(.2,.8,.2,1); } @keyframes up { from { transform: translateY(100%); } }
   .sheet p { text-align: center; color: #9D5534; font-weight: 700; font-size: 18px; } .sheet textarea { display: block; width: 100%; margin-block: 12px; border: 0; border-radius: 18px; background: #E6E1DF; padding: 12px 14px; font: 400 16px/1.4 Roboto, sans-serif; color: inherit; resize: none; } .sheet button { width: 100%; height: 48px; border-radius: 99px; background: #9D5534; color: #fff; }
   @media (max-width: 799px) {
-    .intro h1 br { display: none; } .intro h1 { font-size: clamp(38px, 11.6vw, 60px); } .mat { --s: 26px; } .o-coil { --w: 86%; } .o-coil .place { margin-left: 5%; }
+    .intro h1 br { display: none; } .intro h1 { font-size: clamp(32px, 10.2vw, 56px); } .o-coil { --w: 86%; } .o-coil .place { margin-left: 5%; }
     .o-heinz { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 24px; align-items: center; } .o-heinz .place { margin-bottom: 26%; }
     .o-cap { --w: 82%; } .o-cap .place { margin-left: 12px; } .cap { aspect-ratio: 376 / 660; }
     .o-dash .tag, .o-cap .tag { margin-top: 28px; } .o-coil .tag { margin-top: 56px; }
@@ -149,7 +148,8 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
 
 <script>
   import { Coil } from '../scripts/coil';
-  import { Dash, hold } from '../scripts/dash';
+  import { Dash } from '../scripts/dash';
+  import { hold } from '../scripts/hold';
   import { log, moments, buzz } from '../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const marks = $('marks'), tidy = $('tidy');

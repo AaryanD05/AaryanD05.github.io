@@ -114,7 +114,8 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   @media (max-width: 799px) { .hero .phone { margin-inline: -8px; } #wheel video { height: 62vh; margin-inline: auto; } }
 </style>
 <script>
-  import { Dash, ZONES, hold } from '../../scripts/dash';
+  import { Dash, ZONES } from '../../scripts/dash';
+  import { hold } from '../../scripts/hold';
   import { log } from '../../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const coach = $('coach');

@@ -1,200 +1,197 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Bench from '../../layouts/Bench.astro';
+import Summary from '../../components/Summary.astro';
+import Dock from '../../components/Dock.astro';
+import Stats from '../../components/Stats.astro';
+import Next from '../../components/Next.astro';
+const heard = [
+  ['"How is this different from Keep?"', 'The grid and top search bar looked like a clone. I moved navigation to the bottom, raised the capture button and made cards show what each note holds.'],
+  ['Asked for colours, pins and checklists', "Mostly workarounds for search they didn't trust yet. I fixed retrieval instead."],
+  ['Hard to use one-handed', 'Capture and search moved under the thumb.'],
+  ["My mom couldn't follow it without onboarding", 'Search by meaning is invisible until it works. New installs now start with demo capsules to search.'],
+];
+const apps = [
+  ['Day One', 'On This Day, reminders, streaks', 'Resurfacing works. Streaks cause guilt'],
+  ['Apple Journal', 'Prompts from your photos and places', 'Prompts from your own data work, and people expect a lock'],
+  ['Pixel Journal', 'On-device AI prompts', 'Only on some phones. One long feed, no sense of days'],
+  ['Google Keep', 'Reminders only', 'Fast capture, but nothing brings notes back'],
+  ['TripIt', 'Alerts during a trip', 'Showing documents on the dates they matter works'],
+];
+const found = [
+  ['Quick captures cluttered the feed', 'Every capture is filed under today, untitled'],
+  ['Journaling was my main use', 'Today is the home screen'],
+  ['A shared trip folder mattered most', 'Notes: titled bundles you can share'],
+  ['Travel apps show documents on the right dates', 'Dated notes appear on Today, through a date check, not AI'],
+  ['Recall goes undiscovered', 'On this day, an opt-in weekly look-back, search by date and meaning'],
+  ['Streaks cause guilt', 'No streaks. Empty days stay plain grey'],
+  ['On-device AI only works on some phones', 'Everything works without AI. Evening prompts come from templates'],
+];
+// One day's captures, for the feed / days switch. [text, time, day]
+const caps: [string, string, string][] = [
+  ['Pastéis de nata before the tram. Still warm.', '8:12', 'Wed'], ['Check-out is 11, leave bags at desk', '10:40', 'Thu'], ['Ask about the hinge', '9:05', 'Mon'],
+  ['The whole city in one look', '13:40', 'Wed'], ['Landed. The Tejo looks like the sea from up here.', '16:20', 'Mon'], ['Voice note, 0:42', '18:05', 'Wed'],
+];
 ---
-<Base title="Capsule | Aaryan Dwivedi" description="Capture anything, find it later, and keep it on your phone." accent="#2F5D3A" current="projects">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 24px; box-sizing: border-box">
+<Bench title="Capsule | Aaryan Dwivedi" description="Capture anything, find it later, and keep it on your phone." theme="capsule">
+<section class="hero"><div class="wrap h">
+  <div class="ht"><h1><svg viewBox="0 0 24 14" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 0 14H7A7 7 0 0 1 7 0Zm5 2.6v8.8h5a4.4 4.4 0 0 0 0-8.8h-5Z" /></svg>Capsule</h1>
+    <p class="lede">Capture anything, find it later, and keep it on your phone.</p>
+    <div class="demo"><p class="dt">Search it by what you mean</p>
+      <div class="keys" id="asks"><button class="key" type="button">passport stuff</button><button class="key" type="button">somewhere with a view</button><button class="key" type="button">locked out</button><button class="key" type="button">tram</button></div>
+      <p class="note">Or type your own. Matches here are hand-picked for the demo. The app uses a small model on the phone.</p></div></div>
+  <div class="phone" role="group" aria-label="Interactive demo of Capsule's search">
+    <form id="sf"><label class="vh" for="q">Search Capsule</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3a6.5 6.5 0 0 1 5.2 10.4l5.4 5.5-1.4 1.4-5.5-5.4A6.5 6.5 0 1 1 9.5 3Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" /></svg><input id="q" type="search" autocomplete="off" placeholder="Search" enterkeyhint="search" /></form>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+</div></section>
+<Dock items={[['summary', 'Summary'], ['v1', 'Version one'], ['testing', 'Testing'], ['pivot', 'The pivot'], ['days', 'The redesign'], ['trade', 'Tradeoffs'], ['ahead', 'Next']]} />
+<div class="wrap">
+<div class="lead"><Summary
+  problem="Note apps give you a tool but no reason to come back to it, and most sync your personal writing to a cloud by default."
+  made="A journal that files each capture under today and searches by meaning, on the phone. No account, no third-party servers."
+  result="The notes version was tested through Play Console. The journal version runs on my phone, and testers get it next."
+  facts={[['Role', 'Solo: product, PRD, UX, UI and the Android build'], ['Platform', 'Android, phone and tablet'], ['Built with', 'Kotlin, Jetpack Compose, Room, MediaPipe, Vosk, ML Kit, Claude Code'], ['Year', '2026']]} /></div>
 
-<section style="padding: 40px 0 28px">
-<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
-<p class="r d1" style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #2F5D3A">android app / 2026 / solo</p>
-<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(52px, 7.5vw, 100px); letter-spacing: -3.5px; line-height: 0.95">Capsule</h1>
-<p class="r d2" style="margin: 18px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #34402F; max-width: 760px">Capture anything, find it later, and keep it on your phone.</p>
+<section class="sec" id="v1">
+  <h2>Dump and retrieve</h2>
+  <p>It grew out of a university project about an always-listening device. That was too invasive, so capture became a choice, and the job was making it fast. One rule: you never organise anything.</p>
+  <div class="rail shots" style="--ar: 720 / 1600" tabindex="0" role="group" aria-label="Capsule version one">
+    <figure><div class="pic"><img src="/images/capsule-v1-feed.png" alt="Capsule v1 home: notes as cards in a two-column grid" loading="lazy" /></div><figcaption>Everything in one feed</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-v1-capture.png" alt="Capsule v1 capture sheet with text, voice, camera and attachments" loading="lazy" /></div><figcaption>One sheet for any capture</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-v1-search.png" alt="Searching 'vacation' finds the Japan Trip note, though it never says vacation" loading="lazy" /></div><figcaption>"Vacation" finds Japan Trip</figcaption></figure>
+  </div>
+  <dl class="pts four">
+    <div><dt>Voice</dt><dd>The phone's own recogniser, or Vosk if it has none. The 1 GB accurate model is opt-in.</dd></div>
+    <div><dt>Images</dt><dd>ML Kit reads the text inside screenshots and photos.</dd></div>
+    <div><dt>Search</dt><dd>Long notes are chunked, so buried details surface.</dd></div>
+    <div><dt>Storage</dt><dd>One note holds text, voice, images and files. No sync, a 14-day trash.</dd></div>
+  </dl>
 </section>
 
-<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #D4E4CB">
-<img src="/images/capsule-today.png" alt="Capsule Today screen: the day's moments as a timeline, with a pinned trip note and a reflection prompt" width="412" height="915" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-<img src="/images/capsule-capture-shortcut.png" alt="Capture sheet opened from the system shortcut over another app, with a photo, voice clip and text" width="412" height="915" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-<img src="/images/capsule-search.png" alt="Search for 'tram' showing word matches and meaning matches across moments and notes" width="412" height="915" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">role</div>Solo designer and developer: product direction, PRD, UX, UI and the Android build</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">platform</div>Android, phone and tablet</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">built with</div>Kotlin, Jetpack Compose, Room, MediaPipe, Vosk, ML Kit, Claude Code</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">status</div>Notes version tested through Play Console. Journal version running on my phone.</div>
-</div>
-
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / overview</p>
-<div style="flex: 3 1 560px; font-size: 19px; line-height: 1.7; color: #34382F">
-<p style="margin: 0">Capture text, voice, photos and files in seconds, and on-device AI makes them searchable by meaning. No account, no cloud.</p>
-<p style="margin: 20px 0 0">It started as a notes app and became a journal once testing showed what was missing.</p>
-</div>
+<section class="sec" id="testing">
+  <h2>What testers told me</h2>
+  <p>I ran a closed test on Google Play with friends and family.</p>
+  <ul class="pairs">{heard.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+  <p class="big">These fixes made the app clearer. They didn't give anyone a reason to open it tomorrow.</p>
 </section>
 
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / the problem</p>
-<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<p style="margin: 0">Note apps give you a tool but no reason to use it. Fast capture and good search only pay off if you come back often, and most sync your personal writing to a cloud by default.</p>
-<div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #D4E4CB; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">People need a daily reason to capture, an app that does the filing, and things brought back when they matter, all without third-party servers.</div>
-</div>
+<section class="sec" id="pivot">
+  <h2>Why it became a journal</h2>
+  <p>I mostly used it to journal, and every quick capture cluttered the feed. People remember by time, and the feed had no idea of days. Same six captures, two ways to keep them:</p>
+  <div class="keys sw" role="group" aria-label="How the captures are organised"><button class="key" type="button" id="b-feed" aria-pressed="true">As a feed</button><button class="key" type="button" id="b-days" aria-pressed="false">As days</button></div>
+  <ul class="board feed" id="board">{caps.map(([t, h, d], i) => <li data-d={d} data-h={h} style={`--o: ${i}`}><time>{h}</time><p>{t}</p></li>)}
+    {['Mon', 'Wed', 'Thu'].map((d) => <li class="day" data-day={d}>{{ Mon: 'Monday', Wed: 'Wednesday', Thu: 'Thursday' }[d]}</li>)}</ul>
+  <p class="note" id="boardsay" aria-live="polite">One pile, and no idea what belongs together.</p>
+  <p class="big">Journals can't hold a trip folder. Note apps never bring anything back. Organised by day, Capsule could do both.</p>
+  <details class="more"><summary>The five apps I compared</summary><div class="tw"><table><thead><tr><th scope="col">App</th><th scope="col">Reason to come back</th><th scope="col">Lesson</th></tr></thead><tbody>{apps.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div></details>
 </section>
 
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / where it started</p>
-<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<p style="margin: 0">It grew out of a university project about an always-listening device. That was too invasive for something this personal, so capture became a choice, and the job was making it fast.</p>
-<p style="margin: 20px 0 0">mymind proved search by meaning beats folders, but it's cloud-based, paid and built for visual inspiration. I wanted free, on the phone, and built for things people lose, like backup codes and travel documents.</p>
-</div>
+<section class="sec" id="days">
+  <h2>Designing around the day</h2>
+  <p>Two places now. <strong>Days</strong> takes quick, untitled moments. <strong>Notes</strong> holds titled bundles you can share, like a trip folder, and a dated note shows up on Today while its dates are on.</p>
+  <div class="rail shots app" tabindex="0" role="group" aria-label="Capsule redesign">
+    <figure><div class="pic"><img src="/images/capsule-today-reflected.png" alt="Today after reflecting: the evening reflection pinned above the day's moments" loading="lazy" /></div><figcaption>Today</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-notes.png" alt="Notes feed: pinned and earlier notes as cards" loading="lazy" /></div><figcaption>Notes</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-capture-shortcut.png" alt="Capture sheet opened over another app, with a photo, voice clip and text" loading="lazy" /></div><figcaption>Capture, over any app</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-reflect.png" alt="Reflect screen: a mood rating and two short prompts about the day" loading="lazy" /></div><figcaption>Reflect</figcaption></figure>
+  </div>
+  <dl class="pts three">
+    <div><dt>Capture</dt><dd>Moments save straight to today, so the common path has no decisions.</dd></div>
+    <div><dt>Close out the day</dt><dd>After three or more moments, an evening card offers a prompt and an optional mood. "Not tonight" carries no penalty.</dd></div>
+    <div><dt>Small rules</dt><dd>Days run 4 AM to 4 AM, so a late night still counts as today.</dd></div>
+  </dl>
+  <details class="more"><summary>Every finding, and what I decided</summary><ul class="pairs">{found.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul></details>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / version one</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Dump and retrieve</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">One rule: you never organise anything. No folders, no tags. Everything runs on the device, and each piece came with a tradeoff.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 36px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #2F5D3A">voice</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The phone's own speech recogniser, or Vosk if it has none. The 1 GB accurate model is opt-in.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4A26">images</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">ML Kit reads the text inside screenshots and photos.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #305A85">search</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">"Passport stuff" finds a note that never says passport, and long notes are chunked so buried details surface.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B4B92">storage</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">One note holds text, voice, images and files. No sync, a 14-day trash.</p></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #E9EFE4">
-<img src="/images/capsule-v1-feed.png" alt="Capsule v1 home: notes as cards in a two-column grid, with search and type filters above" width="720" height="1600" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-<img src="/images/capsule-v1-capture.png" alt="Capsule v1 capture sheet: title, text, and buttons for voice, camera and attachments" width="720" height="1600" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-<img src="/images/capsule-v1-search.png" alt="Searching 'vacation' in Capsule v1 finds the Japan Trip note as a meaning match, though it never says vacation" width="720" height="1600" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-</div>
+<section class="sec" id="trade">
+  <h2>What I gave up</h2>
+  <dl class="pts four">
+    <div><dt>Always-on recording</dt><dd>You start every capture.</dd></div>
+    <div><dt>A simple promise</dt><dd>My first PRD said no data leaves the phone. Sharing broke that, so I rewrote it: no third-party servers.</dd></div>
+    <div><dt>Sorting at capture</dt><dd>I dropped a Journals and Scraps split: it's two folders in disguise.</dd></div>
+    <div><dt>Leaning on AI</dt><dd>Meaning search runs on a small on-device model. Anything heavier is optional.</dd></div>
+  </dl>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / testing</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">What testers told me</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">I ran a closed test on Google Play with friends and family. Four things kept coming back.</p>
-</div>
-</div>
-<div style="margin-top: 32px; overflow-x: auto">
-<table class="t" style="min-width: 760px">
-<thead><tr><th scope="col" style="width: 28%">What testers said or did</th><th scope="col" style="width: 34%">What it told me</th><th scope="col" style="width: 38%">What I changed</th></tr></thead>
-<tbody>
-<tr><th scope="row" style="font-weight: 600" data-label="What testers said or did">"How is this different from Keep?"</th><td data-label="What it told me">The grid, top search bar and corner button made it look like a Keep clone</td><td data-label="What I changed">Bottom navigation, a raised capture button, single-column cards that show what each note holds</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="What testers said or did">Asked for colours, pins, checklists</th><td data-label="What it told me">Some were real needs, others were workarounds for search they didn't trust yet</td><td data-label="What I changed">Tried checklists, then pulled them. Left out colours and pins, because better retrieval solves what they're for</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="What testers said or did">Hard to use one-handed</th><td data-label="What it told me">The main actions sat at the top of a tall screen</td><td data-label="What I changed">Capture and search moved under the thumb</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="What testers said or did">My mom couldn't follow it without onboarding</th><td data-label="What it told me">Search by meaning is invisible until it works, and a new install has nothing to search</td><td data-label="What I changed">Seeded demo capsules, each built around a search keywords can't answer</td></tr>
-</tbody>
-</table>
-</div>
-<p style="margin: 40px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.2; letter-spacing: -1px; max-width: 880px">These fixes made the app clearer. They didn't give anyone a reason to open it tomorrow.</p>
+<section class="sec" id="ahead">
+  <h2>What's next, and what stuck</h2>
+  <p>Next is a test against targets I set before building. These are targets, not results yet.</p>
+  <Stats items={[['0', '', 'Decisions', 'Before a quick capture saves'], ['4+', 'days', 'A week with an entry', 'Over 3 weeks'], ['80', '%', 'Pick Days or Notes right', 'First time'], ['60', '%', 'Find recall unprompted', 'Within 2 weeks']]} />
+  <dl class="pts three">
+    <div><dt>A feature nobody finds isn't working</dt><dd>Meaning search was the best thing in v1, and even I barely used it.</dd></div>
+    <div><dt>Requests point at a problem</dt><dd>Asking for pins meant they didn't trust the app to find things yet.</dd></div>
+    <div><dt>My own use was only the start</dt><dd>My mom needing onboarding showed what I couldn't see as the builder.</dd></div>
+  </dl>
 </section>
+<Next href="/work/coil/" name="Coil" line="A wind-up staple gun" img="/images/coil-p25_1.jpg" w={600} h={600} />
+</div>
+<style>
+  .h { display: grid; gap: 40px 64px; padding-block: 34px 52px; }
+  .ht h1 { color: var(--accent); font-size: clamp(60px, 11vw, 150px); display: flex; align-items: center; gap: .16em; line-height: 1; } .ht h1 svg { width: .72em; fill: currentColor; }
+  .demo { margin-top: 32px; } .dt { font-weight: 700; margin-bottom: 12px; } .demo .note { margin-top: 18px; max-width: 34em; }
+  .phone { width: min(100%, 340px); aspect-ratio: 376 / 700; margin-inline: auto; background: #FAFAFA; border-radius: 40px; box-shadow: 0 0 0 9px #14100E; padding: 26px 16px 0; overflow: hidden; display: flex; flex-direction: column; }
+  form { display: flex; align-items: center; gap: 10px; background: #E8E5E3; border-radius: 99px; padding: 0 16px; } form svg { width: 22px; fill: #644B40; flex: none; } input { flex: 1; min-width: 0; height: 50px; border: 0; background: none; font: 400 17px Roboto, sans-serif; color: inherit; outline: 0; } form:focus-within { outline: 3px solid var(--key); outline-offset: 2px; }
+  .res { flex: 1; overflow-y: auto; margin-top: 6px; padding-bottom: 20px; scrollbar-width: none; font-size: 15px; line-height: 1.42; }
+  .res :global(h3) { font: 700 14px Roboto, sans-serif; letter-spacing: 0; color: #644B40; margin: 16px 4px 8px; } .res :global(ul) { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .res :global(li) { background: #F3F2F1; border: 1px solid #D7C8C1; border-radius: 18px; padding: 11px 12px; animation: in .3s both cubic-bezier(.2,.8,.2,1); } .res :global(li b) { display: block; color: #9D5534; font-size: 12px; margin-bottom: 4px; } .res :global(mark) { background: #F2D9CB; color: inherit; border-radius: 3px; } .res :global(.none) { margin: 20px 4px; color: #644B40; } @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  .sw { margin-top: 26px; }
+  .board { list-style: none; margin-top: 26px; display: grid; gap: 12px; } .board li:not(.day) { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; line-height: 1.4; } .board time { font-weight: 700; font-size: 14px; color: var(--accent); }
+  .board.feed { grid-template-columns: 1fr 1fr; } .board.feed .day { display: none; } .board .day { font: 700 24px var(--display); }
+  .board.byday { gap: 10px; } .board + .note { margin-top: 14px; min-height: 1.5em; }
+  .big { margin-top: 44px !important; }
+  .tw { overflow-x: auto; } table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: 16px; } th, td { padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; } thead th { border: 0; color: var(--muted); }
+  @media (min-width: 800px) {
+    .h { grid-template-columns: 7fr 5fr; align-items: center; }
+    .board.feed { grid-template-columns: repeat(3, 1fr); }
+    .board.byday { grid-template-columns: repeat(3, 1fr); gap: 12px 24px; align-items: stretch; grid-auto-flow: dense; }
+    .board.byday [data-day="Mon"], .board.byday [data-d="Mon"] { grid-column: 1; } .board.byday [data-day="Wed"], .board.byday [data-d="Wed"] { grid-column: 2; } .board.byday [data-day="Thu"], .board.byday [data-d="Thu"] { grid-column: 3; }
+  }
+</style>
+<script>
+  import { log } from '../../scripts/moments';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  // Search. Word matches are real; meaning matches come from a hand-written list per capture.
+  const items: [string, string, string][] = [
+    ['Moment', 'Pastéis de nata at Manteigaria before the tram. Still warm.', 'food breakfast bakery dessert sweet snack coffee eat hungry portugal'],
+    ['Note', 'Lisbon trip. Tram 28 from Martim Moniz before 9, or it fills up.', 'travel holiday vacation transport portugal bus commute'],
+    ['Moment', 'Miradouro da Senhora do Monte. The whole city in one look.', 'view somewhere viewpoint sunset lookout scenery photo pretty travel vacation portugal'],
+    ['File', 'tram-28-times.pdf', 'transport timetable schedule bus travel'],
+    ['Note', 'ID scans, visa copy, travel insurance.', 'passport documents papers border airport travel identity vacation'],
+    ['Note', 'Backup codes for email. Keep these offline.', 'locked password login account 2fa security recover access'],
+    ['Moment', 'Landed. The Tejo looks like the sea from up here.', 'flight plane airport view arrival travel vacation water ocean portugal somewhere'],
+    ['Voice', 'Leak under the sink again. Call the building.', 'plumber repair broken water home fix kitchen landlord'],
+  ];
+  const stop = new Set(['a', 'an', 'the', 'with', 'my', 'of', 'out', 'in', 'on', 'for', 'stuff', 'to', 'i', 'it', 'something', 'thing', 'things', 'where', 'what', 'is', 'was', 'and']);
+  const res = $('res'), q = $<HTMLInputElement>('q');
+  const card = ([kind, text]: string[], hit = '') => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = kind; li.append(b); const at = hit ? text.toLowerCase().indexOf(hit) : -1; if (at < 0) li.append(text); else { const m = document.createElement('mark'); m.textContent = text.slice(at, at + hit.length); li.append(text.slice(0, at), m, text.slice(at + hit.length)); } return li; };
+  const block = (name: string, cards: HTMLElement[]) => { if (!cards.length) return []; const h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = name; ul.append(...cards); return [h, ul]; };
+  const find = (raw: string) => {
+    const ts = raw.toLowerCase().split(/[^\p{L}\d]+/u).filter((t) => t.length > 1 && !stop.has(t));
+    if (!ts.length) { res.replaceChildren(...block('Everything', items.map((i) => card(i)))); return; }
+    const word: HTMLElement[] = [], mean: HTMLElement[] = [];
+    for (const i of items) { const hit = ts.find((t) => i[1].toLowerCase().includes(t)); if (hit) word.push(card(i, hit)); else if (ts.some((t) => t.length > 2 && i[2].split(' ').some((c) => c.startsWith(t) || (c.length > 3 && t.startsWith(c))))) mean.push(card(i)); }
+    if (!word.length && !mean.length) { const p = document.createElement('p'); p.className = 'none'; p.textContent = 'Nothing like that among these eight captures.'; res.replaceChildren(p); return; }
+    res.replaceChildren(...block('Word matches', word), ...block('Meaning matches', mean)); res.scrollTop = 0;
+  };
+  let typing = 0;
+  const ask = (t: string) => { clearInterval(typing); log('search', () => `Searched Capsule for "${t}"`); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { q.value = t; find(t); return; } let n = 0; q.value = ''; typing = window.setInterval(() => { q.value = t.slice(0, ++n); if (n >= t.length) { clearInterval(typing); find(t); } }, 28); };
+  $('asks').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { ask(b.textContent!); if (innerWidth < 800) q.closest<HTMLElement>('.phone')!.scrollIntoView({ block: 'center', behavior: 'smooth' }); }));
+  q.addEventListener('input', () => { clearInterval(typing); find(q.value); }); $('sf').addEventListener('submit', (e) => { e.preventDefault(); find(q.value); q.blur(); }); find('');
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / the pivot</p>
-<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1; color: #1F2219">Why it became a journal</h2>
-<p style="margin: 16px 0 0"><strong>My own use.</strong> I mostly used it to journal my day, and the note I valued most was a shared trip folder. Search barely got used, and every quick capture became its own note, cluttering the feed. With one user, I treated these as hypotheses.</p>
-<p style="margin: 16px 0 0"><strong>Heuristic review.</strong> It scored worst on recognition over recall and matching the real world (severity 3 of 4). People remember by time, and the feed had no idea of days.</p>
-<p style="margin: 16px 0 0"><strong>Other apps.</strong> I compared five apps around the space.</p>
-</div>
-</div>
-<div style="margin-top: 28px; overflow-x: auto">
-<table class="t" style="min-width: 680px">
-<thead><tr><th scope="col" style="width: 22%">App</th><th scope="col" style="width: 33%">Reason to come back</th><th scope="col" style="width: 45%">Lesson for Capsule</th></tr></thead>
-<tbody>
-<tr><th scope="row" style="font-weight: 600" data-label="App">Day One</th><td data-label="Reason to come back">On This Day, reminders, streaks</td><td data-label="Lesson for Capsule">Resurfacing works. Streaks cause guilt</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="App">Apple Journal</th><td data-label="Reason to come back">Prompts from your photos and places</td><td data-label="Lesson for Capsule">Prompts from your own data work, and people expect a lock</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="App">Pixel Journal</th><td data-label="Reason to come back">On-device AI prompts</td><td data-label="Lesson for Capsule">Works, but only on some phones. One long feed, no sense of days</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="App">Google Keep</th><td data-label="Reason to come back">Reminders only</td><td data-label="Lesson for Capsule">Fast capture, but nothing brings notes back</td></tr>
-<tr><th scope="row" style="font-weight: 600" data-label="App">TripIt</th><td data-label="Reason to come back">Alerts during a trip</td><td data-label="Lesson for Capsule">Showing documents on the dates they matter works</td></tr>
-</tbody>
-</table>
-</div>
-<div style="margin-top: 40px; padding: 36px 40px; border-radius: 26px; background: #1F2219; color: #FAF7F0">
-<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #A9D39C">the gap</p>
-<p style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.35; letter-spacing: -0.6px">Journals give you a reason to return but can't hold a trip folder. Note apps capture well but never bring anything back. Capsule could do both if it was organised by day.</p>
-</div>
-</section>
-
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">07 / the redesign</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Designing around the day</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">The app now has two places, and a note with dates shows up on Today while those dates are on.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div style="padding: 28px; border-radius: 24px; background: #D4E4CB"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.8px">Days</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #34402F">Quick, timestamped moments. No title to fill in.</p></div>
-<div style="padding: 28px; border-radius: 24px; background: #CFE0F0"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.8px">Notes</h3><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #36465A">Titled bundles you can share whole, like a trip folder.</p></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #E9EFE4">
-<img src="/images/capsule-today-reflected.png" alt="Today after reflecting: the evening reflection pinned above the day's moments" width="412" height="915" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-<img src="/images/capsule-notes.png" alt="Notes feed: pinned and earlier notes as cards with text, images and audio" width="412" height="915" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-<img src="/images/capsule-reflect.png" alt="Reflect screen: a mood rating and two short prompts about the day" width="412" height="915" loading="lazy" style="width: 240px; max-width: 100%; height: auto; border-radius: 30px; display: block; box-shadow: 0 1px 2px rgba(30,30,20,.06), 0 12px 32px rgba(30,30,20,.10)">
-</div>
-<div style="margin-top: 32px; overflow-x: auto">
-<table class="t" style="min-width: 620px">
-<thead><tr><th scope="col" style="width: 45%">Finding</th><th scope="col" style="width: 55%">Decision</th></tr></thead>
-<tbody>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">Quick captures cluttered the feed</th><td data-label="Decision">Every capture is filed under today, untitled</td></tr>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">Journaling was my main use</th><td data-label="Decision">Today is the home screen</td></tr>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">A shared trip folder mattered most</th><td data-label="Decision">Notes: titled bundles you can share</td></tr>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">Travel apps show documents on the right dates</th><td data-label="Decision">Dated notes appear on Today, through a date check, not AI</td></tr>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">Recall goes undiscovered</th><td data-label="Decision">On this day, an opt-in weekly look-back, search by date and meaning</td></tr>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">Streaks cause guilt</th><td data-label="Decision">No streaks. Empty days stay plain grey. An app lock</td></tr>
-<tr><th scope="row" style="font-weight: 500" data-label="Finding">On-device AI only works on some phones</th><td data-label="Decision">Everything works without AI. Evening prompts come from templates</td></tr>
-</tbody>
-</table>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; margin-top: 40px; font-size: 15px; line-height: 1.6; color: #34382F">
-<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Capture</h3>One sheet for text, voice, photo or file. Moments save straight to today, so the common path has no decisions.</div>
-<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Close out the day</h3>After three or more moments, an evening card offers a prompt from the day and an optional mood. "Not tonight" carries no penalty.</div>
-<div><h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px; color: #1F2219">Small rules</h3>Days run 4 AM to 4 AM, so a late night still counts as today. Moments and notes convert into each other.</div>
-</div>
-</section>
-
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">08 / tradeoffs</p>
-<div style="flex: 3 1 560px; display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 1.6; color: #34382F">
-<p style="margin: 0"><strong style="color: #1F2219">You start every capture.</strong> No always-on recording.</p>
-<p style="margin: 0"><strong style="color: #1F2219">No third-party servers.</strong> My first PRD said no data leaves the phone. That stopped being true once sharing existed, so I rewrote it.</p>
-<p style="margin: 0"><strong style="color: #1F2219">No sorting at capture time.</strong> I dropped a Journals and Scraps split: it's two folders in disguise.</p>
-<p style="margin: 0"><strong style="color: #1F2219">AI as an extra.</strong> Meaning search runs on a small on-device model, and anything heavier is optional.</p>
-</div>
-</section>
-
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">09 / where it stands</p>
-<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">The journal version runs on my phone, and testers get it next. These are targets, not results yet.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-top: 32px">
-<div style="padding: 22px; border-radius: 20px; background: #D4E4CB"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">0</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #34402F">decisions before a quick capture saves</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #D4E4CB"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">4+</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #34402F">days a week with an entry, over 3 weeks</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #D4E4CB"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">≤2</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #34402F">taps to trip documents on a travel day</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #D4E4CB"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">80%</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #34402F">guess Days or Notes right first time</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #D4E4CB"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">60%</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #34402F">find recall features unprompted in 2 weeks</p></div>
-</div>
-</section>
-
-<section style="padding: 88px 0 0">
-<p style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">10 / what I learned</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">A feature nobody finds isn't working</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Meaning search was the best thing in v1, and even I barely used it.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Feature requests point at a problem</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Asking for pins meant they didn't trust the app to find things yet.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">My own use was the start</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">My mom needing onboarding showed what I couldn't see as the builder.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Building changed how I design</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Knowing what a small on-device model can do shaped the screens.</p></div>
-</div>
-</section>
-
-<a href="/work/coil/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #F3E6B8; text-decoration: none">
-<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E5A17">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">Coil</p></div>
-<span class="go" style="font-size: 36px">→</span>
-</a>
-
-</div>
-</Base>
+  // Feed or days
+  const board = $('board'), cards = [...board.children] as HTMLElement[], order = ['Mon', 'Wed', 'Thu'];
+  const mins = (e: HTMLElement) => { const [h, m] = e.dataset.h!.split(':').map(Number); return h * 60 + m; };
+  const by = (days: boolean) => {
+    const f = () => {
+      board.className = 'board ' + (days ? 'byday' : 'feed');
+      if (!days) board.append(...cards); else for (const d of order) board.append(cards.find((c) => c.dataset.day === d)!, ...cards.filter((c) => c.dataset.d === d).sort((a, b) => mins(a) - mins(b)));
+      $('b-feed').setAttribute('aria-pressed', String(!days)); $('b-days').setAttribute('aria-pressed', String(days));
+      $('boardsay').textContent = days ? 'Filed by when they happened. Nobody had to sort anything.' : 'One pile, and no idea what belongs together.';
+    };
+    const d = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } };
+    if (!d.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { f(); return; }
+    cards.forEach((c, i) => c.style.setProperty('view-transition-name', 'cap' + i)); d.startViewTransition(f).finished.finally(() => cards.forEach((c) => c.style.removeProperty('view-transition-name')));
+  };
+  $('b-feed').addEventListener('click', () => by(false)); $('b-days').addEventListener('click', () => by(true));
+</script>
+</Bench>

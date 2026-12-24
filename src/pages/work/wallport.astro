@@ -1,119 +1,79 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Bench from '../../layouts/Bench.astro';
+import Summary from '../../components/Summary.astro';
+import Dock from '../../components/Dock.astro';
+import Next from '../../components/Next.astro';
 ---
-<Base title="WallPort | Aaryan Dwivedi" description="A desk that folds into the wall when you're done with it." accent="#8A4357" current="projects">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 24px; box-sizing: border-box">
+<Bench title="WallPort | Aaryan Dwivedi" description="A desk that folds into the wall when you're done with it." theme="wallport">
+<section class="hero"><div class="wrap h">
+  <div class="ht"><h1>WallPort</h1><p class="lede">A desk that folds into the wall when you're done with it.</p>
+    <div class="keys"><button class="key" type="button" id="fold">Fold it away</button></div>
+    <p class="note" id="say" aria-live="polite">Desk down. It takes 63 × 66 cm of your room.</p></div>
+  <div class="scene" id="scene" aria-hidden="true"><div class="unit">
+    <div class="back"><i></i></div><div class="side"></div><div class="top"></div><div class="wall"></div><div class="sill"></div>
+    <svg class="front" viewBox="0 0 874 783"><path fill="#1F2022" fill-rule="evenodd" d="M0 0H874V783H660V735H0ZM22 22V170H130Q194 170 194 106V22ZM216 22V106Q216 170 280 170H574Q638 170 638 106V22ZM660 22V106Q660 170 724 170H852V22ZM22 192V735H638V256Q638 192 574 192Z" /><path fill="#A9ABA9" d="M724 192H852V528H724Q660 528 660 464V256Q660 192 724 192ZM724 550H852V761H660V614Q660 550 724 550Z" /><g fill="#F7F5EC"><circle cx="826" cy="350" r="11" /><circle cx="826" cy="650" r="11" /></g></svg>
+    <div class="desk"><i class="in"></i><i class="out"></i><i class="lip"></i><i class="edge"></i></div>
+  </div></div>
+</div></section>
+<Dock items={[['summary', 'Summary'], ['research', 'Research'], ['shape', 'Finding the shape'], ['final', 'Final unit'], ['model', '1:8 model']]} />
+<div class="wrap">
+<div class="lead"><Summary
+  problem="In a small apartment, a desk takes up floor space all day for a few hours of work."
+  made="A wall unit with room for your tech and a work surface that folds up flat."
+  result="A dimensioned 3D model, technical drawings and a laser-cut 1:8 model to check the fold."
+  facts={[['Role', 'Solo: research, concept, 3D modelling, prototype'], ['Course', 'First-year project, DIDI'], ['Made with', '3D modelling, laser cutting'], ['Materials', 'Bamboo plywood, recycled metal, cork']]} /></div>
 
-<section style="padding: 40px 0 28px">
-<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
-<p class="r d1" style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #8A4357">furniture / first-year project</p>
-<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(52px, 7.5vw, 100px); letter-spacing: -3.5px; line-height: 0.95">WallPort</h1>
-<p class="r d2" style="margin: 18px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #523A41; max-width: 800px">A desk that folds into the wall when you're done with it.</p>
+<section class="sec" id="research">
+  <h2>What's already out there</h2>
+  <p>I compared three compact desks. None combined saving space with a proper place for a monitor and devices.</p>
+  <div class="rail" style="--r: 950 / 676" tabindex="0" role="group" aria-label="SWOT comparisons">
+    {[['A budget fold-out cabinet', 1], ['A space-saving storage desk', 2], ['A curved desk-dresser', 3]].map(([t, n]) => <figure><div class="pic wide dark"><img src={`/images/wallport-swot${n}.jpg`} alt={`SWOT: ${t}`} loading="lazy" /></div><figcaption>{t}</figcaption></figure>)}
+  </div>
 </section>
-<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #F2DDE3">
-<img src="/images/wallport-final-3q.jpg" alt="WallPort 3D model: wall unit with shelves and a fold-down desk, shown open with dimensions" style="display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; border-radius: 16px">
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">role</div>Solo: research, concept, 3D modelling, prototype</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">course</div>First-year project, DIDI</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">made with</div>3D modelling, laser cutting, a 1:8 model</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">materials</div>Bamboo plywood, recycled metal, cork</div>
-</div>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / the problem</p>
-<div style="flex: 3 1 560px">
-<p style="margin: 0 0 0; font-size: 17px; line-height: 1.7; color: #34382F">In a small apartment, a desk takes up floor space all day for a few hours of work.</p>
-</div>
-</div><div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #F2DDE3; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">A wall-mounted desk with room for your tech, that gives the floor back afterwards.</div>
+<section class="sec" id="shape">
+  <h2>From desk to wall</h2>
+  <p>Freestanding desks slowly became a wall unit. Then I tested how the shelves frame the screen and where the surface folds down.</p>
+  <div class="duo"><figure><img src="/images/wallport-solution.jpg" alt="Early concepts: freestanding desks evolving into a wall unit" width="1424" height="567" loading="lazy" /><figcaption>Off the floor</figcaption></figure>
+    <figure><img src="/images/wallport-iterations.jpg" alt="Two wall-unit iterations with shelves and a fold-down surface" width="1381" height="732" loading="lazy" /><figcaption>Framing the screen</figcaption></figure></div>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / research</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">What's already out there</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">I compared three compact desks. None combined saving space with a proper place for a monitor and devices.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="border-radius: 22px; overflow: hidden"><img src="/images/wallport-swot1.jpg" alt="SWOT of a budget fold-out desk cabinet" style="width: 100%; display: block"></div></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="border-radius: 22px; overflow: hidden"><img src="/images/wallport-swot2.jpg" alt="SWOT of a space-saving storage desk" style="width: 100%; display: block"></div></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="border-radius: 22px; overflow: hidden"><img src="/images/wallport-swot3.jpg" alt="SWOT of a curved desk-dresser" style="width: 100%; display: block"></div></figure>
-</div>
+<section class="sec" id="final">
+  <h2>The final unit</h2>
+  <p>Rounded cut-outs, built-in shelves and a surface that disappears. It lines up with UN goals 11 and 12: sustainable cities and responsible consumption.</p>
+  <figure class="full"><img src="/images/wallport-final-front.jpg" alt="Front view of WallPort open and closed" width="1282" height="542" loading="lazy" /><figcaption>Open and closed</figcaption></figure>
+  <dl class="pts three">
+    <div><dt>Bamboo plywood</dt><dd>Strong and fast-growing. Body, shelves and work surface.</dd></div>
+    <div><dt>Recycled metal</dt><dd>Durable. Hinges, wall mounts and joints.</dd></div>
+    <div><dt>Cork</dt><dd>Renewable and soft. Back panels for pinning things up.</dd></div>
+  </dl>
+  <figure class="full"><img src="/images/wallport-technical.jpg" alt="Technical drawings of WallPort in several views, dimensioned in centimetres" width="1180" height="837" loading="lazy" /><figcaption>Dimensions in centimetres</figcaption></figure>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / iterations</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">From desk to wall</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">After the early sketches, I tested how the shelves frame the screen and where the surface folds down.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 16 / 10; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/wallport-solution.jpg" alt="Early concepts: freestanding desks evolving into a wall unit" style="width: 100%; height: 100%; object-fit: contain; display: block"></div></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 16 / 10; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/wallport-iterations.jpg" alt="Two wall-unit iterations with shelves and a fold-down surface" style="width: 100%; height: 100%; object-fit: contain; display: block"></div></figure>
-</div>
+<section class="sec" id="model">
+  <h2>A 1:8 model</h2>
+  <p>Laser-cut to check the proportions and the fold.</p>
+  <div class="duo eq"><figure><img src="/images/wallport-lasercut.jpg" alt="Laser cutting parts on the machine bed" width="536" height="565" loading="lazy" /><figcaption>On the laser bed</figcaption></figure>
+    <figure><img src="/images/wallport-prototype.jpg" alt="Assembled 1:8 WallPort model" width="714" height="725" loading="lazy" /><figcaption>Assembled</figcaption></figure></div>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / mood</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">A calm, built-in look</h2>
-
+<Next href="/work/heinz-assist/" name="Heinz-Assist" line="A ketchup stand anyone can pour with" img="/bench/ketchup.webp" w={427} h={731} />
 </div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 0 1 360px"><div style="border-radius: 22px; overflow: hidden"><img src="/images/wallport-moodboard.jpg" alt="Mood board of wall-mounted desks, rounded shelving and monitor arms" style="width: 100%; display: block"></div></figure>
-<p style="flex: 1 1 300px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F; align-self: center">Rounded cut-outs, built-in shelving and furniture that disappears.</p>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / final model</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">The final unit</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Shelves wrap around the screen, and the work surface folds up flat. It lines up with UN goals 11 and 12: sustainable cities and responsible consumption.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 100%"><div style="border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: clamp(12px, 2vw, 24px); display: flex; justify-content: center"><img src="/images/wallport-final-front.jpg" alt="Front view of WallPort open and closed" style="display: block; max-width: 100%; max-height: 520px; width: auto; height: auto"></div></figure>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / materials</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Chosen to last</h2>
-
-</div>
-</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4357">bamboo plywood</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Strong and fast-growing. Body, shelves and work surface.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4357">recycled metal</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Durable. Hinges, wall mounts and joints.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4357">cork</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Renewable and soft. Back panels for pinning things up.</p></div>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">07 / drawings</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Technical sketches</h2>
-
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 100%"><div style="border-radius: 22px; overflow: hidden"><img src="/images/wallport-technical.jpg" alt="Technical drawings of WallPort in several views, dimensioned in centimetres" style="width: 100%; display: block"></div></figure>
-</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">08 / prototype</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">A 1:8 model</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Laser-cut to check the proportions and the fold.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="border-radius: 22px; overflow: hidden; aspect-ratio: 1"><img src="/images/wallport-lasercut.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block" alt="Laser cutting parts on the machine bed"></div></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="border-radius: 22px; overflow: hidden; aspect-ratio: 1"><img src="/images/wallport-prototype.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block" alt="Assembled 1:8 WallPort model with cork panels"></div></figure>
-</div>
-</section>
-<a href="/work/heinz-assist/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #F3D3CC; text-decoration: none">
-<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9A3B2E">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">Heinz-Assist</p></div>
-<span class="go" style="font-size: 36px">→</span>
-</a>
-</div>
-</Base>
+<style>
+  .h { display: grid; gap: 10px 40px; padding-block: 40px 30px; } .hero h1 { font-size: clamp(64px, 11vw, 156px); } .ht .keys { margin-top: 28px; } .ht .note { margin-top: 18px; color: #3E4138; font-size: 17px; min-height: 1.5em; }
+  /* 1em is 1cm of the real thing */
+  .scene { font-size: clamp(2.7px, .92vw, 3.9px); height: 128em; perspective: 330em; display: grid; justify-items: center; }
+  .unit { position: relative; width: 87.4em; height: 78.3em; margin-top: 12em; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(31deg); } .unit > * { position: absolute; }
+  .front { inset: 0; width: 100%; height: 100%; } .back { inset: 1em; bottom: 4.8em; background: #F6F6F2; transform: translateZ(-13em); } .back i { position: absolute; left: 4em; top: 23em; width: 55em; height: 32em; background: #17181A; }
+  .side { left: 0; top: 0; width: 13em; height: 73.5em; background: #101113; transform-origin: 0 0; transform: rotateY(90deg); } .top { left: 0; top: 0; width: 87.4em; height: 13em; background: #2E3033; transform-origin: 0 0; transform: rotateX(90deg) scaleY(-1); }
+  .wall { right: 1em; top: 1em; width: 13em; height: 72em; background: #C9CBC7; transform-origin: 100% 0; transform: rotateY(-90deg); } .sill { left: 1em; bottom: 4.8em; width: 85em; height: 13em; background: #E4E5E0; transform-origin: 0 100%; transform: rotateX(-90deg) scaleY(-1); }
+  .desk { left: 0; bottom: 4.8em; width: 66em; height: 63.3em; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(-90deg); transition: transform 1.1s cubic-bezier(.5,0,.2,1); } .up .desk { transform: rotateX(0deg); }
+  .desk i { position: absolute; } .in, .out { inset: 0; border-radius: 0 7em 0 0; background: #BFC1BE; box-shadow: inset 0 0 0 .5em #A4A6A3; } .in { transform: translateZ(.1em); } .out { transform: translateZ(4em); background: #DCDDD9; border: 2.2em solid #1F2022; border-bottom-width: 1em; box-shadow: none; }
+  .lip { left: 0; top: 0; width: 59em; height: 4em; background: #26282A; transform-origin: 0 0; transform: rotateX(90deg); } .edge { left: 0; top: 0; width: 4em; height: 100%; background: #101113; transform-origin: 0 0; transform: rotateY(-90deg); }
+  .pic.wide { aspect-ratio: 950 / 676; } .pic.dark { background: #000; padding: 6px; }
+  .duo { display: grid; gap: 26px; margin-top: 30px; } .duo img, .full img { width: 100%; height: auto; border-radius: 4px; } .full { margin-top: 34px; } .pts { margin-top: 44px; } .pts + .full { margin-top: 48px; }
+  .eq img { aspect-ratio: 1; object-fit: cover; }
+  @media (min-width: 800px) { .h { grid-template-columns: 1fr 1fr; align-items: center; } .scene { font-size: clamp(3.7px, .4vw, 5.2px); } .duo { grid-template-columns: 1fr 1fr; } .duo:not(.eq) img { aspect-ratio: 2.1; object-fit: cover; } }
+</style>
+<script>
+  import { log, buzz } from '../../scripts/moments';
+  const s = document.getElementById('scene')!, b = document.getElementById('fold')!, say = document.getElementById('say')!;
+  b.addEventListener('click', () => { const up = s.classList.toggle('up'); b.textContent = up ? 'Fold it down' : 'Fold it away'; say.textContent = up ? 'Folded flat. You get your floor back.' : 'Desk down. It takes 63 × 66 cm of your room.'; setTimeout(() => buzz(12), 900); log('fold', () => (up ? 'Folded a desk into the wall' : 'Folded a desk back down')); });
+</script>
+</Bench>

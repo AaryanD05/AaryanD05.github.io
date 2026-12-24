@@ -1,149 +1,106 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Bench from '../../layouts/Bench.astro';
+import Summary from '../../components/Summary.astro';
+import Dock from '../../components/Dock.astro';
+import Next from '../../components/Next.astro';
+import Fizz from '../../components/Fizz.astro';
+const vs = [
+  ['Sensing', 'Reads you without telling you', 'Shows "Sensing..." while your hand is on the lever'],
+  ['The lever', 'MR fluid changes its resistance to steer you', 'A normal lever'],
+  ['Carbonation', `The machine decides what's "optimal"`, 'LEDs mark a suggested zone, and you decide when to stop'],
+  ["When you're neutral", 'Normal behaviour', 'No suggestion at all'],
+];
+const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6', 0, 0.6], ['Lightly sparkling', '1.0 to 2.0', 1, 2], ['Sparkling water', '2.5 to 3.5', 2.5, 3.5], ['Aggressive', '3.5 to 8.0', 3.5, 8]];
 ---
-<Base title="Valence | Aaryan Dwivedi" description="What if the way you feel could change what you drink? A soda maker that reads your state, and tells you what it thinks." accent="#3E6B4F" current="projects">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 24px; box-sizing: border-box">
+<Bench title="Valence | Aaryan Dwivedi" description="A soda maker that reads your state, and tells you what it thinks." theme="valence">
+<section class="hero"><div class="wrap h">
+  <div class="ht"><h1>Valence</h1><p class="lede">What if the way you feel could change what you drink? A soda maker that reads your state, and tells you what it thinks.</p>
+    <p class="note">This demo only reads how much your pointer or finger moves. The concept uses sensors in the lever.</p></div>
+  <Fizz mode="honest" keyText="Hold the lever" hint="Stay still or fidget. It'll notice." />
+</div></section>
+<Dock items={[['summary', 'Summary'], ['brief', 'Brief'], ['hidden', 'Phase 2'], ['honest', 'Phase 3'], ['inside', 'Inside'], ['form', 'Form'], ['learned', 'Learned']]} />
+<div class="wrap">
+<div class="lead"><Summary
+  problem="Could a domestic object sense how you feel and respond to it, without quietly taking over?"
+  made="A redesigned soda maker that senses arousal through its lever and suggests a level of fizz."
+  result="A full concept: behaviour, CAD, technical drawings and renders. The biggest change was from steering people to asking them."
+  facts={[['Course', 'PrS201 Design Objects, DIDI'], ['Phase 2', 'Concept, behaviour, anatomy'], ['Phase 3', 'Redesign, CAD, drawings, renders'], ['Started from', 'Crownline SM-455 soda maker']]} /></div>
 
-<section style="padding: 40px 0 28px">
-<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
-<p class="r d1" style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #3E6B4F">product design / speculative object / 2026</p>
-<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(52px, 7.5vw, 100px); letter-spacing: -3.5px; line-height: 0.95">Valence</h1>
-<p class="r d2" style="margin: 18px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #2E4A38; max-width: 800px">What if the way you feel could change what you drink? A soda maker that reads your state, and tells you what it thinks.</p>
+<section class="sec" id="brief">
+  <div class="split"><div><h2>Take apart a soda maker, then rethink it</h2>
+    <p class="gap">Carbonation acts on the nervous system through the trigeminal and vagus nerves. And arousal can be read from skin conductance (EDA) and grip. So one lever could sense you, and one drink could answer.</p></div>
+    <figure><div class="white"><img src="/images/valence-crownline.jpg" alt="The original Crownline SM-455 soda maker" width="922" height="922" loading="lazy" /></div><figcaption>The starting point, a Crownline SM-455</figcaption></figure></div>
+  <h3 class="sub">The carbonation scale</h3>
+  <ul class="scale">{scale.map(([n, r, a, b]) => <li><b>{n}</b><span>{r}</span><i style={`--a: ${a / 8}; --b: ${(b - a) / 8}`}></i></li>)}</ul>
+  <p class="note">In vol/vol. My hypothesis: 1.0 to 2.0 calms, and 3.5 to 4.5 mildly alerts.</p>
 </section>
-<figure style="margin: 0">
-<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #DCE5DF">
-<img src="/images/valence-render1.jpg" alt="AI-generated render of Valence soda maker on a kitchen counter, green LEDs lit" style="display: block; height: 440px; max-width: 100%; width: auto; object-fit: cover; border-radius: 16px">
-<img src="/images/valence-render3.jpg" alt="AI-generated render of Valence from the front with a lemon beside it" style="display: block; height: 440px; max-width: 100%; width: auto; object-fit: cover; border-radius: 16px">
-<img src="/images/valence-render2.jpg" alt="AI-generated render of Valence from the side showing the rear canister indicator" style="display: block; height: 440px; max-width: 100%; width: auto; object-fit: cover; border-radius: 16px">
-</div>
-<figcaption style="margin-top: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">AI-generated concept renders</figcaption>
-</figure>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">course</div>PrS201 Design Objects, DIDI</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">phase 2</div>Concept, behaviour, anatomy</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">phase 3</div>Redesign, CAD, drawings, renders</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">starting object</div>Crownline SM-455 soda maker</div>
-</div>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / the brief</p>
-<div style="flex: 3 1 560px">
-<p style="margin: 0 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Take apart an everyday soda maker, the Crownline SM-455, then reimagine it with more interactivity and a stronger emotional connection.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 0 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/valence-crownline.jpg" alt="The original Crownline SM-455 soda maker" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">The starting point</figcaption></figure>
-<div style="flex: 1 1 360px; align-self: center; font-size: 17px; line-height: 1.7; color: #34382F"><p style="margin: 0">Two pieces of research shaped it. Carbonation acts on the nervous system, through the trigeminal and vagus nerves. And arousal can be read from skin conductance (EDA) and grip.</p></div>
-</div><div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #DCE5DF; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">Can a domestic object close that loop?</div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / research</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">The carbonation scale</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">My hypothesis: low carbonation (1.0 to 2.0 vol/vol) calms, and high carbonation (3.5 to 4.5) mildly alerts.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px"><div style="flex: 1 1 180px; padding: 18px 20px; border-radius: 16px; background: #E4E4E0; color: #34382F"><p style="margin: 0; font-weight: 600; font-size: 16px">Undetectable</p><p style="margin: 4px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px">under 0.6 vol/vol</p></div><div style="flex: 1 1 180px; padding: 18px 20px; border-radius: 16px; background: #CFE0F0; color: #1F3A55"><p style="margin: 0; font-weight: 600; font-size: 16px">Lightly sparkling</p><p style="margin: 4px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px">1.0 to 2.0</p></div><div style="flex: 1 1 180px; padding: 18px 20px; border-radius: 16px; background: #D4E4CB; color: #24442E"><p style="margin: 0; font-weight: 600; font-size: 16px">Sparkling water</p><p style="margin: 4px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px">2.5 to 3.5</p></div><div style="flex: 1 1 180px; padding: 18px 20px; border-radius: 16px; background: #F3D3CC; color: #5C2A22"><p style="margin: 0; font-weight: 600; font-size: 16px">Aggressive</p><p style="margin: 4px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px">3.5 to 8.0</p></div></div>
-</section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / phase 2</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">The hidden agent</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">My first version looked like a normal soda maker. But it quietly read you through the lever, adjusted the carbonation, and used MR fluid to make the lever heavier or lighter, nudging you toward neutral without you knowing.</p>
-</div>
-</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">what it shows</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">An easy lever, LEDs guiding you to the "optimal" level, a carbonated drink.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">what it hides</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">That your state is being read, and that "optimal" is the machine's decision.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">the social side</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Share the 900 ml bottle, and its fizz tells others something you never chose to disclose.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; margin-top: 32px; padding: 36px 40px; border-radius: 26px; background: #1F2219; color: #FAF7F0">
-<div style="flex: 1 1 320px">
-<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #9FD3AE">where phase 2 ended</p>
-<p style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.35; letter-spacing: -0.6px">Should an appliance be allowed to know more about your state than you do, and quietly act on it?</p>
-</div>
 
-</div>
+<section class="sec" id="hidden">
+  <h2>Phase 2: the hidden agent</h2>
+  <p>My first version looked like a normal soda maker. It read you through the lever, picked the carbonation, and used MR fluid to make the lever heavier or lighter, nudging you toward neutral without you knowing.</p>
+  <div class="split trial"><Fizz mode="hidden" keyText="Pull the lever" hint="Just an ordinary soda maker." />
+    <dl class="pts one"><div><dt>What it shows</dt><dd>An easy lever, and LEDs guiding you to the "optimal" level.</dd></div><div><dt>What it hides</dt><dd>That it's reading you, and that "optimal" is its decision.</dd></div><div><dt>Who else finds out</dt><dd>Share the 900 ml bottle, and its fizz tells others something you never chose to disclose.</dd></div></dl></div>
+  <p class="big">Should an appliance know more about your state than you do, and quietly act on it?</p>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / phase 3</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Making it honest</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Steering someone without their consent was a line I didn't want to cross, even in a speculative object. So I rebuilt the concept around consent.</p>
-</div>
-</div><div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #DCE5DF; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">Valence reads your state and suggests a carbonation level. You see the suggestion, and you decide.</div><div style="margin-top: 32px; overflow-x: auto">
-<table class="t" style="min-width: 640px">
-<thead><tr><th scope="col" style="width: 22%">&nbsp;</th><th scope="col" style="width: 39%">Phase 2: the hidden agent</th><th scope="col" style="width: 39%">Phase 3: Valence</th></tr></thead>
-<tbody>
-<tr><th scope="row" style="font-weight: 600">Sensing</th><td data-label="Phase 2: the hidden agent">Reads you without telling you</td><td data-label="Phase 3: Valence">Shows "Sensing..." when your hand is on the lever</td></tr>
-<tr><th scope="row" style="font-weight: 600">The lever</th><td data-label="Phase 2: the hidden agent">MR fluid changes its resistance to steer you</td><td data-label="Phase 3: Valence">A normal lever. The resistance trick is gone</td></tr>
-<tr><th scope="row" style="font-weight: 600">Carbonation</th><td data-label="Phase 2: the hidden agent">The machine decides what's "optimal"</td><td data-label="Phase 3: Valence">LEDs mark a suggested zone. You decide when to stop</td></tr>
-<tr><th scope="row" style="font-weight: 600">When you're neutral</th><td data-label="Phase 2: the hidden agent">Normal behaviour</td><td data-label="Phase 3: Valence">No suggestion at all. The machine stays out of the way</td></tr>
-</tbody>
-</table>
-</div>
+
+<section class="sec" id="honest">
+  <h2>Phase 3: making it honest</h2>
+  <p>Steering someone without their consent was a line I didn't want to cross, even in a speculative object. So Valence shows its suggestion, and you decide.</p>
+  <ul class="vs"><li aria-hidden="true"><span></span><span>Phase 2</span><span>Phase 3</span></li>{vs.map(([k, a, b]) => <li><b>{k}</b><span data-l="Phase 2">{a}</span><span data-l="Phase 3" class="now">{b}</span></li>)}</ul>
+  <h3 class="sub">How it responds</h3>
+  <p class="p">It never labels you as stressed. The further you are from neutral, the stronger the suggestion.</p>
+  <dl class="pts three"><div><dt>Lethargic</dt><dd>Suggests high, 3.5 to 4.5</dd></div><div><dt>Neutral</dt><dd>Suggests nothing, 2.5 to 3.0</dd></div><div><dt>Agitated</dt><dd>Suggests low, 1.0 to 2.0</dd></div></dl>
+  <div class="rail tall" tabindex="0" role="group" aria-label="Valence renders">
+    {[['render1', 'Valence on a kitchen counter, green LEDs lit', 'At rest'], ['render3', 'Valence from the front with Sensing on its display', 'Sensing'], ['led-high', 'LED strips filling towards a HIGH suggestion', 'Suggesting high'], ['render2', 'Valence from behind, showing the canister indicator', 'Canister level']].map(([f, a, c]) => <figure><div class="pic fill"><img src={`/images/valence-${f}.jpg`} alt={`AI-generated render: ${a}`} loading="lazy" /></div><figcaption>{c}</figcaption></figure>)}
+  </div>
+  <p class="note rn">AI-generated concept renders</p>
+  <figure class="sb"><div class="white"><img src="/images/valence-storyboard.jpg" alt="Six-panel storyboard: bottle, contact, suggestion, meter, drink, equilibrium" width="1024" height="752" loading="lazy" /></div><figcaption>From fitting the bottle to equilibrium</figcaption></figure>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / behaviour</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">How it responds</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">It doesn't label you as stressed. The further you are from neutral, the stronger the suggestion.</p>
-</div>
-</div><div aria-hidden="true" style="margin-top: 32px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #3B6FD8, #5FA8E8 30%, #4FB06A 50%, #F08A7A 70%, #D8402E)"></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">lethargic</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Suggests high carbonation, 3.5 to 4.5 vol/vol.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">neutral</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">No suggestion, 2.5 to 3.0 vol/vol.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">agitated</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Suggests low carbonation, 1.0 to 2.0 vol/vol.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 32px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #EEF3EF">
-<figure style="margin: 0; flex: 0 1 300px"><img src="/images/valence-led-high.jpg" alt="LED strips filling towards a HIGH suggestion" style="width: 100%; aspect-ratio: 5 / 6; object-fit: cover; display: block; border-radius: 16px"><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43; text-align: center">Suggested level: high</figcaption></figure>
-<figure style="margin: 0; flex: 0 1 300px"><img src="/images/valence-led-low.jpg" alt="LED strips showing a LOW suggestion" style="width: 100%; aspect-ratio: 5 / 6; object-fit: cover; display: block; border-radius: 16px"><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43; text-align: center">Suggested level: low</figcaption></figure>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 100%"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/valence-storyboard.jpg" alt="Six-panel storyboard: bottle, contact, suggestion, meter, drink, equilibrium" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Storyboard: from fitting the bottle to equilibrium</figcaption></figure>
-</div>
+
+<section class="sec" id="inside">
+  <h2>What's inside</h2>
+  <p>The sensors feed one arousal score, worked out on the device.</p>
+  <dl class="pts three">
+    <div><dt>EDA sensor</dt><dd>Conductive coating on the lever, 0.5 to 45 μS.</dd></div>
+    <div><dt>Grip</dt><dd>Strain gauges read pressure, steadiness and tremor.</dd></div>
+    <div><dt>Wearable</dt><dd>EDA and HRV over Bluetooth, matched to the right person by ultra-wideband position.</dd></div>
+    <div><dt>Bottle</dt><dd>A magnet tells 350 ml from 900 ml and loads its pressure profile.</dd></div>
+    <div><dt>Pressure</dt><dd>Bottle pressure drives the LED meter, canister pressure a separate strip.</dd></div>
+    <div><dt>Processing</dt><dd>An Arduino Uno R4, powered over USB-C.</dd></div>
+  </dl>
+  <div class="duo"><figure><div class="white"><img src="/images/valence-exploded.jpg" alt="Exploded line drawing of Valence components" width="629" height="772" loading="lazy" /></div><figcaption>Exploded view</figcaption></figure>
+    <figure><div class="white"><img src="/images/valence-drawing.jpg" alt="Dimensioned technical drawing of Valence" width="1026" height="734" loading="lazy" /></div><figcaption>Technical drawing</figcaption></figure></div>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / anatomy</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">How it works inside</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">The sensors feed one arousal score, worked out on the device.</p>
-</div>
-</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">eda sensor</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Conductive coating on the lever. Skin conductance from 0.5 to 45 μS.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">grip dynamics</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Strain gauges in the lever: pressure, steadiness and tremor.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">wearable + uwb</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">EDA and HRV from a paired wearable over Bluetooth, matched to the right person by ultra-wideband position.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">bottle sensing</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">A magnet detects the 350 or 900 ml bottle and loads its pressure profile.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">pressure sensors</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">Bottle pressure drives the live LED meter, canister pressure a separate strip.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #3E6B4F">on-device</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">An Arduino Uno R4 does all the processing, powered over USB-C.</p></div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/valence-exploded.jpg" alt="Exploded line drawing of Valence components" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Exploded view</figcaption></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 4 / 3; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/valence-drawing.jpg" alt="Dimensioned technical drawing of Valence" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Technical drawing</figcaption></figure>
-</div>
+
+<section class="sec" id="form">
+  <h2>From boxy to a slim column</h2>
+  <div class="rail tall" tabindex="0" role="group" aria-label="Form development">
+    <figure><div class="pic pad"><img src="/images/valence-mood.jpg" alt="Mood board: dark stone, black metal, bubbles, light strips" loading="lazy" /></div><figcaption>Dark materials, bubbles and light</figcaption></figure>
+    <figure><div class="pic fill"><img src="/images/valence-form2.jpg" alt="Early boxy grey form" loading="lazy" /></div><figcaption>Early form</figcaption></figure>
+    <figure><div class="pic fill"><img src="/images/valence-form1.jpg" alt="Slimmer dark column form" loading="lazy" /></div><figcaption>Later form</figcaption></figure>
+  </div>
 </section>
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">07 / form</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">From boxy to a slim column</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Matte black with a metal lever, guided by dark materials, bubbles and light.</p>
-</div>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 100%"><div style="border-radius: 22px; overflow: hidden"><img src="/images/valence-mood.jpg" alt="Mood board: dark stone, black metal, bubbles, light strips" style="width: 100%; display: block"></div></figure>
-</div><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; align-items: flex-start">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/valence-form2.jpg" alt="Early boxy grey form" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Early form</figcaption></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden; padding: 16px; box-sizing: border-box"><img src="/images/valence-form1.jpg" alt="Slimmer dark column form" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43">Later form</figcaption></figure>
-</div>
+
+<section class="sec" id="learned">
+  <h2>What stuck</h2>
+  <dl class="pts three">
+    <div><dt>Hidden isn't clever</dt><dd>Phase 2 only worked because you couldn't see it. That was the problem.</dd></div>
+    <div><dt>Suggest, don't steer</dt><dd>The same sensing feels respectful once the person makes the final call.</dd></div>
+    <div><dt>Neutral should be invisible</dt><dd>When nothing needs to change, the best interface is no interface.</dd></div>
+  </dl>
 </section>
-<section style="padding: 88px 0 0">
-<p style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">08 / what I learned</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Hidden isn't clever</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The phase 2 version worked because you couldn't see it. That was the problem.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Suggest, don't steer</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The same sensing feels respectful once the person makes the final call.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Neutral should be invisible</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">When nothing needs to change, the best interface is no interface.</p></div>
+<Next href="/work/capsule/" name="Capsule" line="A journal you search by meaning" img="/images/capsule-today.png" w={412} h={915} />
 </div>
-</section>
-<a href="/work/capsule/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #D4E4CB; text-decoration: none">
-<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #2F5D3A">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">Capsule</p></div>
-<span class="go" style="font-size: 36px">→</span>
-</a>
-</div>
-</Base>
+<style>
+  .h { display: grid; gap: 30px 56px; padding-block: 30px 40px; } .ht .note { margin-top: 26px; max-width: 32em; }
+  .gap { margin-top: 18px; max-width: 34em; } .p { margin-top: 10px; color: var(--muted); }
+  .white { background: #fff; border-radius: 6px; padding: clamp(10px, 2vw, 24px); } .white img { width: 100%; height: auto; } .pic.pad { padding: 10px; }
+  .scale { list-style: none; margin: 18px 0 14px; } .scale li { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 10px 0; } .scale span { color: var(--muted); } .scale i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: linear-gradient(var(--accent), var(--accent)) no-repeat calc(var(--a) / (1 - var(--b)) * 100%) 0 / calc(var(--b) * 100%) 100%, var(--line); }
+  .trial { margin-top: 36px; align-items: center; } .pts.one { grid-template-columns: 1fr; margin-top: 0; } .big { margin-top: 48px !important; }
+  .vs { list-style: none; margin-top: 30px; } .vs li { display: grid; gap: 6px 32px; padding: 16px 0; border-top: 1px solid var(--line); } .vs span { color: var(--muted); } .vs .now { color: var(--ink); } .vs li:first-child { display: none; }
+  .vs [data-l]::before { content: attr(data-l) ': '; font-weight: 600; } .vs .now::before { color: var(--accent); }
+  .rail.tall .pic { aspect-ratio: 4 / 5; } .rail.tall .fill img { object-position: 50% 0; } .rn { margin-top: 14px !important; } .sb { margin-top: 44px; max-width: 860px; } .duo { display: grid; gap: 28px; margin-top: 40px; } .duo .white img { height: clamp(320px, 38vw, 480px); object-fit: contain; }
+  @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; } .scale li { grid-template-columns: 180px 110px 1fr; align-items: center; } .scale i { grid-column: auto; } .duo { grid-template-columns: 5fr 7fr; }
+    .vs li, .vs li:first-child { display: grid; grid-template-columns: 1fr 2fr 2fr; } .vs li:first-child { border: 0; padding-bottom: 6px; font-weight: 600; } .vs [data-l]::before { content: none; } }
+</style>
+</Bench>
