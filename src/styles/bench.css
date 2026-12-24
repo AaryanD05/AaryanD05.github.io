@@ -15,7 +15,7 @@
 /* SimHUD: the dash's condensed DIN-style numerals. The key is the shift light. */
 .p-simhud { --bg: #000000; --band: #0B0E12; --ink: #F4F6F8; --muted: #9AA5B4; --line: #2B333D; --panel: #0B0E12; --accent: #4C9DFF; --hero: #000000; --hero-ink: #F4F6F8; --key: #2F8CFF; --key-edge: #1B5DB0; --key-ink: #00101F; --display: 'Barlow Condensed', 'Bahnschrift', sans-serif; --text: 'Barlow', sans-serif; --track: -.005em; color-scheme: dark; }
 /* Latent: the Sahara tokens from the app */
-.p-latent { --bg: #FAF5EE; --band: #F2ECE4; --ink: #3A302A; --muted: #605850; --line: #DDD3C8; --panel: #FFFFFF; --accent: #A9521D; --hero: #1C1813; --hero-ink: #F0E6D3; --key: #C2652A; --key-edge: transparent; --key-ink: #FFFFFF; --display: 'EB Garamond', serif; --wght: 400; --text: 'Manrope', sans-serif; --track: -.01em; }
+.p-latent { --bg: #FAF5EE; --band: #F2ECE4; --ink: #3A302A; --muted: #605850; --line: #DDD3C8; --panel: #FFFFFF; --accent: #A9521D; --hero: #1C1813; --hero-ink: #F0E6D3; --key: #B85C24; --key-edge: #7A3A13; --key-ink: #FFFFFF; --display: 'EB Garamond', serif; --wght: 400; --text: 'Manrope', sans-serif; --track: -.01em; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -31,14 +31,6 @@ button { font: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gut); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 50; background: #fff; color: #000; padding: 10px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
-/* Header */
-.top { background: var(--hero); color: var(--hero-ink); }
-.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
-.top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.top .mark { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.5px; view-transition-name: mark; }
-.top nav { display: flex; gap: 22px; }
-.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* The key */
 .key { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 18px; border: 0; border-radius: var(--key-r); background: var(--key); color: var(--key-ink); font-weight: 600; font-size: 16px; line-height: 1.2; cursor: pointer; box-shadow: 0 5px 0 var(--key-edge); transition: transform .08s, box-shadow .08s; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -99,7 +91,14 @@ details.more > :last-child { padding-bottom: 20px; }
 .rail figcaption, figcaption { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 @media (min-width: 800px) { .rail { margin-inline: 0; padding-inline: 0; overflow: visible; } .rail figure { flex: 1 1 0; } }
 
-.rail + p { margin-top: 32px; }
+/* Phones only: arrows, a count and one tick per picture, so it's plain there are more to swipe to */
+.swipe { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.swipe .where { flex: 1; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.swipe .ticks { display: flex; gap: 5px; margin-top: 7px; } .swipe .ticks i { flex: 1; max-width: 40px; height: 5px; border-radius: 3px; background: var(--ink); opacity: .22; transition: opacity .2s; } .swipe .ticks i.on { opacity: 1; }
+.swipe .key { width: 52px; padding: 0; } .swipe .key svg { width: 24px; fill: currentColor; } .swipe .key:first-of-type svg { transform: scaleX(-1); }
+@media (min-width: 800px) { .swipe { display: none; } }
+
+.rail + p, .swipe + p { margin-top: 32px; }
 
 /* Dock: jump between sections. Thumb-side on phones, top on desktop. The strip is scroll progress. */
 .dock { position: sticky; top: 0; z-index: 20; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
@@ -112,31 +111,22 @@ details.more > :last-child { padding-bottom: 20px; }
 .prog i { flex: 1; background: var(--line); }
 .p-simhud .prog { height: 7px; gap: 4px; padding: 0 4px; }
 .p-simhud .prog i { border-radius: 1px; } .p-simhud .prog i.on { background: #22E27A; } .p-simhud .prog i.on:nth-child(n+6) { background: #FF3D3D; } .p-simhud .prog i.on:nth-child(n+11) { background: #2F8BFF; }
-/* Coil: a strip of staples being used up */
-.p-coil .prog { height: 9px; justify-content: space-between; padding: 0 8px; }
-.p-coil .prog i { flex: 0 0 16px; background: none; border: 2px solid var(--line); border-bottom: 0; } .p-coil .prog i.on { border-color: var(--accent); }
-/* Latent: one quiet line */
-.p-latent .prog { gap: 0; height: 2px; } .p-latent .prog i { background: transparent; } .p-latent .prog i.on { background: var(--key); }
+/* Coil and Latent: one quiet line */
+.p-coil .prog, .p-latent .prog { gap: 0; height: 3px; } .p-coil .prog i, .p-latent .prog i { background: transparent; } .p-coil .prog i.on, .p-latent .prog i.on { background: var(--accent); }
 @media (max-width: 799px) {
   .dock { position: fixed; inset: auto 0 0; border-bottom: 0; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   body:has(.dock) { padding-bottom: 58px; }
   :root { --dock: 0px; }
 }
 
-/* Next project: a traced outline, the object drops into it */
-.next { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: center; padding-block: clamp(48px, 6vw, 80px); text-decoration: none; }
-.next .slot { position: relative; justify-self: center; border: 2px dashed currentColor; border-radius: 22px; padding: 9px; }
-.next .slot img { border-radius: 14px; opacity: .28; transform: translateY(-10px) rotate(-4deg); transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
-.next:hover .slot img, .next:focus-visible .slot img { opacity: 1; transform: none; }
-.next .disp { font-size: clamp(27px, 6vw, 76px); margin-block: 4px; }
-@media (min-width: 800px) { .next { grid-template-columns: 260px 1fr; gap: 48px; } }
-@media (hover: none) { .next .slot img { opacity: 1; transform: rotate(-4deg); } }
-
-/* Footer */
-.foot { background: #16241E; color: #fff; }
-.p-simhud .foot, .p-latent .foot, .p-coil .foot { background: transparent; color: inherit; border-top: 1px solid var(--line); }
-.foot .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; font-size: 15px; }
-.foot a { display: inline-flex; min-height: 44px; align-items: center; } .foot nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+/* Next project: back on the bench. A traced outline, and the object drops into it. */
+.next { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: center; padding-block: clamp(48px, 5vw, 72px); color: #fff; text-decoration: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+.next .bed { position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; }
+.next .slot { position: relative; justify-self: start; margin-left: 12px; max-width: calc(100% - 12px); } .next .slot::before { content: ''; position: absolute; inset: -12px; border: 3px solid #fff; border-radius: 26px; opacity: .55; }
+.next .slot img { position: relative; border-radius: 14px; transform: translate(9px, -12px) rotate(4deg); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.next:hover .slot img, .next:focus-visible .slot img { transform: none; }
+.next .disp { font-family: inherit; font-weight: 700; letter-spacing: -.03em; font-size: clamp(30px, 6vw, 72px); margin-block: 4px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; } .next .note { color: #fff; font-size: 17px; }
+@media (min-width: 800px) { .next { grid-template-columns: 220px 1fr; gap: 56px; } }
 
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } @view-transition { navigation: none; } }

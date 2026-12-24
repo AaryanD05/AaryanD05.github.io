@@ -1,11 +1,13 @@
 ---
 import { site } from '../data/site';
 ---
-<footer class="site-footer">
+<footer class="foot"><div class="in">
   <span>© {new Date().getFullYear()} Aaryan Dwivedi</span>
-  <nav aria-label="Contact">
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-    <a href={site.linkedin}>LinkedIn</a>
-    <a href={site.cv}>CV (PDF)</a>
-  </nav>
-</footer>
+  <nav aria-label="Contact"><a href={`mailto:${site.email}`}>Email</a><a href={site.linkedin}>LinkedIn</a><a href={site.cv}>CV (PDF)</a></nav>
+</div></footer>
+<style>
+  .foot { background: #16241E; color: #fff; font: 500 16px/1.5 'Bricolage Grotesque', system-ui, sans-serif; }
+  .in { max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; }
+  a { display: inline-flex; min-height: 44px; align-items: center; color: #fff; text-underline-offset: .2em; } nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  a:focus-visible { outline: 3px solid #F4C63D; outline-offset: 3px; }
+</style>

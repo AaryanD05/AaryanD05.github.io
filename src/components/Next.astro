@@ -3,6 +3,7 @@ interface Props { href: string; name: string; line: string; img: string; w: numb
 const { href, name, line, img, w, h, wide } = Astro.props;
 ---
 <a class="next" href={href}>
+  <span class="bed mat-bg" aria-hidden="true"></span>
   <div class="slot" style={wide ? 'width: 100%' : 'width: min(100%, 150px)'}><img src={img} alt="" width={w} height={h} style="width: 100%; height: auto" loading="lazy" /></div>
   <div><p>Next project</p><p class="disp">{name}</p><p class="note">{line}</p></div>
 </a>

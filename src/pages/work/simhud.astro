@@ -7,7 +7,7 @@ import Next from '../../components/Next.astro';
 import Dash from '../../components/Dash.astro';
 const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 to 117'], ['High', '118 to 142'], ['Peak', '143 and up']];
 ---
-<Bench title="SimHUD | Aaryan Dwivedi" description="A race dash for Gran Turismo 7 that runs on any phone, with my heart rate on it." theme="simhud" themeColor="#000000">
+<Bench title="SimHUD | Aaryan Dwivedi" description="A race dash for Gran Turismo 7 that runs on any phone, with my heart rate on it." theme="simhud">
 <section class="hero"><div class="wrap">
   <h1>SimHUD</h1>
   <p class="lede">A race dash for Gran Turismo 7 that runs on any phone, with my heart rate on it.</p>
@@ -15,7 +15,6 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   <div class="drive">
     <div class="keys"><button class="key" type="button" id="gas"><kbd>W</kbd>Throttle</button><button class="key alt" type="button" id="stop"><kbd>S</kbd>Brake</button></div>
     <div class="keys"><button class="key alt" type="button" id="dn" aria-label="Shift down"><kbd>Q</kbd>Shift down</button><button class="key" type="button" id="up" aria-label="Shift up"><kbd>E</kbd>Shift up</button></div>
-    <button class="key alt" type="button" id="snd" aria-pressed="false">Engine sound</button>
   </div>
   <div class="talk"><p id="coach" aria-live="polite">Hold the throttle, then shift when the lights flash blue.</p>
   <p class="note">A simulated car in your browser, drawn with the real dash layout.<span class="kb"> Arrow keys work too: up and down for the pedals, left and right to shift.</span></p></div></div>
@@ -88,14 +87,14 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 <Next href="/work/latent/" name="Latent" line="A browser without a front door" img="/images/latent-browsing.png" w={368} h={834} />
 </div>
 <style>
-  .hero .wrap { padding-block: 16px 36px; }
+  .hero .wrap { padding-block: 30px 36px; }
   .hero h1 { font-size: clamp(76px, 13vw, 180px); line-height: .84; }
   .phone { background: #1B222C; border-radius: clamp(16px, 2.4vw, 30px); padding: clamp(6px, .9vw, 12px) clamp(12px, 2vw, 26px); }
   .hero .phone { margin-block: 26px 26px; }
   @media (min-width: 800px) { .hero .phone { max-width: max(520px, calc((100svh - 400px) * 2.2)); } } .hero .note { margin-top: 6px; }
   .lead { margin-top: 40px; margin-bottom: var(--pad); }
   #coach { min-height: 1.6em; font-size: 19px; font-weight: 600; }
-  #wheel video { width: 100%; max-height: 78vh; border-radius: 8px; background: #000; }
+  #wheel video { height: min(78vh, 760px); width: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
   .lab { margin-top: 28px; } .stage { margin-block: 26px 12px; }
   .lab .phone { max-width: 900px; } .lab .phone.port { max-width: 330px; padding: 24px 9px; }
   .hp { margin-top: 14px; }
@@ -107,21 +106,20 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; border-radius: 6px; background: var(--key); box-shadow: 0 4px 0 var(--key-edge); }
   .pulse ol { list-style: none; margin-top: 10px; } .pulse li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); color: var(--muted); } .pulse li.on { color: var(--z); }
   .shots { display: grid; gap: 14px; margin-top: 28px; } .shots img { height: auto; border-radius: 6px; } .shots img + img { width: 58%; margin-inline: auto; }
-  .drive { display: flex; flex-wrap: wrap; gap: 16px 36px; align-items: center; margin-bottom: 20px; } .key.alt, .key.alt[aria-pressed] { background: #1B222C; color: var(--ink); box-shadow: 0 5px 0 #0B0E12, inset 0 0 0 1px #39434F; } .key.alt:active, .key.alt.down { box-shadow: 0 1px 0 #0B0E12, inset 0 0 0 1px #39434F; } .key.alt[aria-pressed="true"] { background: var(--ink); color: #000; transform: none; }
-  kbd { font: 700 14px/1 var(--text); border: 1px solid currentColor; border-radius: 4px; padding: 4px 7px; } #snd { min-width: 158px; } @media (hover: none) { kbd, .kb { display: none; } }
-  .talk { min-height: 5em; } @media (min-width: 1000px) { .cockpit { display: grid; grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: auto 1fr; gap: 0 44px; margin-top: 30px; align-items: start; } .cockpit .phone { grid-row: 1 / 3; margin-block: 0 !important; width: 100%; } .drive .keys { width: 100%; } .drive .key { flex: 1; padding-inline: 10px; } .drive { gap: 18px; } .talk { min-height: 0; } }
+  .drive { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; max-width: 420px; margin-bottom: 20px; } .drive .keys { display: contents; } .drive .key { padding-inline: 10px; } .key.alt { background: #1B222C; color: var(--ink); box-shadow: 0 5px 0 #0B0E12, inset 0 0 0 1px #39434F; } .key.alt:active, .key.alt.down { box-shadow: 0 1px 0 #0B0E12, inset 0 0 0 1px #39434F; }
+  kbd { font: 700 14px/1 var(--text); border: 1px solid currentColor; border-radius: 4px; padding: 4px 7px; } @media (hover: none) { kbd, .kb { display: none; } }
+  .talk { min-height: 5em; } @media (min-width: 1000px) { .cockpit { display: grid; grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: auto 1fr; gap: 0 44px; margin-top: 30px; align-items: start; } .cockpit .phone { grid-row: 1 / 3; margin-block: 0 !important; width: 100%; } .talk { min-height: 0; } }
   #rig { transform-origin: 50% 60%; }
   @media (min-width: 800px) { .shots { grid-template-columns: 1fr 27.3%; } .shots img + img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
-  @media (max-width: 799px) { .hero .phone { margin-inline: -8px; } #wheel video { max-height: 62vh; width: auto; margin-inline: auto; } }
+  @media (max-width: 799px) { .hero .phone { margin-inline: -8px; } #wheel video { height: 62vh; margin-inline: auto; } }
 </style>
 <script>
   import { Dash, ZONES, hold } from '../../scripts/dash';
-  import { feed, toggleSound } from '../../scripts/engine-sound';
   import { log } from '../../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const coach = $('coach');
   const car = new Dash($('drive'), {
-    shake: $('rig'), onFrame: feed,
+    shake: $('rig'),
     onShift: (n, g) => { coach.textContent = n >= 15 ? `Right on the blue. Gear ${g}.` : `Early, at ${n} of 15 lights. Gear ${g}.`; if (n >= 15) log('shift', (t) => (t === 1 ? 'Nailed a gear shift in SimHUD' : `Nailed ${t} gear shifts in SimHUD`)); },
   });
   const down = () => { if (car.car.gear > 1) { const ok = car.down(); coach.textContent = ok ? `Down to ${car.car.gear}.` : 'Too fast for that gear. It would over-rev.'; } };
@@ -129,7 +127,6 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   hold($('gas'), () => pedal.gas(true), () => pedal.gas(false)); hold($('stop'), () => pedal.stop(true), () => pedal.stop(false));
   // act on touch-down: a late click would make every shift feel late
   for (const [id, fn] of [['up', () => car.up()], ['dn', down]] as const) { $(id).addEventListener('pointerdown', (e) => { if (!e.button) fn(); }); $(id).addEventListener('click', (e) => { if (e.detail === 0) fn(); }); }
-  $('snd').addEventListener('click', async () => { try { const on = await toggleSound(); $('snd').setAttribute('aria-pressed', String(on)); } catch { coach.textContent = "Your browser wouldn't start the sound."; } });
 
   // Keys, only while the dash is on screen. Up and down also scroll the page, so they only
   // become pedals once you've started driving, and Escape hands them back.
@@ -147,7 +144,7 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
     if (act === 'gas' || act === 'stop') pedal[act](true); else if (act === 'up') car.up(); else down();
   });
   addEventListener('keyup', (e) => { const act = map[e.key.toLowerCase()]; if (!act || !$(act).classList.contains('down')) return; $(act).classList.remove('down'); if (act === 'gas' || act === 'stop') pedal[act](false); });
-  addEventListener('blur', free); document.addEventListener('visibilitychange', () => { if (document.hidden) { free(); feed(car.car, false); } });
+  addEventListener('blur', free); document.addEventListener('visibilitychange', () => { if (document.hidden) { free(); } });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) { driving = false; free(); } }).observe($('drive'));
 
   // One dash, every shape

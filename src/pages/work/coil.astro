@@ -9,7 +9,7 @@ import CoilModel from '../../components/CoilModel.astro';
 const dropped = [['Hi-lift jack', 'Multi-stroke ratchet'], ['Toggle clamp', 'Forward pivot'], ['Post driver', 'Sliding-mass impact'], ['Treadle stapler', 'Foot pump'], ['Helical ramp', 'Twist to fire'], ['Flywheel nailer', 'Flywheel storage'], ['Bistable spring', 'Snap-through']];
 const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose releases it', 'It fires and re-cocks itself'];
 ---
-<Bench title="Coil | Aaryan Dwivedi" description="A wind-up staple gun. You wind it, then press. Your hand never has to squeeze." theme="coil" themeColor="#C3997F">
+<Bench title="Coil | Aaryan Dwivedi" description="A wind-up staple gun. You wind it, then press. Your hand never has to squeeze." theme="coil">
 <section class="hero">
   <div class="wrap h">
     <div class="ht"><h1>coil</h1><p class="lede">A wind-up staple gun. You wind it, then press. Your hand never has to squeeze.</p></div>
@@ -130,6 +130,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
   }
 </style>
 <script>
+  import '../../scripts/rail';
   import { Coil } from '../../scripts/coil';
   import { log } from '../../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

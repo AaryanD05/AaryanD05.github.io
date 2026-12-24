@@ -2,7 +2,7 @@ import { buzz } from './moments';
 import { Car, RED } from './car';
 const SHIFT = 8400, FIRST = 5200, LAP = 5800; // rpm for all lights, rpm for the first, metres a lap
 export const ZONES: [string, number, string][] = [['Calm', 0, '#B08CF0'], ['Focused', 85, '#5BA8FF'], ['Elevated', 100, '#3DDC84'], ['High', 118, '#FFB020'], ['Peak', 143, '#FF4D4D']];
-type Opts = { auto?: boolean; bpm?: number; shake?: HTMLElement; onShift?: (lights: number, gear: number) => void; onFrame?: (c: Car, moving: boolean) => void };
+type Opts = { auto?: boolean; bpm?: number; shake?: HTMLElement; onShift?: (lights: number, gear: number) => void };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** The dash, fed by a simulated car. The loop stops when the car does, or when the dash is off screen. */
 export class Dash {
@@ -16,7 +16,7 @@ export class Dash {
     new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) this.run(); else { this.throttle(false); this.brake(false); } }).observe(el);
   }
   /** Show a frozen moment, for dashes nobody is driving. */
-  pose(gear: number, rpm: number, lap = 23.4, delta = -0.309) { this.car.pose(gear, rpm); this.lap = lap; this.delta = delta; this.seen = false; this.o.onFrame = undefined; this.pinned = true; this.paint(); }
+  pose(gear: number, rpm: number, lap = 23.4, delta = -0.309) { this.car.pose(gear, rpm); this.lap = lap; this.delta = delta; this.seen = false; this.pinned = true; this.paint(); }
   private get live() { return this.car.tIn > 0 || this.car.v > 0 || this.car.rpm > 930 || Math.abs(this.car.g) > 0.01; }
   private run() { if (!this.raf && this.seen && this.live && !this.pinned) { this.prev = performance.now(); this.raf = requestAnimationFrame(this.step); } }
   throttle(on: boolean) { this.car.tIn = on ? 1 : 0; this.run(); }
@@ -40,8 +40,8 @@ export class Dash {
       if (this.dist > LAP) { this.set('last', time(this.lap)); this.dist = 0; this.lap = 0; this.delta = 0; this.lapNo = this.lapNo % 10 + 1; }
     }
     this.tyre = this.tyre.map((t, i) => t + ((c.v > 8 ? 78 + (i > 1 ? 7 * Math.abs(c.g) : 0) + (i % 3 ? 0 : 3) : 64) - t) * dt * 0.03);
-    this.kick *= Math.exp(-dt * 11); this.shake(now); this.paint(); this.o.onFrame?.(c, true);
-    if (!this.live || !this.seen) { this.raf = 0; if (this.o.shake) this.o.shake.style.transform = ''; this.o.onFrame?.(c, false); return; }
+    this.kick *= Math.exp(-dt * 11); this.shake(now); this.paint();
+    if (!this.live || !this.seen) { this.raf = 0; if (this.o.shake) this.o.shake.style.transform = ''; return; }
     this.raf = requestAnimationFrame(this.step);
   };
   /** Engine buzz that grows with revs, a lean under acceleration, a jolt on each shift. */

@@ -1,13 +1,30 @@
 ---
-interface Props { current?: 'home' | 'projects' | 'about'; animate?: boolean }
-const { current, animate = false } = Astro.props;
-const base = import.meta.env.BASE_URL;
+// One header for every page: a strip of the workbench from the homepage.
+// It keeps its own type and colour whatever the project below it does.
+interface Props { current?: 'home' | 'projects' | 'about' }
+const { current } = Astro.props;
+const path = Astro.url.pathname;
+const on = (id: 'projects' | 'about') => (current !== id ? undefined : path.startsWith('/work/') ? 'true' : 'page');
 ---
-<header class:list={['site-header', { r: animate }]}>
-  <a href={base} class="logo">aaryan<span>.</span></a>
-  <nav aria-label="Main">
-    <a href={base} aria-current={current === 'home' ? 'page' : undefined}>Home</a>
-    <a href={`${base}projects/`} aria-current={current === 'projects' ? 'page' : undefined}>Projects</a>
-    <a href={`${base}about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
-  </nav>
-</header>
+<header class="bench-top mat-bg"><div class="in">
+  <a href="/" class="mark" aria-label="Aaryan, home">aaryan<span aria-hidden="true">.</span></a>
+  <nav aria-label="Main"><a href="/projects/" aria-current={on('projects')}>Projects</a><a href="/about/" aria-current={on('about')}>About</a></nav>
+</div></header>
+<style>
+  .bench-top { --s: 40px; position: relative; z-index: 21; color: #fff; view-transition-name: bench-top; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+  .in { max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  a { display: inline-flex; align-items: center; min-height: 48px; color: #fff; text-decoration: none; }
+  .mark { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.04em; } .mark span { color: #F4C63D; }
+  nav { display: flex; gap: clamp(20px, 3vw, 36px); }
+  nav a { position: relative; font-weight: 600; font-size: clamp(18px, 1.6vw, 21px); letter-spacing: -.02em; }
+  nav a::after { content: ''; position: absolute; inset: auto 0 7px; height: 3px; border-radius: 2px; background: #F4C63D; transform: scaleX(0); transform-origin: left; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  nav a:hover::after, nav a[aria-current]::after { transform: none; }
+  a:focus-visible { outline: 3px solid #F4C63D; outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { nav a::after { transition: none; } }
+</style>
+<style is:global>
+  /* The cutting mat: header, homepage bench, next-project strip */
+  .mat-bg { --g: rgba(255,255,255,.10); background-color: #1F6F5B;
+    background-image: linear-gradient(var(--g) 2px, transparent 2px), linear-gradient(90deg, var(--g) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: calc(var(--s, 40px) * 5) calc(var(--s, 40px) * 5), calc(var(--s, 40px) * 5) calc(var(--s, 40px) * 5), var(--s, 40px) var(--s, 40px), var(--s, 40px) var(--s, 40px); }
+</style>

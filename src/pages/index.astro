@@ -17,10 +17,10 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
 ---
 <Bench title="Aaryan Dwivedi | Product designer" extraFonts="family=Barlow+Condensed:wght@600;700&family=Roboto:wght@400;500;700">
 <section class="intro"><div class="wrap">
-  <h1>I'm Aaryan, and I design<br /><span class="vh">apps, products and objects.</span><span class="pill" id="pill" aria-hidden="true"><span class="track" id="track">{words.map(([w, c]) => <span data-bg={c}>{w}</span>)}</span></span></h1>
+  <h1>I'm Aaryan, and I design <br /><span class="vh">apps, products and objects.</span><span class="pill" id="pill" aria-hidden="true"><span class="track" id="track">{words.map(([w, c]) => <span data-bg={c}>{w}</span>)}</span></span></h1>
   <p>Product design student at DIDI, with a maths background from Waterloo. I work across hardware and software, and prototype early. Everything on the bench below works, so have a go.</p>
 </div></section>
-<section class="mat" id="mat" aria-label="Workbench">
+<section class="mat mat-bg" id="mat" aria-label="Workbench">
   <div class="marks" id="marks" aria-hidden="true"></div>
   <div class="wrap grid">
     <div class="obj o-dash" data-obj>
@@ -31,9 +31,8 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
     </div>
 
     <div class="obj o-coil" data-obj>
-      <div class="place"><div class="trace img" aria-hidden="true" style="--t: url(/bench/coil-trace.webp); inset: -5.54% -5.14%; clip-path: inset(0 0 13% 0)"></div>
-        <div class="thing" id="coil"><CoilTool /></div>
-        <div class="wood" aria-hidden="true"><div class="feed" id="feed"></div></div></div>
+      <div class="place"><div class="trace img" aria-hidden="true" style="--t: url(/bench/coil-trace.webp); inset: -5.54% -5.14%"></div>
+        <div class="thing" id="coil"><CoilTool /></div></div>
       <div class="tag"><h2><a href="/work/coil/">Coil</a></h2><p>A wind-up staple gun. Winding does the work, so your hand never has to squeeze.</p>
         <button class="key" type="button" id="coilkey">Press to staple</button></div>
     </div>
@@ -41,7 +40,7 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
     <div class="obj o-heinz" data-obj>
       <div class="place"><div class="trace img" aria-hidden="true" style="--t: url(/bench/ketchup-trace.webp); inset: -5.01% -8.57%"></div>
         <div class="thing" id="heinz"><img src="/bench/ketchup.webp" width="427" height="731" alt="Concept image of a red flexible stand holding a ketchup bottle at a pouring angle" draggable="false" /></div>
-        <div class="pour" id="spill" aria-hidden="true"><i class="pool"></i><i class="stream"></i></div></div>
+        <div class="pour" id="spill" aria-hidden="true"><i class="stream"></i></div></div>
       <div class="tag"><h2><a href="/work/heinz-assist/">Heinz-Assist</a></h2><p>A stand anyone can pour with, tested with six children.</p>
         <button class="key" type="button" id="pour">Hold to pour</button></div>
     </div>
@@ -83,22 +82,18 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
 </div>
 
 <style>
-  .mat { position: relative; background-color: var(--hero); color: #fff; overflow: clip; padding-bottom: 36px;
-    --g: rgba(255,255,255,.10); --s: 40px;
-    background-image: linear-gradient(var(--g) 2px, transparent 2px), linear-gradient(90deg, var(--g) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
-    background-size: calc(var(--s) * 5) calc(var(--s) * 5), calc(var(--s) * 5) calc(var(--s) * 5), var(--s) var(--s), var(--s) var(--s); }
+  .mat { position: relative; color: #fff; overflow: clip; padding-bottom: 36px; }
   .marks { position: absolute; inset: 0; pointer-events: none; }
-  .feed :global(i), .marks :global(i) { position: absolute; top: 0; width: 15px; height: 21px; border: solid #8D969C; border-width: 3.5px 2.5px 0; border-top-color: #F4F7F8; border-radius: 2px 2px 0 0; }
+  .marks :global(.staple) { position: absolute; width: 20px; height: 5px; border-radius: 2px; background: linear-gradient(#F1F4F5, #9AA3A8); box-shadow: 0 1.5px 1px rgba(0,0,0,.4); }
   .intro { background: var(--bg); } .intro .wrap { padding-block: clamp(20px, 3.4vw, 48px) clamp(34px, 4.4vw, 64px); }
   .intro h1 { font-size: clamp(44px, 7.2vw, 104px); line-height: 1.04; letter-spacing: -.035em; text-wrap: wrap; }
   .intro p { margin-top: 22px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 40em; color: var(--muted); }
   .pill { display: inline-block; vertical-align: bottom; height: 1.12em; overflow: hidden; border-radius: .18em; color: #fff; background: #9D5534; width: 2.4em; transition: background .6s, width .6s cubic-bezier(.7,0,.2,1); }
   .track { display: block; transition: transform .6s cubic-bezier(.7,0,.2,1); } .track :global(span) { display: block; width: max-content; height: 1.12em; line-height: 1.04; padding-inline: .16em; }
-  :global(.p-home .top) { background: var(--bg); color: var(--ink); }
   .grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px 28px; padding-block: 48px 20px; }
   .place { position: relative; width: var(--w, 100%); }
   .thing { position: relative; translate: var(--dx, 0px) var(--dy, 0px); transition: translate .28s cubic-bezier(.2,.8,.2,1); }
-  .thing.drag { transition: none; cursor: grabbing; } .place:has(.drag) { z-index: 5; }
+  .thing.drag { transition: none; cursor: grabbing; }
   @media (hover: hover) and (pointer: fine) { .thing { cursor: grab; } }
   .thing > img { width: 100%; height: auto; pointer-events: none; transform-origin: 50% 100%; transition: transform .12s; }
   .thing.sq > img { transform: scale(1.02, .975); }
@@ -109,13 +104,10 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   .phone-p { background: #0B0D10; border-radius: 36px; padding: 8px; }
   .tag { position: relative; max-width: 25em; } .tag h2 { font-size: 30px; } .tag h2 a { display: inline-block; padding-block: 4px; }
   .tag p { margin: 4px 0 16px; line-height: 1.45; }
-  /* Wood under the nose. Cut through, so you can see each staple go in; it feeds along after every shot. */
-  .wood { position: relative; height: 46px; margin: -2.4% -5% 0; overflow: hidden; border-radius: 3px; background: linear-gradient(#EFD3A2 0 7px, #D3A667 7px); }
-  .feed { position: absolute; inset: 0; transition: transform .22s cubic-bezier(.3,.7,.3,1); }
-  /* One pool, under the cap, that keeps growing */
+  /* A pool under the cap that keeps growing. Move the stand and it starts another. */
   .pour { position: absolute; inset: 0; pointer-events: none; }
-  .pool { position: absolute; left: 27%; top: 104%; width: calc(var(--p, 0) * 92%); aspect-ratio: 2.5; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse at 36% 28%, #EE5A46 0 5%, #C4200F 26%, #A3140A 78%, #8C0E07); box-shadow: 0 2px 3px rgba(0,0,0,.35); }
-  .stream { position: absolute; left: 27%; top: 79%; width: 4.2%; height: 25%; translate: -50% 0; border-radius: 0 0 9px 9px; background: linear-gradient(90deg, #8C0E07, #DE3A26 40%, #8C0E07); transform: scaleY(0); transform-origin: top; transition: transform .16s ease-in; } .pour.on .stream { transform: none; } .pour:not(.on) .stream { transform-origin: bottom; }
+  .pour :global(.pool) { position: absolute; left: calc(27% + var(--x)); top: calc(104% + var(--y)); width: calc(var(--p, 0) * 92%); aspect-ratio: 2.5; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse at 36% 28%, #EE5A46 0 5%, #C4200F 26%, #A3140A 78%, #8C0E07); box-shadow: 0 2px 3px rgba(0,0,0,.35); }
+  .stream { position: absolute; left: 27%; top: 79%; width: 4.2%; height: 25%; translate: calc(-50% + var(--dx, 0px)) var(--dy, 0px); border-radius: 0 0 9px 9px; background: linear-gradient(90deg, #8C0E07, #DE3A26 40%, #8C0E07); transform: scaleY(0); transform-origin: top; transition: transform .16s ease-in; } .pour.on .stream { transform: none; } .pour:not(.on) .stream { transform-origin: bottom; }
   /* Capsule's Days screen */
   .cap { position: relative; overflow: clip; background: #FBFAFA; color: #211A17; border-radius: 28px; padding: 22px 12px 0; aspect-ratio: 376 / 760; display: flex; flex-direction: column; font: 400 14px/1.45 Roboto, system-ui, sans-serif; cursor: default; }
   .cap-t { color: #9D5534; font-weight: 700; font-size: 12px; } .cap-d { font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
@@ -131,20 +123,20 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   .sheet { position: absolute; inset: auto 0 0; background: #F3F0EF; border-radius: 26px 26px 0 0; padding: 18px 14px; box-shadow: 0 0 0 999px rgba(30,20,15,.45); animation: up .28s cubic-bezier(.2,.8,.2,1); } @keyframes up { from { transform: translateY(100%); } }
   .sheet p { text-align: center; color: #9D5534; font-weight: 700; font-size: 18px; } .sheet textarea { display: block; width: 100%; margin-block: 12px; border: 0; border-radius: 18px; background: #E6E1DF; padding: 12px 14px; font: 400 16px/1.4 Roboto, sans-serif; color: inherit; resize: none; } .sheet button { width: 100%; height: 48px; border-radius: 99px; background: #9D5534; color: #fff; }
   @media (max-width: 799px) {
-    .mat { --s: 26px; } .o-coil { --w: 86%; } .o-coil .place { margin-left: 5%; }
+    .intro h1 br { display: none; } .intro h1 { font-size: clamp(38px, 11.6vw, 60px); } .mat { --s: 26px; } .o-coil { --w: 86%; } .o-coil .place { margin-left: 5%; }
     .o-heinz { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 24px; align-items: center; } .o-heinz .place { margin-bottom: 26%; }
     .o-cap { --w: 82%; } .o-cap .place { margin-left: 12px; } .cap { aspect-ratio: 376 / 660; }
-    .o-dash .tag, .o-coil .tag, .o-cap .tag { margin-top: 28px; }
+    .o-dash .tag, .o-cap .tag { margin-top: 28px; } .o-coil .tag { margin-top: 56px; }
   }
   /* Two rows on one 12-column grid. Labels in the first row share a baseline, and so do their buttons. */
   @media (min-width: 800px) {
     .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 28px; padding-block: 72px 20px; }
-    .o-dash, .o-coil { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; row-gap: 30px; } .o-dash { grid-column: 1 / 8; padding-inline: 12px; } .o-coil { grid-column: 9 / 13; } .o-dash .place, .o-coil .place { align-self: end; } .o-dash .tag, .o-coil .tag { display: flex; flex-direction: column; align-items: flex-start; } .o-dash .key, .o-coil .key { margin-top: auto; }
+    .o-dash, .o-coil { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; row-gap: 58px; } .o-dash { grid-column: 1 / 8; padding-inline: 12px; } .o-coil { grid-column: 9 / 13; } .o-dash .place, .o-coil .place { align-self: end; } .o-dash .tag, .o-coil .tag { display: flex; flex-direction: column; align-items: flex-start; } .o-dash .key, .o-coil .key { margin-top: auto; }
     .o-heinz, .o-cap { grid-row: 3; margin-top: 88px; display: grid; grid-template-columns: subgrid; align-items: center; } .o-heinz { grid-column: 1 / 7; } .o-cap { grid-column: 7 / 13; }
     .o-heinz .place, .o-cap .place { grid-column: 1 / 4; } .o-heinz .tag, .o-cap .tag { grid-column: 4 / 7; } .o-heinz .place { margin: 0 0 18% 12px; width: calc(100% - 12px); }
   }
   @media (min-width: 800px) and (max-width: 1099px) { .o-coil { grid-column: 8 / 13; padding-left: 20px; } .o-heinz, .o-cap { gap: 0 16px; } .o-heinz { grid-column: 1 / 6; } .o-heinz .tag { grid-column: 4 / 6; } .o-cap { grid-column: 6 / 13; } .o-cap .place { grid-column: 1 / 5; } .o-cap .tag { grid-column: 5 / 8; padding-left: 14px; } .tabs button { padding: 0 9px; } .tag h2 { font-size: 24px; } .tag { font-size: 16px; } }
-  .tidy { position: relative; display: flex; justify-content: flex-end; min-height: 62px; margin-top: 28px; }
+  .tidy { position: relative; display: flex; justify-content: center; align-items: flex-start; min-height: 62px; margin-top: 28px; }
   .list { list-style: none; margin-top: 24px; }
   .list a { display: grid; grid-template-columns: 72px 1fr; gap: 0 18px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; }
   .list .th { grid-row: 1 / 3; width: 72px; height: 72px; background: #fff; border-radius: 6px; overflow: hidden; } .list img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -174,7 +166,8 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   const reset: (() => void)[] = [];
   let dragged = false;
   const shift = new WeakMap<HTMLElement, { x: number; y: number }>();
-  const put = (t: HTMLElement, x: number, y: number) => { shift.set(t, { x, y }); t.style.setProperty('--dx', x + 'px'); t.style.setProperty('--dy', y + 'px'); };
+  const put = (t: HTMLElement, x: number, y: number) => { shift.set(t, { x, y }); const p = t.parentElement!; p.style.setProperty('--dx', x + 'px'); p.style.setProperty('--dy', y + 'px'); };
+  let top = 1; // whatever you moved last lies on top
   document.querySelectorAll<HTMLElement>('.thing').forEach((t) => {
     put(t, 0, 0); reset.push(() => put(t, 0, 0));
     let s: { x: number; y: number; ox: number; oy: number } | null = null;
@@ -187,7 +180,7 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
       if (!s) return;
       const dx = e.clientX - s.x, dy = e.clientY - s.y;
       if (!dragged && Math.hypot(dx, dy) < 6) return;
-      dragged = true; t.classList.add('drag'); put(t, s.ox + dx, s.oy + dy);
+      if (!dragged) t.parentElement!.style.zIndex = String(++top); dragged = true; t.classList.add('drag'); put(t, s.ox + dx, s.oy + dy);
     });
     const end = () => {
       if (!s) return; s = null; t.classList.remove('drag');
@@ -201,20 +194,23 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   // Coil
   const thing = $('coil'), ck = $('coilkey');
   const coil = new Coil(thing.querySelector('[data-coil]')!, (c) => { ck.textContent = c.winding ? 'Winding' : c.charge >= 1 ? 'Press to staple' : 'Wind it up'; });
-  const feed = $('feed'), wood = feed.parentElement!; let fed = 0;
-  reset.push(() => { feed.replaceChildren(); fed = 0; feed.style.transform = ''; });
+  let hops = 0; reset.push(() => { hops = 0; });
+  const STEP = 26;
   const use = () => {
     if (coil.winding) return;
-    if (coil.charge < 1) { log('wind', (n) => `Wound Coil ${times(n)}`); coil.wind(); return; }
+    const o = shift.get(thing)!;
+    if (coil.charge < 1) { log('wind', (n) => `Wound Coil ${times(n)}`); put(thing, o.x - hops * STEP, o.y); hops = 0; coil.wind(); return; }
+    const r = thing.getBoundingClientRect();
     if (!coil.fire()) return;
-    const r = thing.getBoundingClientRect(), o = shift.get(thing)!, nose = r.left + r.width * 0.055;
-    if (Math.hypot(o.x, o.y) < 4) {
-      const s = document.createElement('i'); s.style.left = nose - wood.getBoundingClientRect().left - fed - 7 + 'px'; feed.append(s);
-      if (feed.childElementCount > 40) feed.firstElementChild!.remove();
-      setTimeout(() => { fed += 30; feed.style.transform = `translateX(${fed}px)`; }, 140); messy(); // the wood moves on, the tool stays in its outline
-    } else mark('', nose - 7, r.bottom - 2);
+    // At home the staples land in rows just clear of the drawn outline; anywhere else, right under the nose
+    const home = Math.hypot(o.x - hops * STEP, o.y) < 4, done = [...marks.querySelectorAll('.home')];
+    if (home && done.length >= 9) done.slice(0, 3).forEach((d) => d.remove());
+    if (home && !hops) row = (row + 1) % 3;
+    mark(home ? 'staple home' : 'staple', r.left + r.width * 0.03, r.bottom + (home ? r.height * 0.056 + 7 + row * 9 : 3));
+    hops++; setTimeout(() => put(thing, o.x + STEP, o.y), 130); // steps along, ready for the next one
     log('staple', (n) => `Fired ${n === 1 ? 'a staple' : n + ' staples'}`);
   };
+  let row = -1; reset.push(() => { row = -1; });
   ck.addEventListener('click', use); thing.addEventListener('click', () => { if (!dragged) use(); });
 
   // SimHUD
@@ -223,13 +219,23 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   hold($('rev'), rev, lift);
 
   // Ketchup
-  const h = $('heinz'), spill = $('spill'); let pour = 0, much = 0;
-  const pool = (v: number) => { much = v; spill.style.setProperty('--p', String(Math.sqrt(v))); };
-  reset.push(() => pool(0));
+  const h = $('heinz'), spill = $('spill'); let pour = 0;
+  // Pools stay where they were poured. Pouring over an old one tops it up.
+  type Pool = { el: HTMLElement; x: number; y: number; v: number };
+  let pools: Pool[] = [];
+  reset.push(() => { pools.forEach((p) => p.el.remove()); pools = []; });
+  const under = () => {
+    const { x, y } = shift.get(h)!;
+    const old = pools.find((p) => Math.hypot(p.x - x, (p.y - y) * 2.5) < Math.max(24, p.el.offsetWidth / 2));
+    if (old) return old;
+    const el = document.createElement('i'); el.className = 'pool'; el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px');
+    spill.prepend(el); const p = { el, x, y, v: 0 }; pools.push(p); if (pools.length > 12) pools.shift()!.el.remove();
+    return p;
+  };
   hold($('pour'), () => {
     h.classList.add('sq'); spill.classList.add('on'); buzz(10); messy();
-    let last = performance.now() + 150; // time for it to land
-    const grow = (now: number) => { if (now > last) { pool(Math.min(1, much + ((now - last) / 1000) * 0.16)); last = now; } pour = requestAnimationFrame(grow); }; pour = requestAnimationFrame(grow);
+    const p = under(); let last = performance.now() + 150; // time for it to land
+    const grow = (now: number) => { if (now > last) { p.v = Math.min(1, p.v + ((now - last) / 1000) * 0.16); p.el.style.setProperty('--p', String(Math.sqrt(p.v))); last = now; } pour = requestAnimationFrame(grow); }; pour = requestAnimationFrame(grow);
     log('pour', (n) => (n > 3 ? `Used a lot of ketchup` : `Poured ketchup ${times(n)}`));
   }, () => { cancelAnimationFrame(pour); h.classList.remove('sq'); spill.classList.remove('on'); });
 

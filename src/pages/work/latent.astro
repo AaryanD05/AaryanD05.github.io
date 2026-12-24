@@ -12,15 +12,22 @@ const tries = [
 const sahara = [['Linen', '#FAF5EE'], ['Surface', '#F2ECE4'], ['Burnt sienna', '#C2652A'], ['Dusty rose', '#8C3C3C'], ['Warm brown', '#3A302A']];
 const icons = ['M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z', 'm12 4-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8Z', 'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z', '', 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'];
 ---
-<Bench title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." theme="latent" themeColor="#1C1813">
+<Bench title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." theme="latent">
 <section class="hero"><div class="wrap h">
   <div class="ht"><h1><img src="/images/latent-logo-dark.svg" alt="Latent" width="362" height="111" /></h1><p class="lede">A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps.</p>
-    <p class="note" id="say" aria-live="polite">Someone sent you two links. Tap one.</p></div>
-  <div class="phone" id="phone">
+    <div class="demo"><p class="dt">Try it: a friend sent you two links</p>
+      <div class="keys"><button class="key" type="button" data-go="read">Open the essay</button><button class="key" type="button" data-go="blocked">Open the reel</button></div>
+      <p class="note" id="say" aria-live="polite">Use these, or tap the links on the phone. One of them is on your blocklist.</p></div></div>
+  <div class="phone" id="phone" role="group" aria-label="Interactive demo of a phone">
     <div class="chat" id="chat">
-      <p class="who">Messages</p>
-      <div class="msg">this is the essay I meant, worth ten quiet minutes<button type="button" class="link" data-go="read">journal.example/silence</button></div>
-      <div class="msg">also you HAVE to see this<button type="button" class="link" data-go="blocked">instagram.com/reel</button></div>
+      <div class="who"><i aria-hidden="true">S</i><p><b>Sam</b><span>Messages</span></p></div>
+      <div class="thread">
+        <p class="msg">this is the essay I meant, worth ten quiet minutes</p>
+        <button type="button" class="link" data-go="read"><img src="/images/latent-lamp.jpg" alt="" width="321" height="178" /><span><b>The Architecture of Silence</b><u>journal.example</u></span><em aria-hidden="true">Tap</em></button>
+        <p class="msg">also you HAVE to see this</p>
+        <button type="button" class="link" data-go="blocked"><span><b>Reel: wait for the end</b><u>instagram.com</u></span><em aria-hidden="true">Tap</em></button>
+      </div>
+      <p class="type" aria-hidden="true">Message</p>
     </div>
     <div class="view" id="read" inert><div class="tbar"><img src="/images/latent-logo.svg" alt="" width="78" height="24" /></div>
       <article><p class="kick">Journal</p><h2>The Architecture of Silence</h2><p class="std">Why the most sophisticated digital spaces are the ones that demand the least of our attention.</p><img src="/images/latent-lamp.jpg" alt="" width="321" height="178" /><p>In an era defined by the constant vibration of notifications and the relentless pull of the infinite scroll, true luxury has become synonymous with silence.</p></article>
@@ -85,11 +92,16 @@ const icons = ['M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z', 'm12 4-
 </div>
 <style>
   .h { display: grid; gap: 30px 48px; padding-block: 16px 48px; }
-  .ht h1 img { width: clamp(250px, 44vw, 600px); height: auto; } .ht .lede { font-family: var(--display); font-size: clamp(23px, 2.5vw, 34px); line-height: 1.3; } .ht .note { margin-top: 26px; color: #B8A48E; font-size: 17px; }
+  .ht h1 img { width: clamp(250px, 44vw, 600px); height: auto; } .ht .lede { font-family: var(--display); font-size: clamp(23px, 2.5vw, 34px); line-height: 1.3; } .demo { margin-top: 30px; } .dt { font-weight: 600; font-size: 18px; margin-bottom: 12px; } .ht .note { margin-top: 18px; color: #C9B8A2; font-size: 16px; min-height: 3em; max-width: 32em; text-wrap: balance; }
   .phone { position: relative; width: min(100%, 310px); aspect-ratio: 376 / 780; margin-inline: auto; border-radius: 40px; overflow: hidden; background: #FAF5EE; color: #3A302A; box-shadow: 0 0 0 9px #0C0A08, 0 0 0 10px #4A4038; }
-  .chat { height: 100%; padding: 22px 16px; display: flex; flex-direction: column; gap: 12px; background: #E9E2D9; justify-content: center; } .who { font-weight: 600; position: absolute; top: 24px; }
-  .msg { background: #fff; border-radius: 4px 18px 18px 18px; padding: 12px 14px 8px; font-size: 15px; line-height: 1.4; max-width: 92%; }
-  .link { display: flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; color: #A9521D; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; font-size: 15px; }
+  /* Someone else's messaging app, so it's plain on purpose: Latent only starts once a link is tapped */
+  .chat { height: 100%; display: flex; flex-direction: column; background: #fff; color: #1D2126; font: 400 14px/1.4 system-ui, Roboto, sans-serif; }
+  .who { display: flex; align-items: center; gap: 10px; padding: 22px 18px 12px; border-bottom: 1px solid #E3E6EA; line-height: 1.25; } .who i { width: 38px; height: 38px; border-radius: 50%; background: #35618E; color: #fff; display: grid; place-items: center; font: 600 17px system-ui, sans-serif; } .who b { font-size: 16px; } .who span { display: block; font-size: 12px; color: #5F6873; }
+  .thread { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 12px 14px; } .msg { background: #E9ECF0; border-radius: 18px 18px 18px 5px; padding: 9px 13px; max-width: 88%; }
+  .link { position: relative; width: 88%; padding: 0; border: 0; border-radius: 14px; background: #E9ECF0; color: inherit; font: inherit; text-align: left; cursor: pointer; margin-bottom: 14px; animation: ring 2.2s infinite; } .link img { width: 100%; height: 92px; object-fit: cover; border-radius: 14px 14px 0 0; } .link span { display: block; padding: 9px 72px 11px 13px; } .link b { display: block; line-height: 1.3; } .link u { color: #1558B0; text-underline-offset: 2px; }
+  .link em { position: absolute; right: 10px; bottom: 11px; font: 600 14px/1 var(--text); background: #B85C24; color: #fff; border-radius: 99px; padding: 8px 13px; } .link:hover em { background: #1D2126; } .link[data-go="blocked"] { animation-delay: 1.1s; }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(184,92,36,.75); } 55%, 100% { box-shadow: 0 0 0 11px rgba(184,92,36,0); } } .tried .link { animation: none; }
+  .type { margin: 0 14px 20px; padding: 10px 16px; border: 1px solid #D5DAE0; border-radius: 99px; color: #5F6873; }
   .view { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: #FAF5EE; } .view.on { opacity: 1; visibility: visible; } #blocked.on { transition: opacity .8s ease .2s; } #read.on { transition: opacity .12s; }
   .tbar { height: 62px; padding-top: 16px; display: grid; place-items: center; border-bottom: 2px solid #E9E1D6; }
   .bbar { position: absolute; inset: auto 0 0; height: 62px; padding: 0 14px 8px; display: grid; grid-template-columns: repeat(5, 1fr); place-items: center; background: #FAF5EE; border-top: 1px solid #E4DBD0; } .bbar svg { width: 21px; fill: #3A302A; } .bbar svg:first-child, .bbar svg:nth-child(2) { opacity: .4; } .bbar b { border: 1.5px solid; border-radius: 5px; font-size: 12px; line-height: 1; padding: 4px 7px; }
@@ -108,25 +120,26 @@ const icons = ['M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z', 'm12 4-
   .sp { margin-top: 16px; }
   .spec { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; } .face { padding: 24px; line-height: 1.4; font-size: 15px; color: var(--muted); } .face b { color: var(--ink); } .face + .face { border-left: 1px solid var(--line); } .face p:first-child { font-size: 92px; line-height: 1; margin-bottom: 14px; color: var(--ink); } .ser { font-family: var(--display); } .san { font-weight: 600; letter-spacing: -.04em; }
   .sw { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; } .sw li { padding: 0 0 14px 14px; } .sw i { display: block; height: 76px; margin: 0 0 12px -14px; } .sw b, .sw span { display: block; } .sw span { color: var(--muted); }
-  @media (max-width: 799px) { .phone { width: 250px; } .chat { padding-inline: 12px; } .h { gap: 34px; padding-bottom: 44px; } article h2 { font-size: 24px; } article { font-size: 13px; padding-inline: 16px; } .std { font-size: 15px; } .yb { font-size: 34px; } }
+  @media (max-width: 799px) { .phone { width: 280px; } .link img { height: 70px; } .thread { gap: 4px; } .h { gap: 34px; padding-bottom: 44px; } article h2 { font-size: 24px; } article { font-size: 13px; padding-inline: 16px; } .std { font-size: 15px; } .yb { font-size: 34px; } }
   @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; padding-block: 32px 72px; } .tries { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <script>
   import { hold } from '../../scripts/dash';
   import { log, buzz } from '../../scripts/moments';
   const $ = (id: string) => document.getElementById(id)!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   // Two links: one opens, one doesn't
   const chat = $('chat'), say = $('say'); let from: HTMLElement | null = null;
+  const phone = $('phone'), shut = () => document.querySelectorAll('.view').forEach((v) => { v.classList.remove('on'); v.toggleAttribute('inert', true); });
   document.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => {
-    const v = $(b.dataset.go!), blocked = b.dataset.go === 'blocked'; from = b;
-    v.classList.add('on'); v.toggleAttribute('inert', false); chat.toggleAttribute('inert', true); v.querySelector<HTMLElement>('.back')!.focus({ preventScroll: true });
-    say.textContent = blocked ? 'That one is on your blocklist. No alarm, just one line.' : 'Opened like any link. You would hardly know Latent was there.';
+    const v = $(b.dataset.go!), blocked = b.dataset.go === 'blocked', inside = chat.contains(b); shut(); from = inside ? b : null; phone.classList.add('tried');
+    v.classList.add('on'); v.toggleAttribute('inert', false); chat.toggleAttribute('inert', true); if (inside) v.querySelector<HTMLElement>('.back')!.focus({ preventScroll: true }); else if (innerWidth < 800) phone.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    say.textContent = blocked ? 'Instagram is on your blocklist, so Latent stops here. No alarm, just one line.' : 'Not blocked, so it opens like any link. You would hardly know Latent was there.';
     log('latent-' + b.dataset.go, () => (blocked ? 'Tapped a blocked link in Latent' : 'Read an essay in Latent'));
   }));
-  document.querySelectorAll('.back').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.view').forEach((v) => { v.classList.remove('on'); v.toggleAttribute('inert', true); }); chat.toggleAttribute('inert', false); say.textContent = 'Two links. Tap one.'; from?.focus({ preventScroll: true }); }));
+  document.querySelectorAll('.back').forEach((b) => b.addEventListener('click', () => { shut(); chat.toggleAttribute('inert', false); say.textContent = 'Now try the other one.'; from?.focus({ preventScroll: true }); }));
 
   // The three unblock gestures, with their real timings
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   // What the phone does in your hand, for people reading this without one
   const jolt = (el: HTMLElement, by: number, ms: number) => { if (calm.matches) return; el.animate(Array.from({ length: 9 }, (_, i) => ({ transform: i === 8 ? 'none' : `translate(${(i % 2 ? 1 : -1) * by * (1 - i / 10)}px, ${(i % 3) - 1}px) rotate(${(i % 2 ? 1 : -1) * by * 0.09}deg)` })), { duration: ms }); };
   document.querySelectorAll<HTMLElement>('.try').forEach((el) => {
