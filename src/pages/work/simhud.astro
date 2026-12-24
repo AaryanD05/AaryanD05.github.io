@@ -2,19 +2,25 @@
 import Bench from '../../layouts/Bench.astro';
 import Summary from '../../components/Summary.astro';
 import Dock from '../../components/Dock.astro';
+import Stats from '../../components/Stats.astro';
 import Next from '../../components/Next.astro';
 import Dash from '../../components/Dash.astro';
 const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 to 117'], ['High', '118 to 142'], ['Peak', '143 and up']];
 ---
-<Bench title="SimHUD | Aaryan Dwivedi" description="A race dash for Gran Turismo 7 that runs on any phone, with my heart rate on it." theme="simhud" themeColor="#0A0E14" extraFonts="family=Barlow+Condensed:wght@600;700">
+<Bench title="SimHUD | Aaryan Dwivedi" description="A race dash for Gran Turismo 7 that runs on any phone, with my heart rate on it." theme="simhud" themeColor="#000000">
 <section class="hero"><div class="wrap">
   <h1>SimHUD</h1>
   <p class="lede">A race dash for Gran Turismo 7 that runs on any phone, with my heart rate on it.</p>
-  <div class="phone"><Dash id="drive" /></div>
-  <div class="keys"><button class="key" type="button" id="gas">Hold the throttle</button><button class="key" type="button" id="up">Shift up</button><p id="coach" aria-live="polite">Shift when the lights flash blue.</p></div>
-  <p class="note">A simulated engine in your browser, drawn with the real dash layout.</p>
+  <div class="cockpit"><div class="phone" id="rig"><Dash id="drive" /></div>
+  <div class="drive">
+    <div class="keys"><button class="key" type="button" id="gas"><kbd>W</kbd>Throttle</button><button class="key alt" type="button" id="stop"><kbd>S</kbd>Brake</button></div>
+    <div class="keys"><button class="key alt" type="button" id="dn" aria-label="Shift down"><kbd>Q</kbd>Shift down</button><button class="key" type="button" id="up" aria-label="Shift up"><kbd>E</kbd>Shift up</button></div>
+    <button class="key alt" type="button" id="snd" aria-pressed="false">Engine sound</button>
+  </div>
+  <div class="talk"><p id="coach" aria-live="polite">Hold the throttle, then shift when the lights flash blue.</p>
+  <p class="note">A simulated car in your browser, drawn with the real dash layout.<span class="kb"> Arrow keys work too: up and down for the pedals, left and right to shift.</span></p></div></div>
 </div></section>
-<Dock items={[['summary', 'Summary'], ['wheel', 'On the wheel'], ['glance', 'The dash'], ['heart', 'Heart rate'], ['trust', 'Accuracy'], ['fits', 'Setup']]} />
+<Dock items={[['summary', 'Summary'], ['wheel', 'On the wheel'], ['glance', 'The dash'], ['heart', 'Heart rate'], ['trust', 'Accuracy'], ['fits', 'Setup'], ['next', 'Next']]} />
 <div class="wrap">
 <div class="lead"><Summary
   problem="Real race cars put the important numbers behind the wheel. GT7 has no second screen, and its telemetry doesn't even send a running lap time or a live delta."
@@ -35,7 +41,8 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
     <div class="stage"><div class="phone" id="labphone"><Dash id="lab" class="nofuel" /></div></div>
     <p class="note" id="labsay" aria-live="polite">Fuel is fine, so it isn't shown.</p>
   </div>
-  <dl class="pts">
+  <h3 class="sub">What each part tells you</h3>
+  <dl class="pts four">
     <div><dt>Shift lights</dt><dd>Fifteen lights fill green, red, then blue toward each car's own shift point, then all flash blue.</dd></div>
     <div><dt>Delta</dt><dd>A bar grows left in green when you're gaining on your best lap and right in red when you're losing. The whole card tints to match.</dd></div>
     <div><dt>Tyres</dt><dd>Temperatures on a smooth scale from blue for cold through green for optimal to red for overheating.</dd></div>
@@ -56,7 +63,7 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 <section class="sec" id="trust">
   <h2>Numbers you can believe</h2>
   <p>A dash is useless if you can't trust it, so I measured everything against the game.</p>
-  <div class="nums"><div><b>1 tick</b><span>lap times match GT7's own to one tick, 16.6 ms</span></div><div><b>6 ms</b><span>delta error at the finish line, on a recorded run</span></div><div><b>60 Hz</b><span>telemetry, pushed live to every screen</span></div><div><b>220k</b><span>recorded packets checked for hidden fields</span></div></div>
+  <Stats items={[['1', 'tick', 'Lap time match', "16.6 ms, against GT7's own times"], ['6', 'ms', 'Delta error', 'At the finish line, on a recorded run'], ['60', 'Hz', 'Telemetry', 'Pushed live to every screen'], ['220k', '', 'Packets checked', 'Recorded, and searched for hidden fields']]} />
   <details class="more"><summary>How the timing works</summary><div class="prose">
     <p><strong>Lap time.</strong> GT7 doesn't send one, so SimHUD counts game ticks instead of clock time, which Wi-Fi lag can't touch. It recalibrates after every lap, because live play runs at 60 Hz and replays at 59.94 Hz.</p>
     <p><strong>Delta.</strong> It matches your position against your best lap's path, so a different racing line doesn't break it. Invalidated laps never become the reference: GT7 has no "invalid" flag, but it never records one as a best lap.</p>
@@ -68,22 +75,26 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   <p>Finding the console, pairing the band and every setting happen on a setup page in the browser. A drag-and-drop layout editor lets you sketch changes to the dash before committing to them.</p>
   <div class="shots"><img src="/images/simhud-layout-editor.jpg" alt="SimHUD layout editor with draggable dashboard boxes" width="1600" height="900" loading="lazy" /><img src="/images/simhud-setup.jpg" alt="SimHUD setup page with console, heart rate band and settings" width="775" height="1600" loading="lazy" /></div>
   <details class="more"><summary>What runs where</summary><div class="prose"><p>The PS4 or PS5 sends telemetry over UDP, 60 packets a second, and the heart rate tracker broadcasts over Bluetooth LE. A small server on a PC or Raspberry Pi decrypts GT7's feed, works out the lap timing and delta, and pushes it all to every phone, tablet or laptop that's open. A slow screen gets the newest frame instead of a backlog, so it never holds up the others.</p></div></details>
-  <div class="split end"><h2>What's next, and what stuck</h2><div class="prose">
-    <p><strong>A home on the wheel.</strong> A 3D-printed mount for my Logitech G29, so the phone sits where a real dash would.</p>
-    <p><strong>Running on the Pi.</strong> It's built to run headless on a Raspberry Pi 3B wired to the router, using about 2 to 4% of one core. Moving it there takes the laptop out of the setup.</p>
-    <p><strong>What I learned.</strong> Showing fuel only when it's tight made the dash calmer than any layout change did. Checking every number against GT7's own times is what makes it worth glancing at. And standard heart rate zones were wrong for someone sitting still, so the context set the numbers.</p>
-  </div></div>
+</section>
+
+<section class="sec" id="next">
+  <h2>What's next, and what stuck</h2>
+  <dl class="pts three">
+    <div><dt>A home on the wheel</dt><dd>A 3D-printed mount for my Logitech G29, so the phone sits where a real dash would.</dd></div>
+    <div><dt>Running on the Pi</dt><dd>It's built to run headless on a Raspberry Pi 3B wired to the router, using about 2 to 4% of one core. That takes the laptop out of the setup.</dd></div>
+    <div><dt>What I learned</dt><dd>Showing fuel only when it's tight made the dash calmer than any layout change did. And standard heart rate zones were wrong for someone sitting still, so the context set the numbers.</dd></div>
+  </dl>
 </section>
 <Next href="/work/latent/" name="Latent" line="A browser without a front door" img="/images/latent-browsing.png" w={368} h={834} />
 </div>
 <style>
   .hero .wrap { padding-block: 16px 36px; }
-  .hero h1 { font-size: clamp(44px, 12.4vw, 172px); }
+  .hero h1 { font-size: clamp(76px, 13vw, 180px); line-height: .84; }
   .phone { background: #1B222C; border-radius: clamp(16px, 2.4vw, 30px); padding: clamp(6px, .9vw, 12px) clamp(12px, 2vw, 26px); }
   .hero .phone { margin-block: 26px 26px; }
-  @media (min-width: 800px) { .hero .phone { max-width: max(520px, calc((100svh - 480px) * 2.2)); } } .hero .note { margin-top: 18px; }
-  .lead { margin-top: 28px; }
-  #coach { min-height: 1.6em; }
+  @media (min-width: 800px) { .hero .phone { max-width: max(520px, calc((100svh - 400px) * 2.2)); } } .hero .note { margin-top: 6px; }
+  .lead { margin-top: 40px; margin-bottom: var(--pad); }
+  #coach { min-height: 1.6em; font-size: 19px; font-weight: 600; }
   #wheel video { width: 100%; max-height: 78vh; border-radius: 8px; background: #000; }
   .lab { margin-top: 28px; } .stage { margin-block: 26px 12px; }
   .lab .phone { max-width: 900px; } .lab .phone.port { max-width: 330px; padding: 24px 9px; }
@@ -96,22 +107,48 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   input[type=range]::-moz-range-thumb { width: 34px; height: 34px; border: 0; border-radius: 6px; background: var(--key); box-shadow: 0 4px 0 var(--key-edge); }
   .pulse ol { list-style: none; margin-top: 10px; } .pulse li { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); color: var(--muted); } .pulse li.on { color: var(--z); }
   .shots { display: grid; gap: 14px; margin-top: 28px; } .shots img { height: auto; border-radius: 6px; } .shots img + img { width: 58%; margin-inline: auto; }
-  .end { margin-top: 56px; }
+  .drive { display: flex; flex-wrap: wrap; gap: 16px 36px; align-items: center; margin-bottom: 20px; } .key.alt, .key.alt[aria-pressed] { background: #1B222C; color: var(--ink); box-shadow: 0 5px 0 #0B0E12, inset 0 0 0 1px #39434F; } .key.alt:active, .key.alt.down { box-shadow: 0 1px 0 #0B0E12, inset 0 0 0 1px #39434F; } .key.alt[aria-pressed="true"] { background: var(--ink); color: #000; transform: none; }
+  kbd { font: 700 14px/1 var(--text); border: 1px solid currentColor; border-radius: 4px; padding: 4px 7px; } #snd { min-width: 158px; } @media (hover: none) { kbd, .kb { display: none; } }
+  .talk { min-height: 5em; } @media (min-width: 1000px) { .cockpit { display: grid; grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: auto 1fr; gap: 0 44px; margin-top: 30px; align-items: start; } .cockpit .phone { grid-row: 1 / 3; margin-block: 0 !important; width: 100%; } .drive .keys { width: 100%; } .drive .key { flex: 1; padding-inline: 10px; } .drive { gap: 18px; } .talk { min-height: 0; } }
+  #rig { transform-origin: 50% 60%; }
   @media (min-width: 800px) { .shots { grid-template-columns: 1fr 27.3%; } .shots img + img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
   @media (max-width: 799px) { .hero .phone { margin-inline: -8px; } #wheel video { max-height: 62vh; width: auto; margin-inline: auto; } }
 </style>
 <script>
   import { Dash, ZONES, hold } from '../../scripts/dash';
+  import { feed, toggleSound } from '../../scripts/engine-sound';
   import { log } from '../../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const coach = $('coach');
   const car = new Dash($('drive'), {
+    shake: $('rig'), onFrame: feed,
     onShift: (n, g) => { coach.textContent = n >= 15 ? `Right on the blue. Gear ${g}.` : `Early, at ${n} of 15 lights. Gear ${g}.`; if (n >= 15) log('shift', (t) => (t === 1 ? 'Nailed a gear shift in SimHUD' : `Nailed ${t} gear shifts in SimHUD`)); },
   });
-  hold($('gas'), () => car.throttle(true), () => car.throttle(false));
+  const down = () => { if (car.car.gear > 1) { const ok = car.down(); coach.textContent = ok ? `Down to ${car.car.gear}.` : 'Too fast for that gear. It would over-rev.'; } };
+  const pedal = { gas: (on: boolean) => car.throttle(on), stop: (on: boolean) => car.brake(on) };
+  hold($('gas'), () => pedal.gas(true), () => pedal.gas(false)); hold($('stop'), () => pedal.stop(true), () => pedal.stop(false));
   // act on touch-down: a late click would make every shift feel late
-  $('up').addEventListener('pointerdown', () => car.shift());
-  $('up').addEventListener('click', (e) => { if (e.detail === 0) car.shift(); });
+  for (const [id, fn] of [['up', () => car.up()], ['dn', down]] as const) { $(id).addEventListener('pointerdown', (e) => { if (!e.button) fn(); }); $(id).addEventListener('click', (e) => { if (e.detail === 0) fn(); }); }
+  $('snd').addEventListener('click', async () => { try { const on = await toggleSound(); $('snd').setAttribute('aria-pressed', String(on)); } catch { coach.textContent = "Your browser wouldn't start the sound."; } });
+
+  // Keys, only while the dash is on screen. Up and down also scroll the page, so they only
+  // become pedals once you've started driving, and Escape hands them back.
+  let driving = false;
+  const map: Record<string, 'gas' | 'stop' | 'up' | 'dn'> = { w: 'gas', arrowup: 'gas', s: 'stop', arrowdown: 'stop', e: 'up', arrowright: 'up', q: 'dn', arrowleft: 'dn' };
+  document.querySelector('.drive')!.addEventListener('pointerdown', () => { driving = true; }); $('drive').addEventListener('pointerdown', () => { driving = true; });
+  const free = () => { for (const k of ['gas', 'stop'] as const) { pedal[k](false); $(k).classList.remove('down'); } };
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase(), act = map[k];
+    if (k === 'escape') { driving = false; free(); return; }
+    if (!act || !car.seen || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('input, textarea, select, video, .rail, .dock')) return;
+    if ((k === 'arrowup' || k === 'arrowdown') && !driving) return;
+    e.preventDefault(); if (e.repeat) return;
+    driving = true; $(act).classList.add('down');
+    if (act === 'gas' || act === 'stop') pedal[act](true); else if (act === 'up') car.up(); else down();
+  });
+  addEventListener('keyup', (e) => { const act = map[e.key.toLowerCase()]; if (!act || !$(act).classList.contains('down')) return; $(act).classList.remove('down'); if (act === 'gas' || act === 'stop') pedal[act](false); });
+  addEventListener('blur', free); document.addEventListener('visibilitychange', () => { if (document.hidden) { free(); feed(car.car, false); } });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) { driving = false; free(); } }).observe($('drive'));
 
   // One dash, every shape
   const lab = $('lab'), labCar = new Dash(lab, { bpm: 129 }); labCar.pose(6, 6504);

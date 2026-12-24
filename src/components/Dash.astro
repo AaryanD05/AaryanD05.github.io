@@ -7,14 +7,14 @@ const tyres = [[71, 'g'], [65, 'cool'], [64, 'cool'], [70, 'g']] as const;
 <div class:list={['dash', cls]} id={id} data-dash role="img" aria-label="SimHUD dash: shift lights, gear, speed, lap time, delta, heart rate, fuel and tyres">
   <div class="scr">
     <div class="c lights">{Array.from({ length: 15 }, () => <i />)}</div>
-    <div class="c lap"><small>Current lap</small><b data-f="lap">0:23.400</b></div>
-    <div class="c delta"><div class="bar"><i data-f="gain"></i><i data-f="lose"></i></div><b data-f="delta">−0.309</b></div>
+    <div class="c lap"><small>Current lap</small><b data-f="lap">0:00.000</b></div>
+    <div class="c delta"><div class="bar"><i data-f="gain"></i><i data-f="lose"></i></div><b data-f="delta">−0.000</b></div>
     <div class="c pos"><b>P4<small>/16</small></b></div>
-    <div class="c lapn"><b>L7<small>/10</small></b></div>
-    <div class="c last row"><small>Last</small><b>1:38.112</b></div>
+    <div class="c lapn"><b><span data-f="lapn">L7</span><small>/10</small></b></div>
+    <div class="c last row"><small>Last</small><b data-f="last">1:38.112</b></div>
     <div class="c best row"><small>Best</small><b>1:38.112</b></div>
-    <div class="c gear"><b data-f="gear">1</b></div>
-    <div class="c speed"><small>Speed</small><b><span data-f="speed">0</span><small>km/h</small></b><small data-f="rpm">1200 rpm</small></div>
+    <div class="gbox"><div class="ped b"><i></i></div><div class="c gear"><span class="tcl">TC</span><b data-f="gear">N</b></div><div class="ped t"><i></i></div></div>
+    <div class="c speed"><small>Speed</small><b><span data-f="speed">0</span><small>km/h</small></b><small data-f="rpm">900 rpm</small></div>
     <div class="c hr"><small>Heart rate <em data-f="zone">Calm</em></small><b><span class="heart">♥</span><span data-f="bpm">82</span></b><div class="zones">{[0, 1, 2, 3, 4].map(() => <i />)}</div></div>
     <div class="c fuel"><small>Fuel</small><b>4.6<small>laps</small></b></div>
     <div class="c tyres"><small>Tyres °C</small><div>{tyres.map(([t, k]) => <i class={k}>{t}</i>)}</div></div>
@@ -35,10 +35,14 @@ const tyres = [[71, 'g'], [65, 'cool'], [64, 'cool'], [70, 'g']] as const;
   .lap { grid-area: lap; align-items: flex-start; gap: .3em; } .pos { grid-area: pos; } .lapn { grid-area: lapn; }
   .last { grid-area: last; } .best { grid-area: best; }
   .row { flex-direction: row; justify-content: space-between; } .row b { color: #B06BFF; font-size: calc(var(--u) * 3.2); }
-  .delta { grid-area: delta; background: #063A20; border-color: #0E6A3B; gap: calc(var(--u) * 1); } .delta.slow { background: #43100F; border-color: #8A2522; }
+  .delta { grid-area: delta; background: #063A20; border-color: #0E6A3B; gap: calc(var(--u) * 1); } .delta.slow { background: #43100F; border-color: #8A2522; } .delta.even { background: #07090B; border-color: #20262E; }
   .bar { width: 100%; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; max-height: 40%; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
   .bar i { transform: scaleX(var(--v, 0)); background: #22E27A; transform-origin: right; } .bar i + i { background: #FF3D3D; transform-origin: left; }
-  .gear { grid-area: gear; border-color: #39414C; } .gear b { font-size: min(calc(var(--u) * 21), 48cqh); }
+  .gbox { grid-area: gear; display: grid; grid-template-columns: calc(var(--u) * 1.2) 1fr calc(var(--u) * 1.2); gap: calc(var(--u) * .7); min-height: 0; }
+  .ped { position: relative; overflow: hidden; border-radius: 3px; background: #0E1216; border: 1px solid #20262E; } .ped i { position: absolute; inset: 0; transform-origin: bottom; }
+  .ped.t i { background: #22E27A; transform: scaleY(var(--thr, 0)); } .ped.b i { background: #FF3B3B; transform: scaleY(var(--brk, 0)); }
+  .gear { border: 2px solid #2B333D; } .shift .gear { border-color: #2F8CFF; } .gear b { font-size: min(calc(var(--u) * 21), 48cqh); }
+  .tcl { position: absolute; top: 5%; right: 4%; padding: .15em .5em; border: 1px solid rgba(255,176,32,.45); border-radius: 3px; color: rgba(255,176,32,.6); font-size: calc(var(--u) * 1.7); } .tc .tcl { background: #FFB020; color: #1D1300; }
   .speed { grid-area: speed; gap: .3em; } .speed > small:first-child { align-self: flex-start; } .speed b { font-size: calc(var(--u) * 6.4); }
   .hr { grid-area: hr; justify-content: space-between; color: var(--z, #B08CF0); } .hr > small { align-self: stretch; display: flex; justify-content: space-between; } .hr em { font-style: normal; color: var(--z, #B08CF0); }
   .heart { font-size: .6em; margin-right: .2em; vertical-align: .12em; }
@@ -56,7 +60,7 @@ const tyres = [[71, 'g'], [65, 'cool'], [64, 'cool'], [70, 'g']] as const;
   /* upright: the same cells, gear first */
   .up { aspect-ratio: 700 / 1420; --u: 2.1cqw; }
   .up .scr { grid-template: "lights lights" 2.6fr "gear gear" 23fr "delta speed" 13fr "lap lap" 10fr "last last" 7fr "best best" 7fr "pos lapn" 11fr "hr fuel" 14fr "tyres tyres" 14fr / 1fr 1fr; }
-  .up .gear b { font-size: 19cqh; }
+  .up .gbox { --u: 2.1cqw; } .up .gear b { font-size: 19cqh; }
   .up.nohr .scr { grid-template-areas: "lights lights" "gear gear" "delta speed" "lap lap" "last last" "best best" "pos lapn" "fuel fuel" "tyres tyres"; }
   .up.nofuel .scr { grid-template-areas: "lights lights" "gear gear" "delta speed" "lap lap" "last last" "best best" "pos lapn" "hr hr" "tyres tyres"; }
   .up.nohr.nofuel .scr { grid-template: "lights lights" 2.6fr "gear gear" 26fr "speed speed" 17fr "delta delta" 13fr "lap lap" 10fr "last last" 7fr "best best" 7fr "pos lapn" 11fr "tyres tyres" 13fr / 1fr 1fr; }

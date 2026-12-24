@@ -12,7 +12,7 @@ const { items } = Astro.props;
   const secs = links.map((a) => document.getElementById(a.hash.slice(1))!);
   const segs = [...dock.querySelectorAll('.prog i')];
   const list = dock.querySelector('ul')!;
-  let cur = -1, queued = false;
+  let cur = -1, queued = false, jump = -1;
   const sync = () => {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -21,12 +21,17 @@ const { items } = Astro.props;
     let k = 0;
     secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
     if (scrollY >= max - 4) k = secs.length - 1;
+    if (jump >= 0) k = jump; // on the way to a tapped section: don't light up everything in between
     if (k === cur) return;
     cur = k;
     links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     // keep the current label in view without moving the page
-    list.scrollTo({ left: links[k].offsetLeft - list.clientWidth / 2 + links[k].offsetWidth / 2, behavior: 'smooth' });
+    list.scrollTo({ left: links[k].offsetLeft - list.clientWidth / 2 + links[k].offsetWidth / 2, behavior: 'auto' });
   };
+  links.forEach((a, i) => a.addEventListener('click', () => { jump = i; ask(); clearTimeout(t); t = window.setTimeout(land, 1500); }));
+  let t = 0;
+  const land = () => { jump = -1; ask(); };
+  addEventListener('scrollend', land); addEventListener('wheel', land, { passive: true }); addEventListener('touchmove', land, { passive: true });
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(sync); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); sync();
 </script>

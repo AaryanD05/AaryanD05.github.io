@@ -2,16 +2,19 @@
 import Bench from '../../layouts/Bench.astro';
 import Summary from '../../components/Summary.astro';
 import Dock from '../../components/Dock.astro';
+import Stats from '../../components/Stats.astro';
 import Next from '../../components/Next.astro';
 const tries = [
-  { id: 'tap', site: 'instagram.com', name: 'Tap and wait', label: 'Hold ×', why: 'A tap started a 4-second countdown. The label said "Hold" but the gesture was a tap, and the mismatch made it confusing.' },
-  { id: 'short', site: 'reddit.com', name: 'Short hold', label: 'Hold ×', why: 'An 800 ms long-press. Honest about the gesture, and it cut about 60 lines of timer logic. But it was easy to trigger by accident.' },
-  { id: 'long', site: 'twitter.com', name: 'A hold you can feel', label: 'Hold ×', why: 'Four seconds, with a light buzz at one, two and three, then a strong one when the site comes off the list. This one shipped.' },
+  { id: 'tap', site: 'instagram.com', n: 'First', name: 'a tap', hint: 'Tap to unblock', why: 'One tap starts a four-second countdown, then the site comes off the list. The wait is there, but you can look away and let it happen.' },
+  { id: 'short', site: 'reddit.com', n: 'Second', name: 'a short hold', hint: 'Hold to unblock', why: 'Press for 800 ms. Now your thumb is doing something, though it is over before you have thought about it.' },
+  { id: 'long', site: 'twitter.com', n: 'Third', name: 'a hold you can feel', hint: 'Hold for 4 seconds to unblock', why: 'Four seconds, with a light buzz at one, two and three and a strong one at the end. You have to mean it. This one shipped.' },
 ];
+const sahara = [['Linen', '#FAF5EE'], ['Surface', '#F2ECE4'], ['Burnt sienna', '#C2652A'], ['Dusty rose', '#8C3C3C'], ['Warm brown', '#3A302A']];
+const icons = ['M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z', 'm12 4-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8-8-8Z', 'M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z', '', 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'];
 ---
-<Bench title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." theme="latent" themeColor="#6E2E2E" extraFonts="family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600">
+<Bench title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." theme="latent" themeColor="#1C1813">
 <section class="hero"><div class="wrap h">
-  <div class="ht"><h1>Latent</h1><p class="lede">A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps.</p>
+  <div class="ht"><h1><img src="/images/latent-logo-dark.svg" alt="Latent" width="362" height="111" /></h1><p class="lede">A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps.</p>
     <p class="note" id="say" aria-live="polite">Someone sent you two links. Tap one.</p></div>
   <div class="phone" id="phone">
     <div class="chat" id="chat">
@@ -19,11 +22,14 @@ const tries = [
       <div class="msg">this is the essay I meant, worth ten quiet minutes<button type="button" class="link" data-go="read">journal.example/silence</button></div>
       <div class="msg">also you HAVE to see this<button type="button" class="link" data-go="blocked">instagram.com/reel</button></div>
     </div>
-    <div class="view" id="read" inert><img src="/images/latent-browsing.png" alt="Latent showing an article in its quiet reading layout" width="368" height="834" /><button type="button" class="back">Back to messages</button></div>
-    <div class="view" id="blocked" inert><img src="/images/latent-blocked.png" alt="Latent block screen: You blocked this one! Intentional focus is its own reward." width="368" height="834" /><button type="button" class="back">Back to messages</button></div>
+    <div class="view" id="read" inert><div class="tbar"><img src="/images/latent-logo.svg" alt="" width="78" height="24" /></div>
+      <article><p class="kick">Journal</p><h2>The Architecture of Silence</h2><p class="std">Why the most sophisticated digital spaces are the ones that demand the least of our attention.</p><img src="/images/latent-lamp.jpg" alt="" width="321" height="178" /><p>In an era defined by the constant vibration of notifications and the relentless pull of the infinite scroll, true luxury has become synonymous with silence.</p></article>
+      <button type="button" class="back">← Back to messages</button><div class="bbar" aria-hidden="true">{icons.map((d) => d ? <svg viewBox="0 0 24 24"><path d={d} /></svg> : <b>1</b>)}</div></div>
+    <div class="view" id="blocked" inert><div class="tbar"><img src="/images/latent-logo.svg" alt="" width="78" height="24" /></div>
+      <p class="yb">You blocked<br />this one.</p><button type="button" class="back">← Go back</button><div class="bbar" aria-hidden="true">{icons.map((d) => d ? <svg viewBox="0 0 24 24"><path d={d} /></svg> : <b>1</b>)}</div></div>
   </div>
 </div></section>
-<Dock items={[['summary', 'Summary'], ['idea', 'The idea'], ['friction', 'Friction'], ['look', 'Look'], ['speed', 'Speed']]} />
+<Dock items={[['summary', 'Summary'], ['idea', 'The idea'], ['friction', 'Friction'], ['look', 'Look'], ['speed', 'Speed'], ['stuck', 'What stuck']]} />
 <div class="wrap">
 <div class="lead"><Summary
   problem="Tools for cutting down social media rely on willpower at the exact moment you have the least of it. Blockers get toggled off, and every feed is one browser tab away."
@@ -36,59 +42,74 @@ const tries = [
   <div class="prose"><p>You set Latent as your default browser once. After that it's invisible, until a link you tap goes somewhere you've blocked. The limit lives in how the browser is built, so there's no reminder to dismiss and no warning to swipe away.</p>
   <p>Six things were left out on purpose, because each one is a way back in:</p>
   <p class="cut"><s>Address bar</s> <s>Search</s> <s>Extensions</s> <s>Usage stats</s> <s>Notifications</s> <s>Social features</s></p>
-  <p>Everything depends on becoming the default browser. v1.0 sent people into Android Settings to dig for it. v1.1 shows the system's own dialog on Android 10 and up, and only falls back to Settings on older phones.</p></div>
+  <p>Everything depends on becoming the default browser. On Android 10 and up it asks with the system's own dialog, so setting it up takes one tap.</p></div>
 </section>
 
 <section class="sec" id="friction">
   <h2>Getting the friction right</h2>
-  <p>Unblocking a site has to be possible, but never impulsive. Not a password, just time. It took three tries. Here they all are, so you can feel the difference.</p>
+  <p>Unblocking a site has to be possible, but never impulsive. Not a password, just time. I tried three versions. Here they all are, so you can feel the difference.</p>
   <ol class="tries">
     {tries.map((t, i) => <li class="try" data-try={t.id}>
-      <h3>{['First', 'Second', 'Third'][i]}: {t.name.toLowerCase()}</h3>
-      <div class="row"><span class="site">{t.site}</span><button class="key" type="button" aria-label={`${t.label.replace(' ×', '')} to unblock ${t.site}`}><span>{t.label}</span></button><span class="fill" aria-hidden="true"></span></div>
-      <p class="st" aria-live="polite">Blocked</p>
+      <h3>{t.n}: {t.name}</h3>
+      <button class="row" type="button" aria-label={`${t.site}. ${t.hint}`}><span class="fill" aria-hidden="true"></span><span class="site">{t.site}</span><span class="x" aria-hidden="true">×</span></button>
+      <p class="st" aria-live="polite" data-hint={t.hint}>{t.hint}</p>
       <p class="why">{t.why}</p>
     </li>)}
   </ol>
+  <aside class="twist"><h3>The catch: it felt good</h3><p>Holding on while the buzzes built up turned out to be enjoyable. That worked against my goal. The hold was meant to make unblocking a site a bit of a chore, and the haptics made it satisfying to do.</p></aside>
 </section>
 
 <section class="sec split" id="look">
   <div><h2>Sahara, a small design system</h2><p class="sp">Warm linen instead of cold white, an editorial serif against a geometric sans, and whitespace as the main tool. Even the greys lean warm.</p></div>
-  <div class="card"><p class="ser" id="fade">You blocked<br />this one.</p>
-    <div class="keys"><button class="key" type="button" data-fade="300">300 ms</button><button class="key" type="button" data-fade="800">800 ms</button></div>
-    <p>The block screen fades in over 800 ms after a 200 ms pause. At 300 ms it felt like a snap. Play both.</p></div>
+  <div class="spec">
+    <div class="face"><p class="ser">Aa</p><p><b>EB Garamond</b><br />Headlines and page titles</p></div>
+    <div class="face"><p class="san">Aa</p><p><b>Manrope</b><br />Everything you tap or read</p></div>
+    <ul class="sw">{sahara.map(([n, c]) => <li><i style={`background: ${c}`}></i><b>{n}</b><span>{c}</span></li>)}</ul>
+  </div>
 </section>
 
 <section class="sec" id="speed">
   <h2>Quick enough to disappear</h2>
   <p>A browser that only exists when you tap a link has to open instantly, or the delay becomes its own kind of friction. Startup reads run in parallel before the interface loads, the window background matches the app so there's no white flash, and background tabs unload to keep memory down.</p>
-  <div class="nums"><div><b>~150 ms</b><span>cold start in the release build</span></div><div><b>3</b><span>web views kept alive at most</span></div><div><b>0</b><span>servers. The blocklist and history stay on the phone</span></div></div>
-  <div class="split end"><h2>What stuck</h2><div class="prose"><p>Writing down what Latent would never have kept the scope honest. "Hold" on a tap broke trust in the whole blocklist screen, so labels have to match gestures. And a long hold feels broken without haptics. With them, it feels deliberate.</p></div></div>
+  <Stats items={[['~150', 'ms', 'Cold start', 'In the release build'], ['3', '', 'Web views', 'Kept alive at most'], ['0', '', 'Servers', 'The blocklist and history stay on the phone']]} />
+</section>
+
+<section class="sec" id="stuck">
+  <h2>What stuck</h2>
+  <dl class="pts">
+    <div><dt>Write down what it won't have</dt><dd>The list of things Latent would never include kept the scope honest from start to finish.</dd></div>
+    <div><dt>Good feedback can undo friction</dt><dd>Haptics made the four-second hold clear, and also fun. When the point is to slow someone down, a satisfying interaction pulls the other way.</dd></div>
+  </dl>
 </section>
 <Next href="/work/restride/" name="Restride" line="A scheduler for days that don't go to plan" img="/images/restride-today.png" w={650} h={1406} />
 </div>
 <style>
   .h { display: grid; gap: 30px 48px; padding-block: 16px 48px; }
-  .phone { position: relative; width: min(100%, 300px); aspect-ratio: 368 / 834; margin-inline: auto; border-radius: 34px; overflow: hidden; background: #1B1714; box-shadow: 0 0 0 8px #150F0D; font-family: 'Manrope', sans-serif; }
-  .chat { height: 100%; padding: 22px 16px; display: flex; flex-direction: column; gap: 12px; background: #F3E9E1; color: #2B1B17; justify-content: center; } .who { font-weight: 600; position: absolute; top: 20px; }
+  .ht h1 img { width: clamp(250px, 44vw, 600px); height: auto; } .ht .lede { font-family: var(--display); font-size: clamp(23px, 2.5vw, 34px); line-height: 1.3; } .ht .note { margin-top: 26px; color: #B8A48E; font-size: 17px; }
+  .phone { position: relative; width: min(100%, 310px); aspect-ratio: 376 / 780; margin-inline: auto; border-radius: 40px; overflow: hidden; background: #FAF5EE; color: #3A302A; box-shadow: 0 0 0 9px #0C0A08, 0 0 0 10px #4A4038; }
+  .chat { height: 100%; padding: 22px 16px; display: flex; flex-direction: column; gap: 12px; background: #E9E2D9; justify-content: center; } .who { font-weight: 600; position: absolute; top: 24px; }
   .msg { background: #fff; border-radius: 4px 18px 18px 18px; padding: 12px 14px 8px; font-size: 15px; line-height: 1.4; max-width: 92%; }
-  .link { display: flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; color: #9A4315; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; font-size: 15px; }
-  .view { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: #1B1714; } .view img { width: 100%; height: 100%; object-fit: cover; }
-  .view.on { opacity: 1; visibility: visible; } #blocked.on { transition: opacity .8s ease .2s; } #read.on { transition: opacity .12s; }
-  .back { position: absolute; left: 50%; bottom: 13%; translate: -50% 0; min-height: 44px; padding: 0 18px; border: 1px solid #C2652A; border-radius: 99px; background: #1B1714; color: #F6DCC8; font-size: 15px; white-space: nowrap; cursor: pointer; }
-  .ht .note { margin-top: 22px; }
-  .lead { margin-top: 28px; }
-  .cut { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 300; font-size: 24px; } .cut s { text-decoration-thickness: 1px; }
-  .tries { list-style: none; display: grid; gap: 40px 28px; margin-top: 32px; } .try h3 { font-size: 25px; }
-  .row { position: relative; margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #1F1916; border-radius: 12px; padding: 14px 14px 18px 18px; overflow: hidden; font-family: 'Manrope', sans-serif; }
-  .row .key { min-width: 92px; z-index: 1; } .site { z-index: 1; transition: opacity .3s; } .done .site { opacity: .45; text-decoration: line-through; }
-  .fill { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: #E58A4C; }
-  .st { margin-top: 10px; font-weight: 700; min-height: 1.6em; } .why { color: var(--muted); }
-  .sp { margin-top: 14px; }
-  .card { background: #FAF5EE; color: #2B1B17; border-radius: 8px; padding: 32px; } .ser { font: 400 clamp(42px, 5vw, 64px)/1.05 'EB Garamond', serif; } .card .keys { margin-block: 28px 18px; }
-  .end { margin-top: 56px; }
-  @media (max-width: 799px) { .phone { width: 236px; border-radius: 28px; } .chat { padding-inline: 12px; } .h { gap: 26px; padding-bottom: 36px; } }
-  @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; } .tries { grid-template-columns: repeat(3, 1fr); } }
+  .link { display: flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; color: #A9521D; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; font-size: 15px; }
+  .view { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: #FAF5EE; } .view.on { opacity: 1; visibility: visible; } #blocked.on { transition: opacity .8s ease .2s; } #read.on { transition: opacity .12s; }
+  .tbar { height: 62px; padding-top: 16px; display: grid; place-items: center; border-bottom: 2px solid #E9E1D6; }
+  .bbar { position: absolute; inset: auto 0 0; height: 62px; padding: 0 14px 8px; display: grid; grid-template-columns: repeat(5, 1fr); place-items: center; background: #FAF5EE; border-top: 1px solid #E4DBD0; } .bbar svg { width: 21px; fill: #3A302A; } .bbar svg:first-child, .bbar svg:nth-child(2) { opacity: .4; } .bbar b { border: 1.5px solid; border-radius: 5px; font-size: 12px; line-height: 1; padding: 4px 7px; }
+  article { padding: 20px 20px 0; font-size: 14px; line-height: 1.55; } article h2 { font-size: 29px; line-height: 1.12; margin-block: 6px 10px; } .kick { color: #A9521D; font-size: 13px; font-weight: 600; } .std { font: italic 400 17px/1.4 var(--display); color: #605850; } article img { margin-block: 14px; border-radius: 8px; width: 100%; height: auto; }
+  .yb { position: absolute; inset: 0 0 12%; display: grid; place-content: center; text-align: center; font: 400 39px/1.2 var(--display); }
+  .back { position: absolute; left: 50%; bottom: 72px; translate: -50% 0; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #FAF5EE; color: #A9521D; font: 600 15px var(--text); white-space: nowrap; cursor: pointer; } #read .back { box-shadow: 0 0 0 1px #DDD3C8, 0 -20px 30px 20px #FAF5EE; }
+  .lead { margin-top: 40px; margin-bottom: var(--pad); }
+  .cut { display: flex; flex-wrap: wrap; gap: 6px 22px; font: 400 27px/1.3 var(--display); } .cut s { text-decoration-thickness: 2px; text-decoration-color: #C2652A; }
+  .tries { list-style: none; display: grid; gap: 44px 28px; margin-top: 36px; } .try h3 { font-size: 28px; }
+  /* the blocklist card from the app: the whole card is the control and the fill crosses it */
+  .row { position: relative; width: 100%; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; background: #FFFDFA; border: 1px solid #D8D0C8; border-radius: 8px; padding: 0 18px; height: 68px; overflow: hidden; font: 600 17px var(--text); color: var(--ink); cursor: pointer; box-shadow: 0 2px 16px rgba(58,48,42,.06); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .row:hover { border-color: #C2652A; } .row > * { position: relative; } .x { font-size: 24px; font-weight: 400; color: var(--muted); } .done .site { opacity: .5; text-decoration: line-through; } .done .x { visibility: hidden; }
+  .row .fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); background: rgba(194,101,42,.26); }
+  .st { margin-top: 12px; font-weight: 600; min-height: 1.6em; color: var(--accent); } .why { margin-top: 6px; color: var(--muted); }
+  .twist { margin-top: 48px; background: #8C3C3C; color: #FBF1E8; border-radius: 12px; padding: clamp(24px, 3.4vw, 44px); display: grid; gap: 12px clamp(28px, 5vw, 72px); } .twist h3 { font-size: clamp(30px, 3.4vw, 44px); } @media (min-width: 800px) { .twist { grid-template-columns: 5fr 7fr; align-items: center; } }
+  .sp { margin-top: 16px; }
+  .spec { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; } .face { padding: 24px; line-height: 1.4; font-size: 15px; color: var(--muted); } .face b { color: var(--ink); } .face + .face { border-left: 1px solid var(--line); } .face p:first-child { font-size: 92px; line-height: 1; margin-bottom: 14px; color: var(--ink); } .ser { font-family: var(--display); } .san { font-weight: 600; letter-spacing: -.04em; }
+  .sw { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; } .sw li { padding: 0 0 14px 14px; } .sw i { display: block; height: 76px; margin: 0 0 12px -14px; } .sw b, .sw span { display: block; } .sw span { color: var(--muted); }
+  @media (max-width: 799px) { .phone { width: 250px; } .chat { padding-inline: 12px; } .h { gap: 34px; padding-bottom: 44px; } article h2 { font-size: 24px; } article { font-size: 13px; padding-inline: 16px; } .std { font-size: 15px; } .yb { font-size: 34px; } }
+  @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; padding-block: 32px 72px; } .tries { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <script>
   import { hold } from '../../scripts/dash';
@@ -105,27 +126,27 @@ const tries = [
   document.querySelectorAll('.back').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.view').forEach((v) => { v.classList.remove('on'); v.toggleAttribute('inert', true); }); chat.toggleAttribute('inert', false); say.textContent = 'Two links. Tap one.'; from?.focus({ preventScroll: true }); }));
 
   // The three unblock gestures, with their real timings
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // What the phone does in your hand, for people reading this without one
+  const jolt = (el: HTMLElement, by: number, ms: number) => { if (calm.matches) return; el.animate(Array.from({ length: 9 }, (_, i) => ({ transform: i === 8 ? 'none' : `translate(${(i % 2 ? 1 : -1) * by * (1 - i / 10)}px, ${(i % 3) - 1}px) rotate(${(i % 2 ? 1 : -1) * by * 0.09}deg)` })), { duration: ms }); };
   document.querySelectorAll<HTMLElement>('.try').forEach((el) => {
-    const key = el.querySelector<HTMLButtonElement>('.key')!, lab = key.querySelector('span')!, st = el.querySelector('.st')!, kind = el.dataset.try!;
+    const row = el.querySelector<HTMLButtonElement>('.row')!, st = el.querySelector<HTMLElement>('.st')!, kind = el.dataset.try!, name = el.querySelector('.site')!.textContent, hint = st.dataset.hint!;
     const need = kind === 'short' ? 800 : 4000; let t0 = 0, raf = 0, sec = 0, done = false;
     const show = (p: number) => el.style.setProperty('--p', String(p));
+    const left = (s: number) => (kind === 'tap' ? `Unblocking in ${s}. Tap to cancel` : `Keep holding, ${s} to go`);
     const tick = (now: number) => {
       const t = now - t0; show(Math.min(1, t / need));
-      if (kind !== 'short') { const s = Math.floor(t / 1000); if (s > sec && s < 4) { sec = s; if (kind === 'long') buzz(15); st.textContent = `${4 - s} more ${4 - s === 1 ? 'second' : 'seconds'}`; } }
+      if (kind !== 'short') { const s = Math.floor(t / 1000); if (s > sec && s < 4) { sec = s; if (kind === 'long') { buzz(20); jolt(el, 2 + s, 200); } st.textContent = left(4 - s); } }
       if (t < need) { raf = requestAnimationFrame(tick); return; }
-      raf = 0; done = true; el.classList.add('done'); st.textContent = 'Unblocked'; lab.textContent = 'Block again'; key.setAttribute('aria-label', 'Block ' + el.querySelector('.site')!.textContent + ' again');
-      if (kind === 'long') { buzz([60, 40, 90]); log('held', () => 'Held on for four seconds in Latent'); }
+      raf = 0; done = true; show(0); el.classList.add('done'); st.textContent = 'Unblocked. Tap to block it again'; row.setAttribute('aria-label', `Block ${name} again`);
+      if (kind === 'long') { buzz(80); jolt(el, 9, 420); log('held', () => 'Held on for four seconds in Latent'); }
     };
-    const begin = () => { t0 = performance.now(); sec = 0; st.textContent = kind === 'short' ? 'Keep holding' : '4 more seconds'; raf = requestAnimationFrame(tick); };
+    const begin = () => { t0 = performance.now(); sec = 0; st.textContent = kind === 'short' ? 'Keep holding' : left(4); raf = requestAnimationFrame(tick); };
     const stop = (msg: string) => { cancelAnimationFrame(raf); raf = 0; show(0); st.textContent = msg; };
-    const again = () => { done = false; el.classList.remove('done'); lab.textContent = 'Hold ×'; key.setAttribute('aria-label', 'Hold to unblock ' + el.querySelector('.site')!.textContent); stop('Blocked'); };
-    if (kind === 'tap') { key.addEventListener('click', () => { if (done) again(); else if (raf) stop('Cancelled. Still blocked'); else begin(); }); return; }
+    const again = () => { done = false; el.classList.remove('done'); row.setAttribute('aria-label', `${name}. ${hint}`); stop(hint); };
+    if (kind === 'tap') { row.addEventListener('click', () => { if (done) again(); else if (raf) stop('Cancelled. ' + hint); else begin(); }); return; }
     let reblock = false;
-    hold(key, () => { if (done) { reblock = true; again(); } else begin(); }, () => { if (reblock) { reblock = false; return; } if (!done && raf) stop('Let go. Still blocked'); });
+    hold(row, () => { if (done) { reblock = true; again(); } else begin(); }, () => { if (reblock) { reblock = false; return; } if (!done && raf) stop('Let go early, still blocked. ' + hint); });
   });
-
-  // 300 against 800
-  const f = $('fade');
-  document.querySelectorAll<HTMLElement>('[data-fade]').forEach((b) => b.addEventListener('click', () => { const ms = +b.dataset.fade!; f.getAnimations().forEach((a) => a.cancel()); f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, delay: ms === 800 ? 200 : 0, fill: 'backwards', easing: 'ease' }); }));
 </script>
 </Bench>

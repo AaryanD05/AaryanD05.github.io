@@ -2,16 +2,17 @@
 import Bench from '../../layouts/Bench.astro';
 import Summary from '../../components/Summary.astro';
 import Dock from '../../components/Dock.astro';
+import Stats from '../../components/Stats.astro';
 import Next from '../../components/Next.astro';
 import CoilTool from '../../components/CoilTool.astro';
 import CoilModel from '../../components/CoilModel.astro';
 const dropped = [['Hi-lift jack', 'Multi-stroke ratchet'], ['Toggle clamp', 'Forward pivot'], ['Post driver', 'Sliding-mass impact'], ['Treadle stapler', 'Foot pump'], ['Helical ramp', 'Twist to fire'], ['Flywheel nailer', 'Flywheel storage'], ['Bistable spring', 'Snap-through']];
 const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose releases it', 'It fires and re-cocks itself'];
 ---
-<Bench title="Coil | Aaryan Dwivedi" description="A wind-up staple gun. You wind it, then press. Your hand never has to squeeze." theme="coil" themeColor="#4A322B">
+<Bench title="Coil | Aaryan Dwivedi" description="A wind-up staple gun. You wind it, then press. Your hand never has to squeeze." theme="coil" themeColor="#C3997F">
 <section class="hero">
   <div class="wrap h">
-    <div class="ht"><h1>Coil</h1><p class="lede">A wind-up staple gun. You wind it, then press. Your hand never has to squeeze.</p></div>
+    <div class="ht"><h1>coil</h1><p class="lede">A wind-up staple gun. You wind it, then press. Your hand never has to squeeze.</p></div>
     <div class="toy">
       <div class="tool" id="tool"><CoilTool charge={0} crank /></div>
       <div class="plank" id="plank" aria-hidden="true"></div>
@@ -22,7 +23,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
     </div>
   </div>
 </section>
-<Dock items={[['summary', 'Summary'], ['ideas', 'Ideas'], ['form', 'Form'], ['works', 'How it works'], ['model', '3D model'], ['made', 'Making it']]} />
+<Dock items={[['summary', 'Summary'], ['ideas', 'Ideas'], ['form', 'Form'], ['works', 'How it works'], ['model', '3D model'], ['made', 'Making it'], ['ahead', 'Next']]} />
 
 <div class="wrap">
 <div class="lead"><Summary
@@ -34,10 +35,10 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 <section class="sec" id="ideas">
   <h2>Borrowing from other tools</h2>
   <p>I started by taking apart a ValueMax squeeze stapler, then explored ten ways to store and release the energy, each taken from a tool that already solves part of the problem. Three of them combined into Coil.</p>
-  <dl class="three">
-    <div><dt class="disp">Crossbow winch</dt><dd>Wind it up, then a trigger lets the stored energy go.</dd></div>
-    <div><dt class="disp">Centre punch</dt><dd>Push against the work to fire.</dd></div>
-    <div><dt class="disp">Escapement</dt><dd>Charge once, spend it over three shots.</dd></div>
+  <dl class="pts three">
+    <div><dt>Crossbow winch</dt><dd>Wind it up, then a trigger lets the stored energy go.</dd></div>
+    <div><dt>Centre punch</dt><dd>Push against the work to fire.</dd></div>
+    <div><dt>Escapement</dt><dd>Charge once, spend it over three shots.</dd></div>
   </dl>
   <details class="more"><summary>The seven I didn't use</summary><dl class="pts three">{dropped.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></details>
 </section>
@@ -51,6 +52,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
     <figure><div class="pic"><img src="/images/coil-p17_1.jpg" alt="Three hand-grip studies with the grip turned parallel to the nose" loading="lazy" /></div><figcaption>Grip turned parallel to the nose</figcaption></figure>
     <figure><div class="pic"><img src="/images/coil-p25_1.jpg" alt="Final Coil form from the back, crank folded into its pocket" loading="lazy" /></div><figcaption>Final form, 144 × 132 × 30 mm</figcaption></figure>
   </div>
+  <h3 class="sub">Checking it by hand</h3>
   <p>Stacked MDF sheets checked the size and the grip opening in a real hand. A 3D-printed rig proved the mechanism's logic. My first mini print jammed constantly from FDM friction and tight fits, so I set new clearance rules before printing again.</p>
   <div class="rail" tabindex="0" role="group" aria-label="Prototypes">
     <figure><div class="pic fill"><img src="/images/coil-p20_1.jpg" alt="MDF mock-up held in a hand, fingers through the grip opening" loading="lazy" /></div><figcaption>MDF stack, checking finger room</figcaption></figure>
@@ -67,9 +69,11 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
     <div class="side"><p class="disp" id="stepname" aria-live="polite">{steps[0]}</p>
       <div class="keys" role="group" aria-label="Steps" id="stepkeys">{steps.map((s, i) => <button class="key" type="button" aria-pressed={i ? 'false' : 'true'} aria-label={`Step ${i + 1}: ${s}`}>{i + 1}</button>)}</div></div>
   </div>
-  <div class="nums"><div><b>1.77 J</b><span>per staple, enough to seat it fully in wood</span></div><div><b>10 N</b><span>at the nose to fire, plus 4 N on the thumb button</span></div><div><b>14 N</b><span>at most on the crank knob</span></div><div><b>~6x</b><span>safety factor on the busiest pivot</span></div></div>
-  <dl class="pts">
-    <div><dt>Fires only when you mean it</dt><dd>You have to hold the thumb button before the nose will fire. It sits in line with the grip, so the thumb rests on it without shifting.</dd></div>
+  <h3 class="sub">What it takes to fire one</h3>
+  <Stats items={[['1.77', 'J', 'Energy per staple', 'Enough to seat it fully in wood'], ['10', 'N', 'Push at the nose', 'Plus 4 N on the thumb button'], ['14', 'N', 'Force to wind', 'At most, on the crank knob'], ['~6', 'x', 'Safety factor', 'On the busiest pivot']]} />
+  <h3 class="sub">What that gives you</h3>
+  <dl class="pts four">
+    <div><dt>Fires only when you mean it</dt><dd>Hold the thumb button or the nose won't fire. It sits in line with the grip, so the thumb rests on it without shifting.</dd></div>
     <div><dt>Shows what's left</dt><dd>A round window on the drum shows the spring from FULL to EMPTY.</dd></div>
     <div><dt>Works in either hand</dt><dd>The folding crank snaps onto either face, and both faces carry the window.</dd></div>
     <div><dt>Keeps the wrist straight</dt><dd>The grip runs parallel to the surface, so the push goes straight down the forearm.</dd></div>
@@ -83,18 +87,22 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 </section>
 
 <section class="sec" id="made">
-  <div class="split"><div><h2>Designed to be made</h2><figure class="ex"><img src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" loading="lazy" /></figure></div>
-  <div class="prose">
-    <p>The CAD went from 67 bodies in rev B to 49 in rev D: 41 part numbers, 45 pieces. Springs, pins, gears and the clutch are catalogue parts.</p>
-    <p><strong>One datum.</strong> Every pivot pin presses into a single stamped steel back plate, so the mechanism is built and tested before the shells close.</p>
-    <p><strong>Few fasteners.</strong> Press-fit pins, no nuts or clips, and shells that close with snap hooks and one screw.</p>
-    <p><strong>Right process per part.</strong> Two-shot ABS/PC shells with a TPE grip, a sintered steel cam, a metal-injection-moulded striker, POM gears.</p>
-  </div></div>
-  <div class="split end"><h2>What's next, and what stuck</h2><div class="prose">
-    <p><strong>Test the grip.</strong> The 78 mm opening is under the 100 mm guideline, so big or gloved hands may find it tight. That still needs testing with real hands.</p>
-    <p><strong>Print it full size.</strong> One 1:1 assembly that shows the form, staple loading and roughly how the mechanism feels in use.</p>
-    <p><strong>What I learned.</strong> The energy still has to come from the hand, and winding just spreads it out where it's easy. A centre punch and a crossbow gave me the concept faster than a blank page did. And a mechanism that works in CAD can jam in PLA, so clearances have to be designed for the process.</p>
-  </div></div>
+  <div class="split"><div><h2>Designed to be made</h2><p class="intro">The CAD went from 67 bodies in rev B to 49 in rev D: 41 part numbers, 45 pieces. Springs, pins, gears and the clutch are catalogue parts.</p></div>
+    <figure><img class="ex" src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" width="1400" height="1151" loading="lazy" /></figure></div>
+  <dl class="pts three">
+    <div><dt>One datum</dt><dd>Every pivot pin presses into a single stamped steel back plate, so the mechanism is built and tested before the shells close.</dd></div>
+    <div><dt>Few fasteners</dt><dd>Press-fit pins, no nuts or clips, and shells that close with snap hooks and one screw.</dd></div>
+    <div><dt>Right process per part</dt><dd>Two-shot ABS/PC shells with a TPE grip, a sintered steel cam, a metal-injection-moulded striker, POM gears.</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="ahead">
+  <h2>What's next, and what stuck</h2>
+  <dl class="pts three">
+    <div><dt>Test the grip</dt><dd>The 78 mm opening is under the 100 mm guideline, so big or gloved hands may find it tight. That still needs testing with real hands.</dd></div>
+    <div><dt>Print it full size</dt><dd>One 1:1 assembly that shows the form, staple loading and roughly how the mechanism feels in use.</dd></div>
+    <div><dt>What I learned</dt><dd>The energy still has to come from the hand, and winding spreads it out where it's easy. A mechanism that works in CAD can jam in PLA, so clearances have to suit the process.</dd></div>
+  </dl>
 </section>
 <Next href="/work/simhud/" name="SimHUD" line="A race dash for Gran Turismo 7 on any phone" img="/images/simhud-race-phone-landscape.jpg" w={1600} h={739} wide />
 </div>
@@ -103,22 +111,22 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
   .h { display: grid; gap: 0 48px; padding-block: 20px 36px; }
   .toy { position: relative; margin-top: 34px; }
   .tool { width: min(66%, 440px); margin-left: 4%; position: relative; z-index: 1; translate: var(--x, 0px) 0; transition: translate .22s cubic-bezier(.2,.8,.2,1); }
-  .plank { position: relative; height: 54px; margin-top: -2px; margin-inline: calc(var(--gut) * -1); background: linear-gradient(#EBCB97 0 12px, #C99A5B 12px); }
-  .plank :global(i) { position: absolute; top: -1px; width: 18px; height: 4px; border-radius: 2px; background: linear-gradient(#FFF, #8E969B); box-shadow: 0 1px 1px rgba(60,30,0,.5); }
+  .plank { position: relative; height: 54px; margin-top: -1.6%; z-index: 2; margin-inline: calc(var(--gut) * -1); background: linear-gradient(#EFD3A2 0 8px, #D3A667 8px); }
+  .plank :global(i) { position: absolute; top: 0; width: 17px; height: 25px; border: solid #8D969C; border-width: 4px 3px 0; border-top-color: #F4F7F8; border-radius: 2px 2px 0 0; }
+  .ht h1 { font-size: clamp(110px, 21vw, 300px); line-height: .8; margin-left: -.05em; } .ht .lede { margin-top: 32px; }
   .ctl { margin-top: 24px; }
   .shots { display: flex; align-items: center; gap: 12px; min-height: 48px; } .shots > span:first-child { display: flex; gap: 6px; }
   .shots i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--hero-ink); } .shots i.on { background: var(--hero-ink); }
-  .lead { margin-top: 28px; }
-  .three { display: grid; gap: 20px 40px; margin-top: 32px; } .three dt { font-size: clamp(21px, 2.1vw, 28px); } .three dd { margin-top: 4px; color: var(--muted); max-width: 26em; }
+  .lead { margin-top: 40px; margin-bottom: var(--pad); }
   .stepper { display: grid; gap: 18px 40px; margin-top: 28px; align-items: center; }
   .frames { position: relative; aspect-ratio: 725 / 560; background: #fff; border-radius: 6px; overflow: hidden; cursor: pointer; }
   .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity .18s; } .frames img.on { opacity: 1; }
   .side .disp { font-size: clamp(21px, 2.8vw, 34px); min-height: 2.2em; } .side .key { min-width: 52px; }
-  .ex { margin-top: 20px; } .ex img { border-radius: 6px; } .end { margin-top: 56px; }
+  .ex { width: 100%; height: auto; border-radius: 8px; } .intro { margin-top: 16px; }
   @media (min-width: 800px) {
     .h { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; padding-block: 24px 48px; } .toy { grid-column: 2; grid-row: 1 / 3; margin-top: 40px; } .ht { align-self: end; padding-top: 60px; }
     .plank { margin-inline: 0; margin-right: calc(50% - 50vw); border-radius: 4px 0 0 4px; }
-    .three { grid-template-columns: repeat(3, 1fr); } .stepper { grid-template-columns: 7fr 5fr; }
+    .stepper { grid-template-columns: 7fr 5fr; }
   }
 </style>
 <script>
@@ -141,7 +149,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
   const fire = () => {
     if (!c.fire()) return;
     const p = plank.getBoundingClientRect(), t = tool.getBoundingClientRect(), s = document.createElement('i');
-    s.style.left = t.left - p.left + t.width * 0.03 + 'px'; plank.append(s);
+    s.style.left = t.left - p.left + t.width * 0.055 - 8 + 'px'; plank.append(s);
     log('staple', (n) => (n === 1 ? 'Fired one staple' : `Fired ${n} staples`));
     const room = plank.parentElement!.clientWidth - tool.offsetWidth - tool.offsetLeft;
     x += STEP; const back = x > Math.max(STEP * 2, room);

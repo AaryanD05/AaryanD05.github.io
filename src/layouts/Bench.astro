@@ -3,8 +3,15 @@
 import '../styles/bench.css';
 import { site } from '../data/site';
 interface Props { title: string; description?: string; theme?: 'home' | 'coil' | 'simhud' | 'latent'; themeColor?: string; extraFonts?: string }
-const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', themeColor = '#1F6F5B', extraFonts } = Astro.props;
-const fonts = 'family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@400;700' + (extraFonts ? `&${extraFonts}` : '');
+const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', themeColor = '#FBFAF6', extraFonts } = Astro.props;
+// Each project uses the typeface of the product itself. Bricolage stays everywhere for the wordmark.
+const type = {
+  home: 'family=Geist:wght@400;600',
+  coil: 'family=Inter:wght@400;600;700',
+  simhud: 'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600',
+  latent: 'family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600',
+}[theme];
+const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,700&' + type + (extraFonts ? `&${extraFonts}` : '');
 ---
 <!doctype html>
 <html lang="en">

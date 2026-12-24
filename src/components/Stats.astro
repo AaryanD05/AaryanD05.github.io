@@ -1,0 +1,8 @@
+---
+// Number, unit, what it is, the detail
+interface Props { items: [string, string, string, string][] }
+const { items } = Astro.props;
+---
+<dl class:list={['nums', items.length % 2 && 'odd']} style={`--n: ${items.length}`}>
+  {items.map(([n, unit, what, more]) => <div><dt>{what}<span>{more}</span></dt><dd><b>{n}{unit && <small>{unit}</small>}</b></dd></div>)}
+</dl>
