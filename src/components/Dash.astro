@@ -1,0 +1,63 @@
+---
+// A browser re-creation of the SimHUD dash. Simulated engine, not live telemetry.
+interface Props { id?: string; class?: string }
+const { id, class: cls } = Astro.props;
+const tyres = [[71, 'g'], [65, 'cool'], [64, 'cool'], [70, 'g']] as const;
+---
+<div class:list={['dash', cls]} id={id} data-dash role="img" aria-label="SimHUD dash: shift lights, gear, speed, lap time, delta, heart rate, fuel and tyres">
+  <div class="scr">
+    <div class="c lights">{Array.from({ length: 15 }, () => <i />)}</div>
+    <div class="c lap"><small>Current lap</small><b data-f="lap">0:23.400</b></div>
+    <div class="c delta"><div class="bar"><i data-f="gain"></i><i data-f="lose"></i></div><b data-f="delta">−0.309</b></div>
+    <div class="c pos"><b>P4<small>/16</small></b></div>
+    <div class="c lapn"><b>L7<small>/10</small></b></div>
+    <div class="c last row"><small>Last</small><b>1:38.112</b></div>
+    <div class="c best row"><small>Best</small><b>1:38.112</b></div>
+    <div class="c gear"><b data-f="gear">1</b></div>
+    <div class="c speed"><small>Speed</small><b><span data-f="speed">0</span><small>km/h</small></b><small data-f="rpm">1200 rpm</small></div>
+    <div class="c hr"><small>Heart rate <em data-f="zone">Calm</em></small><b><span class="heart">♥</span><span data-f="bpm">82</span></b><div class="zones">{[0, 1, 2, 3, 4].map(() => <i />)}</div></div>
+    <div class="c fuel"><small>Fuel</small><b>4.6<small>laps</small></b></div>
+    <div class="c tyres"><small>Tyres °C</small><div>{tyres.map(([t, k]) => <i class={k}>{t}</i>)}</div></div>
+  </div>
+</div>
+<style>
+  .dash { container-type: size; aspect-ratio: 1600 / 700; background: #000; color: #F5F7FA; font-family: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif; font-weight: 600; line-height: 1; --u: 1cqw; user-select: none; -webkit-user-select: none; }
+  .scr { height: 100%; display: grid; gap: calc(var(--u) * .7); padding: calc(var(--u) * 1.1);
+    grid-template: "lights lights lights lights" 5fr "lap delta pos lapn" 27fr "last gear speed speed" 13fr "best gear speed speed" 13fr "tyres gear hr fuel" 27fr / 23fr 42fr 16fr 16fr; }
+  .c { min-width: 0; min-height: 0; overflow: hidden; border: 1px solid #20262E; border-radius: calc(var(--u) * .6); padding: calc(var(--u) * 1); position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #07090B; }
+  .c > small { color: #8A93A0; font-size: calc(var(--u) * 1.5); text-transform: uppercase; letter-spacing: .06em; }
+  .c b { font-weight: 700; font-size: calc(var(--u) * 4.6); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c b small { color: #8A93A0; font-size: .46em; margin-left: .15em; }
+  .lights { grid-area: lights; flex-direction: row; align-items: stretch; gap: calc(var(--u) * .6); border: 0; padding: 0; background: none; }
+  .lights i { flex: 1; border-radius: calc(var(--u) * .35); background: #14191F; }
+  .lights i.on { background: #22E27A; } .lights i.on:nth-child(n+6) { background: #FF3D3D; } .lights i.on:nth-child(n+11) { background: #2F8BFF; }
+  .shift .lights i { background: #2F8BFF; } .shift.blink .lights i { background: #14191F; }
+  .lap { grid-area: lap; align-items: flex-start; gap: .3em; } .pos { grid-area: pos; } .lapn { grid-area: lapn; }
+  .last { grid-area: last; } .best { grid-area: best; }
+  .row { flex-direction: row; justify-content: space-between; } .row b { color: #B06BFF; font-size: calc(var(--u) * 3.2); }
+  .delta { grid-area: delta; background: #063A20; border-color: #0E6A3B; gap: calc(var(--u) * 1); } .delta.slow { background: #43100F; border-color: #8A2522; }
+  .bar { width: 100%; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; max-height: 40%; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
+  .bar i { transform: scaleX(var(--v, 0)); background: #22E27A; transform-origin: right; } .bar i + i { background: #FF3D3D; transform-origin: left; }
+  .gear { grid-area: gear; border-color: #39414C; } .gear b { font-size: min(calc(var(--u) * 21), 48cqh); }
+  .speed { grid-area: speed; gap: .3em; } .speed > small:first-child { align-self: flex-start; } .speed b { font-size: calc(var(--u) * 6.4); }
+  .hr { grid-area: hr; justify-content: space-between; color: var(--z, #B08CF0); } .hr > small { align-self: stretch; display: flex; justify-content: space-between; } .hr em { font-style: normal; color: var(--z, #B08CF0); }
+  .heart { font-size: .6em; margin-right: .2em; vertical-align: .12em; }
+  .zones { display: flex; gap: 3px; width: 100%; height: calc(var(--u) * .5); } .zones i { flex: 1; background: #1A2028; border-radius: 9px; } .zones i.on { background: var(--z, #B08CF0); }
+  .fuel { grid-area: fuel; align-items: flex-start; justify-content: space-around; } .fuel b { color: #FFB020; }
+  .tyres { grid-area: tyres; align-items: stretch; gap: .5em; } .tyres div { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * .5); }
+  .tyres i { font-style: normal; display: grid; place-items: center; border-radius: calc(var(--u) * .4); font-size: calc(var(--u) * 2.2); color: #04140B; } .tyres .g { background: #22E27A; } .tyres .cool { background: #1BC1CC; }
+  /* hide what doesn't matter: speed takes the space */
+  .nohr .hr, .nofuel .fuel { display: none; }
+  .nohr .scr { grid-template-areas: "lights lights lights lights" "lap delta pos lapn" "last gear speed speed" "best gear speed speed" "tyres gear fuel fuel"; }
+  .nofuel .scr { grid-template-areas: "lights lights lights lights" "lap delta pos lapn" "last gear speed speed" "best gear speed speed" "tyres gear hr hr"; }
+  .nohr.nofuel .scr { grid-template-areas: "lights lights lights lights" "lap delta pos lapn" "last gear speed speed" "best gear speed speed" "tyres gear speed speed"; }
+  .nohr.nofuel .speed b { font-size: calc(var(--u) * 9); }
+  @container (max-width: 420px) { .dash:not(.up) .c > small { display: none; } .dash:not(.up) .c.row > small { display: block; font-size: 2.2cqw; } }
+  /* upright: the same cells, gear first */
+  .up { aspect-ratio: 700 / 1420; --u: 2.1cqw; }
+  .up .scr { grid-template: "lights lights" 2.6fr "gear gear" 23fr "delta speed" 13fr "lap lap" 10fr "last last" 7fr "best best" 7fr "pos lapn" 11fr "hr fuel" 14fr "tyres tyres" 14fr / 1fr 1fr; }
+  .up .gear b { font-size: 19cqh; }
+  .up.nohr .scr { grid-template-areas: "lights lights" "gear gear" "delta speed" "lap lap" "last last" "best best" "pos lapn" "fuel fuel" "tyres tyres"; }
+  .up.nofuel .scr { grid-template-areas: "lights lights" "gear gear" "delta speed" "lap lap" "last last" "best best" "pos lapn" "hr hr" "tyres tyres"; }
+  .up.nohr.nofuel .scr { grid-template: "lights lights" 2.6fr "gear gear" 26fr "speed speed" 17fr "delta delta" 13fr "lap lap" 10fr "last last" 7fr "best best" 7fr "pos lapn" 11fr "tyres tyres" 13fr / 1fr 1fr; }
+</style>

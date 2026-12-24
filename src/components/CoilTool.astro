@@ -1,0 +1,23 @@
+---
+// Coil in 2D, cut from a straight-on render of the rev D model. Drag the crank to wind, press to fire.
+interface Props { charge?: number; crank?: boolean }
+const { charge = 3, crank = false } = Astro.props;
+---
+<div class="coil" data-coil data-charge={charge}>
+  <img src="/bench/coil.webp" alt="Coil, a wind-up staple gun with a round spring window" width="1100" height="1021" draggable="false" />
+  <img class="coil-drum" src="/bench/coil-drum.webp" alt="" width="411" height="411" draggable="false" />
+  {crank && <div class="coil-crank" aria-hidden="true"><span></span></div>}
+</div>
+<style>
+  .coil { position: relative; width: 100%; user-select: none; -webkit-user-select: none; }
+  .coil img { width: 100%; height: auto; pointer-events: none; }
+  .coil .coil-drum { position: absolute; width: 37.4%; left: 73.09%; top: 64.45%; translate: -50% -50%; rotate: var(--a, 0deg); }
+  .coil-crank { position: absolute; left: 73.09%; top: 64.45%; width: 58%; aspect-ratio: 1; translate: -50% -50%; rotate: var(--a, 0deg); border-radius: 50%; touch-action: none; cursor: grab; }
+  .coil-crank:active { cursor: grabbing; }
+  .coil-crank::before { content: ''; position: absolute; left: 45.5%; top: 5%; width: 9%; height: 49.5%; border-radius: 99px; background: linear-gradient(90deg, #A9ADB2, #6E7277); }
+  .coil-crank span { position: absolute; left: 39%; top: -3%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #FFE188, var(--key) 45%, var(--key-edge)); box-shadow: 0 3px 5px rgba(0,0,0,.35); }
+  .coil.fire { animation: jolt .22s ease-out; }
+  .coil.dry { animation: dry .2s; }
+  @keyframes jolt { 0% { transform: none; } 30% { transform: translateY(2.2%); } 55% { transform: translateY(-2.6%) rotate(.8deg); } 100% { transform: none; } }
+  @keyframes dry { 50% { transform: translateY(.8%); } }
+</style>

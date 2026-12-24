@@ -1,0 +1,10 @@
+---
+interface Props { problem: string; made: string; result: string; facts: [string, string][] }
+const { problem, made, result, facts } = Astro.props;
+---
+<div class="sum" id="summary">
+  <div><h2>The problem</h2><p>{problem}</p></div>
+  <div><h2>What I made</h2><p>{made}</p></div>
+  <div><h2>Where it got to</h2><p>{result}</p></div>
+  <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+</div>

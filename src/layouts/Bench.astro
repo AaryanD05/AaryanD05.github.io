@@ -1,0 +1,42 @@
+---
+// Layout for the redesigned pages. Pages still on the old design use Base.astro.
+import '../styles/bench.css';
+import { site } from '../data/site';
+interface Props { title: string; description?: string; theme?: 'home' | 'coil' | 'simhud' | 'latent'; themeColor?: string; extraFonts?: string }
+const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', themeColor = '#1F6F5B', extraFonts } = Astro.props;
+const fonts = 'family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@400;700' + (extraFonts ? `&${extraFonts}` : '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} />
+  </head>
+  <body class={`p-${theme}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top"><div class="wrap">
+      <a href="/" class="mark" aria-label="Aaryan, home">aaryan</a>
+      <nav aria-label="Main"><a href="/projects/">Projects</a><a href="/about/">About</a></nav>
+    </div></header>
+    <main id="main"><slot /></main>
+    <footer class="foot"><div class="wrap">
+      <span>© {new Date().getFullYear()} Aaryan Dwivedi</span>
+      <nav aria-label="Contact"><a href={`mailto:${site.email}`}>Email</a><a href={site.linkedin}>LinkedIn</a><a href={site.cv}>CV (PDF)</a></nav>
+    </div></footer>
+  </body>
+</html>

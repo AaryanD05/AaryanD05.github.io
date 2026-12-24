@@ -1,131 +1,131 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Bench from '../../layouts/Bench.astro';
+import Summary from '../../components/Summary.astro';
+import Dock from '../../components/Dock.astro';
+import Next from '../../components/Next.astro';
+const tries = [
+  { id: 'tap', site: 'instagram.com', name: 'Tap and wait', label: 'Hold ×', why: 'A tap started a 4-second countdown. The label said "Hold" but the gesture was a tap, and the mismatch made it confusing.' },
+  { id: 'short', site: 'reddit.com', name: 'Short hold', label: 'Hold ×', why: 'An 800 ms long-press. Honest about the gesture, and it cut about 60 lines of timer logic. But it was easy to trigger by accident.' },
+  { id: 'long', site: 'twitter.com', name: 'A hold you can feel', label: 'Hold ×', why: 'Four seconds, with a light buzz at one, two and three, then a strong one when the site comes off the list. This one shipped.' },
+];
 ---
-<Base title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." accent="#5B4B92" current="projects" extraFonts="family=EB+Garamond:wght@400;500&family=Manrope:wght@400;600">
-<div style="max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) 24px; box-sizing: border-box">
+<Bench title="Latent | Aaryan Dwivedi" description="A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps." theme="latent" themeColor="#6E2E2E" extraFonts="family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600">
+<section class="hero"><div class="wrap h">
+  <div class="ht"><h1>Latent</h1><p class="lede">A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps.</p>
+    <p class="note" id="say" aria-live="polite">Someone sent you two links. Tap one.</p></div>
+  <div class="phone" id="phone">
+    <div class="chat" id="chat">
+      <p class="who">Messages</p>
+      <div class="msg">this is the essay I meant, worth ten quiet minutes<button type="button" class="link" data-go="read">journal.example/silence</button></div>
+      <div class="msg">also you HAVE to see this<button type="button" class="link" data-go="blocked">instagram.com/reel</button></div>
+    </div>
+    <div class="view" id="read" inert><img src="/images/latent-browsing.png" alt="Latent showing an article in its quiet reading layout" width="368" height="834" /><button type="button" class="back">Back to messages</button></div>
+    <div class="view" id="blocked" inert><img src="/images/latent-blocked.png" alt="Latent block screen: You blocked this one! Intentional focus is its own reward." width="368" height="834" /><button type="button" class="back">Back to messages</button></div>
+  </div>
+</div></section>
+<Dock items={[['summary', 'Summary'], ['idea', 'The idea'], ['friction', 'Friction'], ['look', 'Look'], ['speed', 'Speed']]} />
+<div class="wrap">
+<div class="lead"><Summary
+  problem="Tools for cutting down social media rely on willpower at the exact moment you have the least of it. Blockers get toggled off, and every feed is one browser tab away."
+  made="An Android browser that's limited by default. Links open normally unless you've blocked the site, and with no address bar there's no way to go looking."
+  result="v1.0 is stable, and a v1.1 polish release followed in March 2026. It cold starts in about 150 ms."
+  facts={[['Role', 'Solo: PRD, UX, visual design and the build, AI-assisted'], ['Platform', 'Android'], ['Built with', 'React Native, TypeScript, WebView, a small Kotlin module'], ['Year', '2026']]} /></div>
 
-<section style="padding: 40px 0 28px">
-<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
-<p class="r d1" style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #5B4B92">android app / 2026 / solo</p>
-<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(52px, 7.5vw, 100px); letter-spacing: -3.5px; line-height: 0.95">Latent</h1>
-<p class="r d2" style="margin: 18px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #46404F; max-width: 800px">A browser without a front door. No icon, no address bar, no search. It only opens links you tap in other apps.</p>
+<section class="sec split" id="idea">
+  <h2>The limitation is the product</h2>
+  <div class="prose"><p>You set Latent as your default browser once. After that it's invisible, until a link you tap goes somewhere you've blocked. The limit lives in how the browser is built, so there's no reminder to dismiss and no warning to swipe away.</p>
+  <p>Six things were left out on purpose, because each one is a way back in:</p>
+  <p class="cut"><s>Address bar</s> <s>Search</s> <s>Extensions</s> <s>Usage stats</s> <s>Notifications</s> <s>Social features</s></p>
+  <p>Everything depends on becoming the default browser. v1.0 sent people into Android Settings to dig for it. v1.1 shows the system's own dialog on Android 10 and up, and only falls back to Settings on older phones.</p></div>
 </section>
 
-<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #E2DAF2">
-<img src="/images/latent-blocklist.png" alt="Latent blocklist screen: managed domains instagram.com, reddit.com and twitter.com, with a button to add a domain" width="368" height="834" style="width: 240px; max-width: 100%; height: auto; display: block; filter: drop-shadow(0 14px 22px rgba(40,30,70,.22))">
-<img src="/images/latent-browsing.png" alt="Latent showing an article in its quiet reading layout, with the toolbar at the bottom" width="368" height="834" style="width: 240px; max-width: 100%; height: auto; display: block; filter: drop-shadow(0 14px 22px rgba(40,30,70,.22))">
-<img src="/images/latent-blocked.png" alt="Latent block screen: You blocked this one! Intentional focus is its own reward." width="368" height="834" style="width: 240px; max-width: 100%; height: auto; display: block; filter: drop-shadow(0 14px 22px rgba(40,30,70,.22))">
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">role</div>Solo: PRD, UX, visual design and the build, AI-assisted</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">platform</div>Android</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">built with</div>React Native, TypeScript, WebView, a small Kotlin module</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">status</div>v1.0 stable, then a v1.1 polish release (March 2026)</div>
-</div>
-
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / the problem</p>
-<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<p style="margin: 0; font-size: 19px">Tools for cutting down social media rely on willpower at the exact moment you have the least of it. App blockers get toggled off, screen time warnings get dismissed, and the web versions of every feed are one browser tab away.</p>
-<div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #E2DAF2; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">There's no browser that's limited by default, where the limit can't be undone in the same impulsive moment you want to break it.</div>
-</div>
+<section class="sec" id="friction">
+  <h2>Getting the friction right</h2>
+  <p>Unblocking a site has to be possible, but never impulsive. Not a password, just time. It took three tries. Here they all are, so you can feel the difference.</p>
+  <ol class="tries">
+    {tries.map((t, i) => <li class="try" data-try={t.id}>
+      <h3>{['First', 'Second', 'Third'][i]}: {t.name.toLowerCase()}</h3>
+      <div class="row"><span class="site">{t.site}</span><button class="key" type="button" aria-label={`${t.label.replace(' ×', '')} to unblock ${t.site}`}><span>{t.label}</span></button><span class="fill" aria-hidden="true"></span></div>
+      <p class="st" aria-live="polite">Blocked</p>
+      <p class="why">{t.why}</p>
+    </li>)}
+  </ol>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / the idea</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">The limitation is the product</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">You set Latent as your default browser once. After that it's invisible: tap a link in a message or an email and it opens normally. Tap one to a site you've blocked, and you get a quiet screen instead. With no address bar, there's no way to go looking.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px">Invisible by default</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">It shouldn't feel like a tool you're using. It should feel like nothing, until a link is tapped.</p></div>
-<div class="card" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px">Structural, not willpower</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The limit lives in the architecture, not in a reminder or a warning. Blocked means blocked.</p></div>
-<div class="card" style="padding: 28px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 22px">Calm when it surfaces</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The block screen is quiet and non-judgemental. No red, no alarm, just one line.</p></div>
-</div>
-<div style="margin-top: 32px; padding: 32px 36px; border-radius: 26px; background: #1F2219; color: #FAF7F0">
-<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #C9B8EE">left out on purpose</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px">
-<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Address bar</span>
-<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Search</span>
-<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Extensions</span>
-<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Usage stats</span>
-<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Notifications</span>
-<span style="padding: 8px 16px; border-radius: 99px; border: 1px solid #4A4640; font-size: 15px; text-decoration: line-through; text-decoration-color: #8E86A8">Social features</span>
-</div>
-<p style="margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: #C9C5BA">Each one is a way back in. The options menu holds three things, blocklist, find on page and share, and the PRD says it shouldn't grow without a strong reason.</p>
-</div>
+<section class="sec split" id="look">
+  <div><h2>Sahara, a small design system</h2><p class="sp">Warm linen instead of cold white, an editorial serif against a geometric sans, and whitespace as the main tool. Even the greys lean warm.</p></div>
+  <div class="card"><p class="ser" id="fade">You blocked<br />this one.</p>
+    <div class="keys"><button class="key" type="button" data-fade="300">300 ms</button><button class="key" type="button" data-fade="800">800 ms</button></div>
+    <p>The block screen fades in over 800 ms after a 200 ms pause. At 300 ms it felt like a snap. Play both.</p></div>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / friction</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Getting the friction right</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Unblocking a site has to be possible, but never impulsive. Not a password, just time. It took three tries to get the interaction right.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">try 1 / tap and wait</p><p style="margin: 10px 0 0; font-weight: 600; font-size: 17px">A tap started a 4-second countdown</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The label said "Hold ×" but the gesture was a tap. The mismatch made it confusing.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">try 2 / short hold</p><p style="margin: 10px 0 0; font-weight: 600; font-size: 17px">An 800 ms long-press</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Honest about the gesture, and it cut about 60 lines of timer logic. But it was easy to trigger by accident.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #E2DAF2"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #5B4B92">try 3 / shipped</p><p style="margin: 10px 0 0; font-weight: 600; font-size: 17px">A 4-second hold you can feel</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #46404F">A light buzz at one, two and three seconds, then a strong one when the site comes off the list.</p>
-<div aria-hidden="true" style="margin-top: 18px; height: 8px; border-radius: 4px; background: #CDC0E8; overflow: hidden"><div class="holdbar" style="height: 100%; width: 60%; background: #5B4B92; border-radius: 4px"></div></div></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; margin-top: 40px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">onboarding</p>
-<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">Becoming the default browser is the one step everything depends on. v1.0 sent people into Android Settings to dig for it. v1.1 shows the system's own "set as default" dialog on Android 10 and up, and only falls back to Settings on older phones.</p>
-</div>
+<section class="sec" id="speed">
+  <h2>Quick enough to disappear</h2>
+  <p>A browser that only exists when you tap a link has to open instantly, or the delay becomes its own kind of friction. Startup reads run in parallel before the interface loads, the window background matches the app so there's no white flash, and background tabs unload to keep memory down.</p>
+  <div class="nums"><div><b>~150 ms</b><span>cold start in the release build</span></div><div><b>3</b><span>web views kept alive at most</span></div><div><b>0</b><span>servers. The blocklist and history stay on the phone</span></div></div>
+  <div class="split end"><h2>What stuck</h2><div class="prose"><p>Writing down what Latent would never have kept the scope honest. "Hold" on a tap broke trust in the whole blocklist screen, so labels have to match gestures. And a long hold feels broken without haptics. With them, it feels deliberate.</p></div></div>
 </section>
+<Next href="/work/restride/" name="Restride" line="A scheduler for days that don't go to plan" img="/images/restride-today.png" w={650} h={1406} />
+</div>
+<style>
+  .h { display: grid; gap: 30px 48px; padding-block: 16px 48px; }
+  .phone { position: relative; width: min(100%, 300px); aspect-ratio: 368 / 834; margin-inline: auto; border-radius: 34px; overflow: hidden; background: #1B1714; box-shadow: 0 0 0 8px #150F0D; font-family: 'Manrope', sans-serif; }
+  .chat { height: 100%; padding: 22px 16px; display: flex; flex-direction: column; gap: 12px; background: #F3E9E1; color: #2B1B17; justify-content: center; } .who { font-weight: 600; position: absolute; top: 20px; }
+  .msg { background: #fff; border-radius: 4px 18px 18px 18px; padding: 12px 14px 8px; font-size: 15px; line-height: 1.4; max-width: 92%; }
+  .link { display: flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; color: #9A4315; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; cursor: pointer; font-size: 15px; }
+  .view { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: #1B1714; } .view img { width: 100%; height: 100%; object-fit: cover; }
+  .view.on { opacity: 1; visibility: visible; } #blocked.on { transition: opacity .8s ease .2s; } #read.on { transition: opacity .12s; }
+  .back { position: absolute; left: 50%; bottom: 13%; translate: -50% 0; min-height: 44px; padding: 0 18px; border: 1px solid #C2652A; border-radius: 99px; background: #1B1714; color: #F6DCC8; font-size: 15px; white-space: nowrap; cursor: pointer; }
+  .ht .note { margin-top: 22px; }
+  .lead { margin-top: 28px; }
+  .cut { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 300; font-size: 24px; } .cut s { text-decoration-thickness: 1px; }
+  .tries { list-style: none; display: grid; gap: 40px 28px; margin-top: 32px; } .try h3 { font-size: 25px; }
+  .row { position: relative; margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #1F1916; border-radius: 12px; padding: 14px 14px 18px 18px; overflow: hidden; font-family: 'Manrope', sans-serif; }
+  .row .key { min-width: 92px; z-index: 1; } .site { z-index: 1; transition: opacity .3s; } .done .site { opacity: .45; text-decoration: line-through; }
+  .fill { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: #E58A4C; }
+  .st { margin-top: 10px; font-weight: 700; min-height: 1.6em; } .why { color: var(--muted); }
+  .sp { margin-top: 14px; }
+  .card { background: #FAF5EE; color: #2B1B17; border-radius: 8px; padding: 32px; } .ser { font: 400 clamp(42px, 5vw, 64px)/1.05 'EB Garamond', serif; } .card .keys { margin-block: 28px 18px; }
+  .end { margin-top: 56px; }
+  @media (max-width: 799px) { .phone { width: 236px; border-radius: 28px; } .chat { padding-inline: 12px; } .h { gap: 26px; padding-bottom: 36px; } }
+  @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; } .tries { grid-template-columns: repeat(3, 1fr); } }
+</style>
+<script>
+  import { hold } from '../../scripts/dash';
+  import { log, buzz } from '../../scripts/moments';
+  const $ = (id: string) => document.getElementById(id)!;
+  // Two links: one opens, one doesn't
+  const chat = $('chat'), say = $('say'); let from: HTMLElement | null = null;
+  document.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    const v = $(b.dataset.go!), blocked = b.dataset.go === 'blocked'; from = b;
+    v.classList.add('on'); v.toggleAttribute('inert', false); chat.toggleAttribute('inert', true); v.querySelector<HTMLElement>('.back')!.focus({ preventScroll: true });
+    say.textContent = blocked ? 'That one is on your blocklist. No alarm, just one line.' : 'Opened like any link. You would hardly know Latent was there.';
+    log('latent-' + b.dataset.go, () => (blocked ? 'Tapped a blocked link in Latent' : 'Read an essay in Latent'));
+  }));
+  document.querySelectorAll('.back').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.view').forEach((v) => { v.classList.remove('on'); v.toggleAttribute('inert', true); }); chat.toggleAttribute('inert', false); say.textContent = 'Two links. Tap one.'; from?.focus({ preventScroll: true }); }));
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / visual design</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Sahara: warm minimalism</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">A small design system I wrote for the app. Warm linen instead of cold white, an editorial serif against a geometric sans, and whitespace as the main tool. Even the greys lean warm.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px">
-<div style="flex: 2 1 420px; padding: 48px 40px; border-radius: 24px; background: #FAF5EE; border: 1px solid #E5DDD2; display: flex; flex-direction: column; justify-content: center; min-height: 280px">
-<p style="margin: 0; font-family: 'EB Garamond', serif; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; color: #3A302A">You blocked<br>this one.</p>
-<p style="margin: 20px 0 0; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; color: #C2652A">← Go back</p>
-<p style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">the block screen's copy, set in Sahara. It fades in over 800 ms after a 200 ms pause: 300 ms felt like a snap.</p>
-</div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px">
-<div style="flex: 1; min-height: 70px; padding: 16px 18px; border-radius: 18px; background: #C2652A; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 600; font-size: 15px">Burnt sienna</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">#C2652A</span></div>
-<div style="flex: 1; min-height: 70px; padding: 16px 18px; border-radius: 18px; background: #FAF5EE; border: 1px solid #E5DDD2; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 600; font-size: 15px">Warm linen</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">#FAF5EE</span></div>
-<div style="flex: 1; min-height: 70px; padding: 16px 18px; border-radius: 18px; background: #8C3C3C; color: #FFFFFF; display: flex; flex-direction: column; justify-content: flex-end"><span style="font-weight: 600; font-size: 15px">Dusty rose</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px">#8C3C3C</span></div>
-</div>
-</div>
-</section>
+  // The three unblock gestures, with their real timings
+  document.querySelectorAll<HTMLElement>('.try').forEach((el) => {
+    const key = el.querySelector<HTMLButtonElement>('.key')!, lab = key.querySelector('span')!, st = el.querySelector('.st')!, kind = el.dataset.try!;
+    const need = kind === 'short' ? 800 : 4000; let t0 = 0, raf = 0, sec = 0, done = false;
+    const show = (p: number) => el.style.setProperty('--p', String(p));
+    const tick = (now: number) => {
+      const t = now - t0; show(Math.min(1, t / need));
+      if (kind !== 'short') { const s = Math.floor(t / 1000); if (s > sec && s < 4) { sec = s; if (kind === 'long') buzz(15); st.textContent = `${4 - s} more ${4 - s === 1 ? 'second' : 'seconds'}`; } }
+      if (t < need) { raf = requestAnimationFrame(tick); return; }
+      raf = 0; done = true; el.classList.add('done'); st.textContent = 'Unblocked'; lab.textContent = 'Block again'; key.setAttribute('aria-label', 'Block ' + el.querySelector('.site')!.textContent + ' again');
+      if (kind === 'long') { buzz([60, 40, 90]); log('held', () => 'Held on for four seconds in Latent'); }
+    };
+    const begin = () => { t0 = performance.now(); sec = 0; st.textContent = kind === 'short' ? 'Keep holding' : '4 more seconds'; raf = requestAnimationFrame(tick); };
+    const stop = (msg: string) => { cancelAnimationFrame(raf); raf = 0; show(0); st.textContent = msg; };
+    const again = () => { done = false; el.classList.remove('done'); lab.textContent = 'Hold ×'; key.setAttribute('aria-label', 'Hold to unblock ' + el.querySelector('.site')!.textContent); stop('Blocked'); };
+    if (kind === 'tap') { key.addEventListener('click', () => { if (done) again(); else if (raf) stop('Cancelled. Still blocked'); else begin(); }); return; }
+    let reblock = false;
+    hold(key, () => { if (done) { reblock = true; again(); } else begin(); }, () => { if (reblock) { reblock = false; return; } if (!done && raf) stop('Let go. Still blocked'); });
+  });
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / speed</p>
-<p style="flex: 3 1 560px; margin: 0; font-size: 17px; line-height: 1.7; color: #34382F">A browser that only exists when you tap a link has to open instantly, or the delay becomes its own kind of friction. Startup reads run in parallel before the interface loads, the window background matches the app so there's no white flash, and background tabs unload to keep memory down.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-top: 32px">
-<div style="padding: 22px; border-radius: 20px; background: #E2DAF2"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">~150 ms</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #46404F">cold start in the release build</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #E2DAF2"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">3</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #46404F">web views kept alive at most</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #E2DAF2"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">0</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #46404F">servers: the blocklist and history stay on the phone</p></div>
-</div>
-</section>
-
-<section style="padding: 88px 0 0">
-<p style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / what I learned</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Removing is a feature</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">Writing down what Latent would never have kept the scope honest.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Labels have to match gestures</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">"Hold" on a tap broke trust in the whole blocklist screen.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Friction needs feedback</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">A long hold feels broken without haptics. With them, it feels deliberate.</p></div>
-</div>
-</section>
-
-<a href="/work/restride/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #F5D9C4; text-decoration: none">
-<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8A4A26">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">Restride</p></div>
-<span class="go" style="font-size: 36px">→</span>
-</a>
-
-</div>
-</Base>
+  // 300 against 800
+  const f = $('fade');
+  document.querySelectorAll<HTMLElement>('[data-fade]').forEach((b) => b.addEventListener('click', () => { const ms = +b.dataset.fade!; f.getAnimations().forEach((a) => a.cancel()); f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, delay: ms === 800 ? 200 : 0, fill: 'backwards', easing: 'ease' }); }));
+</script>
+</Bench>

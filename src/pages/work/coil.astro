@@ -1,275 +1,162 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Bench from '../../layouts/Bench.astro';
+import Summary from '../../components/Summary.astro';
+import Dock from '../../components/Dock.astro';
+import Next from '../../components/Next.astro';
+import CoilTool from '../../components/CoilTool.astro';
+import CoilModel from '../../components/CoilModel.astro';
+const dropped = [['Hi-lift jack', 'Multi-stroke ratchet'], ['Toggle clamp', 'Forward pivot'], ['Post driver', 'Sliding-mass impact'], ['Treadle stapler', 'Foot pump'], ['Helical ramp', 'Twist to fire'], ['Flywheel nailer', 'Flywheel storage'], ['Bistable spring', 'Snap-through']];
+const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose releases it', 'It fires and re-cocks itself'];
 ---
-<Base title="Coil | Aaryan Dwivedi" description="A wind-up staple gun. You wind it, then press. Your hand never has to squeeze." accent="#6E5A17" current="projects">
-<div style="max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) 24px; box-sizing: border-box">
+<Bench title="Coil | Aaryan Dwivedi" description="A wind-up staple gun. You wind it, then press. Your hand never has to squeeze." theme="coil" themeColor="#4A322B">
+<section class="hero">
+  <div class="wrap h">
+    <div class="ht"><h1>Coil</h1><p class="lede">A wind-up staple gun. You wind it, then press. Your hand never has to squeeze.</p></div>
+    <div class="toy">
+      <div class="tool" id="tool"><CoilTool charge={0} crank /></div>
+      <div class="plank" id="plank" aria-hidden="true"></div>
+    </div>
+    <div class="ctl">
+      <div class="keys"><button class="key" type="button" id="wind">Wind</button><button class="key" type="button" id="press" disabled>Press</button>
+        <span class="shots"><span aria-hidden="true"><i></i><i></i><i></i></span><span id="say" aria-live="polite">Empty. Drag the crank clockwise.</span></span></div>
+    </div>
+  </div>
+</section>
+<Dock items={[['summary', 'Summary'], ['ideas', 'Ideas'], ['form', 'Form'], ['works', 'How it works'], ['model', '3D model'], ['made', 'Making it']]} />
 
-<section style="padding: 40px 0 28px">
-<a href="/projects/" class="r" style="display: inline-block; font-family: 'Geist Mono', monospace; font-size: 13px; text-decoration: none; color: #61665A">← all projects</a>
-<p class="r d1" style="margin: 24px 0 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #6E5A17">product design / hand tool / 2026</p>
-<h1 class="r d1" style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(52px, 7.5vw, 100px); letter-spacing: -3.5px; line-height: 0.95">Coil</h1>
-<p class="r d2" style="margin: 18px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.8px; color: #4E4630; max-width: 780px">A wind-up staple gun. You wind it, then press. Your hand never has to squeeze.</p>
+<div class="wrap">
+<div class="lead"><Summary
+  problem="Every shot from a squeeze stapler means fighting a spring. The load lands on a narrow edge in your palm, there's a gap that pinches, and your wrist bends to brace."
+  made="A staple gun that stores the effort in a spring you wind. One wind gives three staples, and each one takes a light press."
+  result="An MDF model for size, a 3D-printed rig that proved the mechanism, and a final CAD model of 45 pieces. A full-size print is next."
+  facts={[['Role', 'Solo: teardown, concepts, sketching, SolidWorks, prototyping'], ['Course', 'PrW301 Design and Manufacturing, DIDI, with Dr. Raffi Tchakerian'], ['Tools', 'SolidWorks, 3D printing in PLA, laser-cut MDF'], ['When', 'Sep to Dec 2026']]} /></div>
+
+<section class="sec" id="ideas">
+  <h2>Borrowing from other tools</h2>
+  <p>I started by taking apart a ValueMax squeeze stapler, then explored ten ways to store and release the energy, each taken from a tool that already solves part of the problem. Three of them combined into Coil.</p>
+  <dl class="three">
+    <div><dt class="disp">Crossbow winch</dt><dd>Wind it up, then a trigger lets the stored energy go.</dd></div>
+    <div><dt class="disp">Centre punch</dt><dd>Push against the work to fire.</dd></div>
+    <div><dt class="disp">Escapement</dt><dd>Charge once, spend it over three shots.</dd></div>
+  </dl>
+  <details class="more"><summary>The seven I didn't use</summary><dl class="pts three">{dropped.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></details>
 </section>
 
-<figure style="margin: 0">
-<div class="r d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; padding: clamp(24px, 4vw, 48px); border-radius: 30px; background: #F3E6B8">
-<img src="/images/coil-p45_0.jpg" alt="Coil staple gun on a concrete floor: peach body, brown ribbed grip, round spring window" style="display: block; max-width: 100%; max-height: 580px; width: auto; height: auto; border-radius: 18px">
-</div>
-<figcaption style="margin-top: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">concept render</figcaption>
-</figure>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; padding: 40px 0; border-bottom: 1px solid #ECE6DA; font-size: 15px; line-height: 1.5">
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">role</div>Solo: teardown, concepts, sketching, SolidWorks modelling, prototyping</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">course</div>PrW301 Design and Manufacturing, DIDI, with Dr. Raffi Tchakerian</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">tools</div>SolidWorks, 3D printing in PLA, laser-cut MDF</div>
-<div><div style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A; margin-bottom: 8px">timeline</div>Sep to Dec 2026</div>
-</div>
-
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">01 / the problem</p>
-<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<p style="margin: 0; font-size: 19px">I started by taking apart a ValueMax squeeze stapler. Every shot means squeezing hard against a spring. The load lands on a narrow chrome edge in your palm, there's a gap that pinches, and your wrist bends to brace against the lever.</p>
-<div style="margin-top: 28px; padding: 28px 32px; border-radius: 22px; background: #F3E6B8; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.4; letter-spacing: -0.4px; color: #1F2219">How do you staple without the squeeze, for makers and crafters, using standard parts, with a way to see how many shots are left and a firing action that's always intentional?</div>
-</div>
+<section class="sec" id="form">
+  <h2>Three rounds of housing</h2>
+  <p>Round one wrapped five housing shapes around the same mechanism, and the knife won: a long body with the grip in line with the nose. Rounds two and three refined it into one body around the spring drum and tested how the hand sits on it. A closed D handle beat an open one.</p>
+  <div class="rail" tabindex="0" role="group" aria-label="Form studies">
+    <figure><div class="pic"><img src="/images/coil-p16_2.jpg" alt="Open handle variant held in a hand" loading="lazy" /></div><figcaption>Round 3, open handle</figcaption></figure>
+    <figure><div class="pic"><img src="/images/coil-p16_3.jpg" alt="Closed D handle held in a hand" loading="lazy" /></div><figcaption>Round 3, closed D. This one won.</figcaption></figure>
+    <figure><div class="pic"><img src="/images/coil-p17_1.jpg" alt="Three hand-grip studies with the grip turned parallel to the nose" loading="lazy" /></div><figcaption>Grip turned parallel to the nose</figcaption></figure>
+    <figure><div class="pic"><img src="/images/coil-p25_1.jpg" alt="Final Coil form from the back, crank folded into its pocket" loading="lazy" /></div><figcaption>Final form, 144 × 132 × 30 mm</figcaption></figure>
+  </div>
+  <p>Stacked MDF sheets checked the size and the grip opening in a real hand. A 3D-printed rig proved the mechanism's logic. My first mini print jammed constantly from FDM friction and tight fits, so I set new clearance rules before printing again.</p>
+  <div class="rail" tabindex="0" role="group" aria-label="Prototypes">
+    <figure><div class="pic fill"><img src="/images/coil-p20_1.jpg" alt="MDF mock-up held in a hand, fingers through the grip opening" loading="lazy" /></div><figcaption>MDF stack, checking finger room</figcaption></figure>
+    <figure><div class="pic fill"><img src="/images/coil-p20_2.jpg" alt="MDF mock-up held from the side" loading="lazy" /></div><figcaption>Same model, checking thickness</figcaption></figure>
+    <figure><div class="pic fill"><img src="/images/coil-p20_3.jpg" alt="White 3D-printed mechanism rig with gears, cam and striker on a stand" loading="lazy" /></div><figcaption>Printed rig, gears and cam</figcaption></figure>
+  </div>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">02 / ten directions</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Borrowing from other tools</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">I explored ten ways to store and release the energy, each taken from a tool that already solves part of the problem.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-top: 32px">
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #F3E6B8"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E5A17">01 / crossbow winch</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Wind-up and trigger</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #F3E6B8"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E5A17">02 / centre punch</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Push against the wall</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">03 / hi-lift jack</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Multi-stroke ratchet</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">04 / toggle clamp</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Forward pivot</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">05 / post driver</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Sliding-mass impact</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">06 / treadle stapler</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Foot pump</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">07 / helical ramp</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Twist to fire</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">08 / flywheel nailer</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Flywheel storage</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #F3E6B8"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E5A17">09 / escapement</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Charge once, fire three</p></div>
-<div class="card" style="padding: 18px 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: #61665A">10 / bistable spring</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 16px">Snap-through</p></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; margin-top: 32px; padding: 36px 40px; border-radius: 26px; background: #1F2219; color: #FAF7F0">
-<div style="flex: 1 1 320px">
-<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #E8CF6E">three directions, one concept</p>
-<p style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.35; letter-spacing: -0.6px">Wind until it clicks. Hold the thumb button. Press onto the work. One staple per press, three per wind.</p>
-</div>
-<p style="flex: 1 1 260px; margin: 0; font-size: 15px; line-height: 1.6; color: #C9C5BA">The highlighted three combine: the crossbow's stored energy, the centre punch's push-to-fire, and an escapement that spends one wind over three shots.</p>
-</div>
+<section class="sec" id="works">
+  <h2>One staple, step by step</h2>
+  <p>The crank winds a mainspring. A small gear train turns a snail cam, which lifts the striker 18 mm through a rocker and loads the driver spring. A pawl holds it cocked until you fire, and a disconnector stops a second shot until the nose is lifted.</p>
+  <div class="stepper">
+    <div class="frames" id="frames">{steps.map((s, i) => <img src={`/images/coil-p30_${i + 1}.jpg`} alt={`Cutaway, step ${i + 1}: ${s}`} class={i ? '' : 'on'} loading="lazy" />)}</div>
+    <div class="side"><p class="disp" id="stepname" aria-live="polite">{steps[0]}</p>
+      <div class="keys" role="group" aria-label="Steps" id="stepkeys">{steps.map((s, i) => <button class="key" type="button" aria-pressed={i ? 'false' : 'true'} aria-label={`Step ${i + 1}: ${s}`}>{i + 1}</button>)}</div></div>
+  </div>
+  <div class="nums"><div><b>1.77 J</b><span>per staple, enough to seat it fully in wood</span></div><div><b>10 N</b><span>at the nose to fire, plus 4 N on the thumb button</span></div><div><b>14 N</b><span>at most on the crank knob</span></div><div><b>~6x</b><span>safety factor on the busiest pivot</span></div></div>
+  <dl class="pts">
+    <div><dt>Fires only when you mean it</dt><dd>You have to hold the thumb button before the nose will fire. It sits in line with the grip, so the thumb rests on it without shifting.</dd></div>
+    <div><dt>Shows what's left</dt><dd>A round window on the drum shows the spring from FULL to EMPTY.</dd></div>
+    <div><dt>Works in either hand</dt><dd>The folding crank snaps onto either face, and both faces carry the window.</dd></div>
+    <div><dt>Keeps the wrist straight</dt><dd>The grip runs parallel to the surface, so the push goes straight down the forearm.</dd></div>
+  </dl>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">03 / form</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Three rounds of housing</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Round one wrapped five housing shapes around the same mechanism, and the knife won: a long body with the grip in line with the nose. Rounds two and three refined it into one body around the spring drum, tested how the hand sits on it, and a closed D handle beat an open one.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p16_2.jpg" alt="Open handle variant held in a hand" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43;">Round 3: open handle</figcaption></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 2px solid #E8CF6E; overflow: hidden"><img src="/images/coil-p16_3.jpg" alt="Closed D handle held in a hand" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px;"><strong>Round 3: closed D</strong> (picked)</figcaption></figure>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px">
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p17_1.jpg" alt="Three hand-grip studies with the grip turned parallel to the nose" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43;">Grip turned parallel to the nose: open back, closed D, open front</figcaption></figure>
-<figure class="ph" style="margin: 0; flex: 1 1 300px"><div style="aspect-ratio: 1; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p25_1.jpg" alt="Final Coil form from the back, crank folded into its pocket" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43;">Final form: 144 × 132 × 30 mm, crank in its pocket</figcaption></figure>
-</div>
+<section class="sec" id="model">
+  <h2>Take it apart</h2>
+  <CoilModel />
+  <p class="note">I used AI to help with the calculations.</p>
 </section>
 
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">04 / prototypes</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Getting it into a hand</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">Stacked MDF sheets checked the size and the grip opening in a real hand. A 3D-printed rig proved the mechanism's logic. My first mini print jammed constantly from FDM friction and tight fits, so I set new clearance rules before printing again.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px">
-<div class="ph" style="flex: 1 1 200px; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden"><img src="/images/coil-p20_1.jpg" alt="MDF mock-up held in a hand, fingers through the grip opening" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="ph" style="flex: 1 1 200px; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden"><img src="/images/coil-p20_2.jpg" alt="MDF mock-up held from the side" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-<div class="ph" style="flex: 2 1 420px; border-radius: 22px; overflow: hidden; min-height: 300px"><img src="/images/coil-p20_3.jpg" alt="White 3D-printed mechanism rig with gears, cam and striker on a stand" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
-</div>
+<section class="sec" id="made">
+  <div class="split"><div><h2>Designed to be made</h2><figure class="ex"><img src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" loading="lazy" /></figure></div>
+  <div class="prose">
+    <p>The CAD went from 67 bodies in rev B to 49 in rev D: 41 part numbers, 45 pieces. Springs, pins, gears and the clutch are catalogue parts.</p>
+    <p><strong>One datum.</strong> Every pivot pin presses into a single stamped steel back plate, so the mechanism is built and tested before the shells close.</p>
+    <p><strong>Few fasteners.</strong> Press-fit pins, no nuts or clips, and shells that close with snap hooks and one screw.</p>
+    <p><strong>Right process per part.</strong> Two-shot ABS/PC shells with a TPE grip, a sintered steel cam, a metal-injection-moulded striker, POM gears.</p>
+  </div></div>
+  <div class="split end"><h2>What's next, and what stuck</h2><div class="prose">
+    <p><strong>Test the grip.</strong> The 78 mm opening is under the 100 mm guideline, so big or gloved hands may find it tight. That still needs testing with real hands.</p>
+    <p><strong>Print it full size.</strong> One 1:1 assembly that shows the form, staple loading and roughly how the mechanism feels in use.</p>
+    <p><strong>What I learned.</strong> The energy still has to come from the hand, and winding just spreads it out where it's easy. A centre punch and a crossbow gave me the concept faster than a blank page did. And a mechanism that works in CAD can jam in PLA, so clearances have to be designed for the process.</p>
+  </div></div>
 </section>
-
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">05 / using it</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">Designed around the hand</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">The effort moves from the squeeze to the wind, spread over about four and a half crank turns. Firing becomes a light press that works the same on a bench, a wall or overhead.</p>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; margin-top: 32px">
-<figure style="margin: 0"><div style="aspect-ratio: 5 / 4; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p30_1.jpg" alt="Storyboard: winding the crank" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43"><strong style="color: #1F2219">1</strong> Wind the crank</figcaption></figure>
-<figure style="margin: 0"><div style="aspect-ratio: 5 / 4; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p30_2.jpg" alt="Storyboard: cam lifts the striker" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43"><strong style="color: #1F2219">2</strong> The cam lifts the striker</figcaption></figure>
-<figure style="margin: 0"><div style="aspect-ratio: 5 / 4; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p30_3.jpg" alt="Storyboard: foot trip releases" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43"><strong style="color: #1F2219">3</strong> Pressing the nose releases it</figcaption></figure>
-<figure style="margin: 0"><div style="aspect-ratio: 5 / 4; border-radius: 18px; background: #FFFFFF; border: 1px solid #ECE6DA; overflow: hidden"><img src="/images/coil-p30_4.jpg" alt="Storyboard: fire and re-cock" style="width: 100%; height: 100%; object-fit: contain; display: block"></div><figcaption style="margin-top: 8px; font-size: 13px; color: #4A4E43"><strong style="color: #1F2219">4</strong> It fires and re-cocks itself</figcaption></figure>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; margin-top: 32px">
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E5A17">no squeeze</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">About 10 N at the nose and 4 N on the thumb button release 1.77 J. Nothing closes against the palm, so the pinch gap is gone.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E5A17">intentional firing</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">You have to hold the thumb button before the nose will fire. It sits in line with the grip, so the thumb rests on it without shifting.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E5A17">shots left</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">A round window on the drum shows the spring from FULL to EMPTY, with WIND TO CLICK and an arrow printed beside it.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E5A17">either hand</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The folding crank snaps onto either face, and both faces carry the window. No left- or right-hand versions.</p></div>
-<div class="card" style="padding: 24px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6E5A17">straight wrist</p><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55">The grip runs parallel to the surface, so the push goes straight down the forearm and the wrist doesn't bend.</p></div>
-</div>
-</section>
-
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">06 / mechanism</p>
-<div style="flex: 3 1 560px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1">How it works</h2>
-<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.7; color: #34382F">The crank winds a mainspring. A small gear train turns a snail cam, which lifts the striker 18 mm through a rocker and loads the driver spring. A pawl holds it cocked until you fire, and a disconnector stops a second shot until the nose is lifted.</p>
-</div>
-</div>
-<div class="ph" style="margin-top: 32px; display: flex; justify-content: center; padding: clamp(16px, 3vw, 32px); border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><img src="/images/coil-p19_1.jpg" alt="Cutaway of Coil showing the spring drum, gears, cam and driver spring" style="display: block; max-width: 100%; max-height: 520px; width: auto; height: auto"></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-top: 16px">
-<div style="padding: 22px; border-radius: 20px; background: #F3E6B8"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">1.77 J</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4E4630">per staple, enough to seat it fully in wood</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #F3E6B8"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">3</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4E4630">re-cocks per full wind, plus the one already cocked</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #F3E6B8"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">14 N</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4E4630">at most on the crank knob</p></div>
-<div style="padding: 22px; border-radius: 20px; background: #F3E6B8"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">~6×</div><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #4E4630">safety factor on the busiest pivot</p></div>
-</div>
-<div id="coil-model" class="cm">
-<div class="cm-head"><p class="cm-kicker">final model / rev D</p><p class="cm-hint">Drag sideways to turn it. Every part is modelled, and the simulation runs off the same geometry.</p></div>
-<div class="cm-stage"><div id="view"><div class="cm-loading" id="cm-loading">Loading the 3D model…</div></div></div>
-<div id="badge" class="cm-caption" aria-live="polite"></div>
-
-<div class="cm-bar">
-<div class="cm-group" role="group" aria-label="Display mode" id="md"><button type="button" data-m="closed" aria-pressed="true">Product</button><button type="button" data-m="cut" aria-pressed="false">Cutaway</button><button type="button" data-m="xray" aria-pressed="false">X-ray</button></div>
-<div class="cm-group"><button type="button" id="fire1" class="cm-primary">Fire one staple</button><button type="button" id="fireall">Fire until empty</button></div>
-<div class="cm-group"><button type="button" id="windbtn2">Wind until it clicks</button><button type="button" id="reload">Reload staples</button></div>
-<label class="cm-speed" for="speed">Speed <select id="speed"><option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option></select></label>
+<Next href="/work/simhud/" name="SimHUD" line="A race dash for Gran Turismo 7 on any phone" img="/images/simhud-race-phone-landscape.jpg" w={1600} h={739} wide />
 </div>
 
-<div class="cm-tourwrap"><p class="cm-label">Feature tour</p><div class="cm-tour" id="tour"></div></div>
-
-<details class="cm-more">
-<summary>More controls: step through the firing, work it by hand, colours and views</summary>
-<div class="cm-more-grid">
-<div>
-<p class="cm-label">Run it</p>
-<div class="cm-group" role="group" aria-label="Run mode" id="runmode"><button type="button" data-r="live" aria-pressed="true">Live</button><button type="button" data-r="step" aria-pressed="false">Step by step</button></div>
-<div id="livebox">
-<p class="cm-note">Work it by hand: hold the thumb button, then press it to the work.</p>
-<div class="cm-group"><button type="button" id="holdthumb" aria-pressed="false">Hold thumb button</button><button type="button" id="holdfoot" aria-pressed="false">Press to the work</button></div>
-<label class="cm-check" for="thumblatch"><input id="thumblatch" type="checkbox"> Keep the thumb button held</label>
-</div>
-<div id="stepbox" style="display:none">
-<div class="cm-group"><button type="button" id="play">Play the steps</button><button type="button" id="next">Next step</button></div>
-<div class="cm-group cm-steps" id="steps"></div>
-<label class="cm-check" for="hlon"><input id="hlon" type="checkbox" checked> Highlight the parts working in each step</label>
-<p id="stepTxt" class="cm-steptxt"></p>
-</div>
-<label class="cm-check" for="thumboff"><input id="thumboff" type="checkbox"> Thumb off the button (try to fire without it)</label>
-</div>
-<div>
-<p class="cm-label">Wind</p>
-<div class="cm-wind"><input id="lvl" type="range" min="0" max="100" value="85" aria-label="Wind level"><button type="button" id="windbtn">Wind up</button></div>
-<p id="lvltxt" class="cm-note"></p>
-<div class="cm-group"><button type="button" id="crankswap">Store crank on the front</button></div>
-<p class="cm-label">Colourway</p>
-<div class="cm-group" role="group" aria-label="Colourway" id="cw"></div>
-<p class="cm-label">View</p>
-<div class="cm-group" role="group" aria-label="View" id="vw"><button type="button" data-v="q" aria-pressed="true">Three-quarter</button><button type="button" data-v="s" aria-pressed="false">Side</button><button type="button" data-v="b" aria-pressed="false">Back</button><button type="button" data-v="t" aria-pressed="false">Top</button></div>
-<label class="cm-check" for="func"><input id="func" type="checkbox"> Colour parts by job</label>
-<div class="cm-legend" id="legend" style="display:none"><span><i style="background:#7F8C9A"></i>Power</span><span><i style="background:#5B8FD6"></i>Cam + rocker</span><span><i style="background:#E07B39"></i>Striker + driver spring</span><span><i style="background:#3FA37C"></i>Safety + trigger</span><span><i style="background:#C9473B"></i>Staples</span><span><i style="background:#B8BCC2"></i>Frame + pins</span></div>
-<label class="cm-check" for="hand"><input id="hand" type="checkbox"> Show a hand for scale (rough stand-in)</label>
-</div>
-</div>
-</details>
-
-<details class="cm-more">
-<summary>Engineering check and parts list</summary>
-<dl class="cm-spec">
-<dl class="spec">
-<dt>Driver spring</dt><dd>Music wire Ø1.8, OD 15, 21 active coils, about 2.2 N/mm, 118 mm free. 79 N fired, 118 N cocked: 1.77 J per shot. Shear 680 MPa, under the 945 MPa limit.</dd>
-<dt>Striker</dt><dd>One MIM part, about 16 g. Roughly 14 m/s at impact. Light duty: fabric, card and leather into softwood with 6–10 mm T50.</dd>
-<dt>Rocker</dt><dd>1.52:1. 180 N on the roller, 205 MPa bending, so hardened spring steel.</dd>
-<dt>Cam</dt><dd>11 mm rise over 350°, peak 0.36 Nm with friction. Sintered steel, case hardened: the roller presses on it with about 110 MPa whenever the tool sits cocked, far too much for POM.</dd>
-<dt>Mainspring</dt><dd>0.4 × 11 mm strip, about 2 m long, in a Ø51 barrel. Usable band 0.30–0.50 Nm over about 5 turns. Each re-cock needs 0.27 Nm for 1.5 barrel turns, so 3 re-cocks per wind with margin.</dd>
-<dt>Winding</dt><dd>One crank, stored in a clip pocket on either face, fitted to either end of the arbor to wind. About 4.5 turns from empty, at most 14 N on the knob. Wind until it clicks: that is the bridle slipping at full wind.</dd>
-<dt>Stop pawl</dt><dd>Holds 100 to 165 N, depending on how wound the spring is. The force points slightly toward its pivot, so it stays shut. A hardened sleeve rolls on the stop pin, so release stays light (target about 10 N at the foot) at any wind level.</dd>
-<dt>Thumb plunger</dt><dd>About 4 N, 3.5 mm stroke. It gates the trigger link directly: no lever.</dd>
-<dt>To verify</dt><dd>Check the HF0606's torque rating against 0.5 Nm (use a longer HF0612 if needed). Prototype test for driving depth. Disconnector timing at full speed.</dd>
-</dl>
-</dl>
-<div style="overflow-x: auto; margin-top: 20px"><table class="t cm-bom"><thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Type</th></tr></thead><tbody id="bom"></tbody></table></div>
-<p class="cm-note">41 part numbers, 45 pieces plus the staples. The CAD has 49 bodies, against 67 in rev B.</p>
-</details>
-<p class="cm-note cm-full"><a href="/coil-sim/" target="_blank" rel="noopener">Open the standalone viewer ↗</a></p>
-</div>
-<script is:inline>
-(() => {
-  const root = document.getElementById('coil-model'); if (!root) return;
-  const load = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  let started = false;
-  const start = async () => {
-    if (started) return; started = true;
-    try {
-      await load('/coil-sim/three.min.js'); await load('/coil-sim/OrbitControls.js'); await load('/coil-model/coil-model.js');
-      window.CoilModel.init();
-      // tapping a control while the stage is out of view brings the stage back, so you see what happened
-      const stage = root.querySelector('.cm-stage');
-      root.addEventListener('click', (e) => {
-        if (!e.target.closest('#tour button, #md button, #fire1, #fireall, #windbtn2, #windbtn, #reload, #vw button, #steps button, #play, #next, #cw button')) return;
-        const r = stage.getBoundingClientRect();
-        if (r.top < -r.height * 0.35 || r.bottom > innerHeight + r.height * 0.35) stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
-      });
-      const l = document.getElementById('cm-loading'); if (l) l.remove();
-    } catch (e) { const l = document.getElementById('cm-loading'); if (l) l.textContent = 'The 3D model could not load. Try the standalone viewer below.'; }
+<style>
+  .h { display: grid; gap: 0 48px; padding-block: 20px 36px; }
+  .toy { position: relative; margin-top: 34px; }
+  .tool { width: min(66%, 440px); margin-left: 4%; position: relative; z-index: 1; translate: var(--x, 0px) 0; transition: translate .22s cubic-bezier(.2,.8,.2,1); }
+  .plank { position: relative; height: 54px; margin-top: -2px; margin-inline: calc(var(--gut) * -1); background: linear-gradient(#EBCB97 0 12px, #C99A5B 12px); }
+  .plank :global(i) { position: absolute; top: -1px; width: 18px; height: 4px; border-radius: 2px; background: linear-gradient(#FFF, #8E969B); box-shadow: 0 1px 1px rgba(60,30,0,.5); }
+  .ctl { margin-top: 24px; }
+  .shots { display: flex; align-items: center; gap: 12px; min-height: 48px; } .shots > span:first-child { display: flex; gap: 6px; }
+  .shots i { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--hero-ink); } .shots i.on { background: var(--hero-ink); }
+  .lead { margin-top: 28px; }
+  .three { display: grid; gap: 20px 40px; margin-top: 32px; } .three dt { font-size: clamp(21px, 2.1vw, 28px); } .three dd { margin-top: 4px; color: var(--muted); max-width: 26em; }
+  .stepper { display: grid; gap: 18px 40px; margin-top: 28px; align-items: center; }
+  .frames { position: relative; aspect-ratio: 725 / 560; background: #fff; border-radius: 6px; overflow: hidden; cursor: pointer; }
+  .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity .18s; } .frames img.on { opacity: 1; }
+  .side .disp { font-size: clamp(21px, 2.8vw, 34px); min-height: 2.2em; } .side .key { min-width: 52px; }
+  .ex { margin-top: 20px; } .ex img { border-radius: 6px; } .end { margin-top: 56px; }
+  @media (min-width: 800px) {
+    .h { grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; padding-block: 24px 48px; } .toy { grid-column: 2; grid-row: 1 / 3; margin-top: 40px; } .ht { align-self: end; padding-top: 60px; }
+    .plank { margin-inline: 0; margin-right: calc(50% - 50vw); border-radius: 4px 0 0 4px; }
+    .three { grid-template-columns: repeat(3, 1fr); } .stepper { grid-template-columns: 7fr 5fr; }
+  }
+</style>
+<script>
+  import { Coil } from '../../scripts/coil';
+  import { log } from '../../scripts/moments';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const wind = $<HTMLButtonElement>('wind'), press = $<HTMLButtonElement>('press'), say = $('say'), tool = $('tool'), plank = $('plank');
+  const pips = document.querySelectorAll('.shots i');
+  let x = 0, was = 0;
+  const words = ['Empty. Wind it again.', 'One staple left.', 'Two staples left.', 'Click. Three staples ready.'];
+  const tell = (s: string) => { if (say.textContent !== s) say.textContent = s; };
+  const c = new Coil(tool.querySelector('[data-coil]')!, (k) => {
+    const n = Math.floor(k.charge + 0.001);
+    pips.forEach((p, i) => p.classList.toggle('on', i < n));
+    press.disabled = n < 1 || k.winding; wind.disabled = k.charge >= 3 || k.winding;
+    if (n !== was) { if (n === 3) log('wind', (t) => (t === 1 ? 'Wound Coil until it clicked' : `Wound Coil ${t} times`)); was = n; tell(words[n]); }
+  });
+  wind.addEventListener('click', () => { c.wind().then(() => press.focus({ preventScroll: true })); });
+  const STEP = 28;
+  const fire = () => {
+    if (!c.fire()) return;
+    const p = plank.getBoundingClientRect(), t = tool.getBoundingClientRect(), s = document.createElement('i');
+    s.style.left = t.left - p.left + t.width * 0.03 + 'px'; plank.append(s);
+    log('staple', (n) => (n === 1 ? 'Fired one staple' : `Fired ${n} staples`));
+    const room = plank.parentElement!.clientWidth - tool.offsetWidth - tool.offsetLeft;
+    x += STEP; const back = x > Math.max(STEP * 2, room);
+    if (back) x = 0;
+    setTimeout(() => { if (back) plank.replaceChildren(); tool.style.setProperty('--x', x + 'px'); }, 130);
+    if (c.charge < 1) wind.focus({ preventScroll: true });
   };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' });
-    io.observe(root);
-  } else start();
-})();
+  press.addEventListener('click', fire);
+  tool.addEventListener('click', (e) => { if (!(e.target as Element).closest('.coil-crank')) fire(); });
+
+  const frames = [...document.querySelectorAll<HTMLImageElement>('#frames img')], keys = [...document.querySelectorAll('#stepkeys button')];
+  const names = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose releases it', 'It fires and re-cocks itself'];
+  let at = 0;
+  const go = (i: number) => { at = i; frames.forEach((f, j) => { f.loading = 'eager'; f.classList.toggle('on', j === i); }); keys.forEach((k, j) => k.setAttribute('aria-pressed', String(j === i))); $('stepname').textContent = names[i]; };
+  keys.forEach((k, i) => k.addEventListener('click', () => go(i)));
+  $('frames').addEventListener('click', () => go((at + 1) % 4));
 </script>
-<p style="margin: 14px 0 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #61665A">I used AI to help with the calculations.</p>
-</section>
-
-<section style="padding: 88px 0 0">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 64px">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">07 / manufacturing</p>
-<div style="flex: 3 1 560px; font-size: 17px; line-height: 1.7; color: #34382F">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1.5px; line-height: 1.1; color: #1F2219">Designed to be made</h2>
-<p style="margin: 16px 0 0">The CAD went from 67 bodies in rev B to 49 in rev D: 41 part numbers, 45 pieces. Springs, pins, gears and the clutch are catalogue parts.</p>
-</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin-top: 32px">
-<div class="ph" style="flex: 3 1 480px; border-radius: 22px; overflow: hidden; background: #000000; align-self: flex-start"><img src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" style="width: 100%; display: block"></div>
-<div style="flex: 2 1 300px; display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 1.6; color: #34382F">
-<p style="margin: 0"><strong style="color: #1F2219">One datum.</strong> Every pivot pin presses into a single stamped steel back plate, so the mechanism is built and tested before the shells close.</p>
-<p style="margin: 0"><strong style="color: #1F2219">Few fasteners.</strong> Press-fit pins, no nuts or clips, and shells that close with snap hooks and one screw.</p>
-<p style="margin: 0"><strong style="color: #1F2219">Right process per part.</strong> Two-shot ABS/PC shells with a TPE grip, a sintered steel cam, a metal-injection-moulded striker, POM gears.</p>
-</div>
-</div>
-</section>
-
-<section style="display: flex; flex-wrap: wrap; gap: 24px 64px; padding: 88px 0 0">
-<p style="flex: 1 1 200px; margin: 0; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">08 / what's next</p>
-<div style="flex: 3 1 560px; display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.6; color: #34382F">
-<p style="margin: 0"><strong style="color: #1F2219">Test the grip.</strong> The 78 mm opening is under the 100 mm guideline, so big or gloved hands may find it tight. That still needs testing with real hands.</p>
-<p style="margin: 0"><strong style="color: #1F2219">A full-size print.</strong> One 1:1 assembly that shows the form, staple loading and roughly how the mechanism feels in use.</p>
-</div>
-</section>
-
-<section style="padding: 88px 0 0">
-<p style="margin: 0 0 28px; font-family: 'Geist Mono', monospace; font-size: 13px; color: #61665A">09 / what I learned</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Move the effort, don't remove it</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">The energy still has to come from the hand. Winding just spreads it out where it's easy.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Other tools already solved it</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">A centre punch and a crossbow gave me the concept faster than a blank page did.</p></div>
-<div class="card" style="padding: 26px; border-radius: 22px; background: #FFFFFF; border: 1px solid #ECE6DA"><h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.4px; line-height: 1.2">Prints lie about tolerances</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4E43">A mechanism that works in CAD can jam in PLA. Clearances have to be designed for the process.</p></div>
-</div>
-</section>
-
-<a href="/work/simhud/" class="next" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 112px; padding: 40px; border-radius: 30px; background: #CFE0F0; text-decoration: none">
-<div><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 12px; color: #305A85">next project</p><p style="margin: 8px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 44px); letter-spacing: -1.5px">SimHUD</p></div>
-<span class="go" style="font-size: 36px">→</span>
-</a>
-
-</div>
-</Base>
+</Bench>
