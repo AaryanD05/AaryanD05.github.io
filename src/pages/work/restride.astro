@@ -8,9 +8,9 @@ const setup = shots([['pillars', 'Pillars screen: wake and sleep times', 'Wake a
 const day = shots([['today', 'Day view: coloured bands of time, with meditation and a locked work shift', 'Today'], ['evening', 'Later the same day: free gaps, a gym session and the end of the day', 'The same evening'], ['week', 'Weekly rhythm view with an engagement insight', 'Week'], ['habit', 'Habit sheet for Gym Session with its repeat days, time and effort', 'A habit'], ['newentry', 'New entry sheet with title, repeat days, start time, duration and effort', 'New entry']]);
 const ai = shots([['conflict', 'Change card: gym session and dinner moved later', 'It shows the changes'], ['resolution', 'Resolution strategies: merge, clean slate, force into today, new slot tomorrow', 'Four ways out of a clash'], ['sections', 'Edit task sheet with morning, afternoon and evening buttons', 'Explored: no exact times']]);
 ---
-<Bench title="Restride | Aaryan Dwivedi" description="A scheduler for days that don't go to plan. Low friction, low guilt." theme="restride">
+<Bench title="Restride | Aaryan Dwivedi" description="A concept for a scheduler, for days that don't go to plan. Low friction, low guilt." theme="restride">
 <section class="hero"><div class="wrap h">
-  <div class="ht"><h1>Restride</h1><p class="lede">A scheduler for days that don't go to plan. Low friction, low guilt.</p>
+  <div class="ht"><h1>Restride</h1><p class="lede">A concept for scheduling days that don't go to plan. Low friction, low guilt.</p>
     <div class="keys"><button class="key" type="button" id="push">Push the gym back an hour</button></div>
     <p class="note" id="say" aria-live="polite">Work ran late. See what the day does about it.</p></div>
   <div class="phone" role="group" aria-label="Interactive demo of a Restride day">
@@ -23,12 +23,12 @@ const ai = shots([['conflict', 'Change card: gym session and dinner moved later'
     <div class="scrim" id="scrim" hidden><div class="strat" id="strat" role="dialog" aria-label="Resolution strategy" tabindex="-1"></div></div>
   </div>
 </div></section>
-<Dock items={[['summary', 'Summary'], ['rules', 'Four rules'], ['setup', 'Setup'], ['day', 'The day'], ['assistant', 'The assistant'], ['ahead', 'Next']]} />
+<Dock items={[['summary', 'Summary'], ['rules', 'Four rules'], ['xp', 'XP'], ['setup', 'Setup'], ['day', 'The day'], ['assistant', 'The assistant'], ['ahead', 'Next']]} />
 <div class="wrap">
 <div class="lead"><Summary
   problem="Plan every minute and the plan collapses at the first delay. Then a red overdue badge makes you want to quit."
-  made="A scheduler where moving things counts as momentum. A quiet assistant works out the knock-on changes."
-  result="A concept with a product spec and UI. The visuals aren't final."
+  made="A scheduler concept where moving things counts as momentum. A quiet assistant works out the knock-on changes."
+  result="A concept, not a built app: a product spec and UI screens. The visuals aren't final."
   facts={[['Role', 'Solo: concept, product spec, UX and UI'], ['Platform', 'Mobile'], ['Focus', 'Scheduling, habits, an assistant that stays quiet'], ['Year', '2026']]} /></div>
 
 <section class="sec" id="rules">
@@ -40,9 +40,13 @@ const ai = shots([['conflict', 'Change card: gym session and dinner moved later'
     <div><dt>Low guilt</dt><dd>At midnight the timeline clears. No overdue notifications.</dd></div>
   </dl>
 </section>
+<section class="sec" id="xp">
+  <h2>XP levels up the system, not you</h2>
+  <p>Scheduling starts basic. XP reflects how well you're handling it, and the system gets more detailed as it grows. That avoids overload and micromanaging at the start, and eases you in.</p>
+</section>
 <section class="sec" id="setup">
   <h2>Setting the day's edges</h2>
-  <p>The app learns when you wake and sleep, what you can't move and when you have the most energy. The assistant uses that last part later.</p>
+  <p>It learns when you wake and sleep, what you can't move and when you have the most energy. The assistant uses that last part later.</p>
   <div class="rail shots" style="--ar: 650 / 1406" tabindex="0" role="group" aria-label="Setup screens">{setup.map(([f, a, c]) => <figure><div class="pic"><img src={`/images/restride-${f}.png`} alt={a} /></div><figcaption>{c}</figcaption></figure>)}</div>
 </section>
 <section class="sec" id="day">
@@ -63,7 +67,7 @@ const ai = shots([['conflict', 'Change card: gym session and dinner moved later'
     <div><dt>Patterns</dt><dd>If gym keeps moving to the evening, suggest evenings.</dd></div>
     <div><dt>A look back</dt><dd>Weekly, about patterns, never about what you missed.</dd></div>
   </dl>
-  <p class="big">Guilt is a design decision. No overdue badges and a midnight reset change how the whole app feels.</p>
+  <p class="big">Guilt is a design decision. No overdue badges and a midnight reset change how the whole thing feels.</p>
 </section>
 <Next slug="wallport" name="WallPort" line="A desk that folds into the wall" />
 </div>

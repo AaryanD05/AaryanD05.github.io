@@ -19,17 +19,17 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   <div class="talk"><p id="coach" aria-live="polite">Hold the throttle, then shift when the lights flash blue.</p>
   <p class="note">A simulated car in your browser, drawn with the real dash layout.<span class="kb"> Arrow keys work too: up and down for the pedals, left and right to shift.</span></p></div></div>
 </div></section>
-<Dock items={[['summary', 'Summary'], ['wheel', 'On the wheel'], ['glance', 'The dash'], ['heart', 'Heart rate'], ['trust', 'Accuracy'], ['fits', 'Setup'], ['next', 'Next']]} />
+<Dock items={[['summary', 'Summary'], ['wheel', 'Test drive'], ['glance', 'The dash'], ['heart', 'Heart rate'], ['trust', 'Accuracy'], ['fits', 'Setup'], ['next', 'Next']]} />
 <div class="wrap">
 <div class="lead"><Summary
   problem="GT7 has no second screen, and its telemetry doesn't send a running lap time or a live delta."
-  made="A dash I can read mid-corner, on a phone mounted to my wheel."
+  made="A dash built to be read mid-corner. It runs in any browser, so far tested on a laptop behind my wheel."
   result="It runs live with a PS4 and a Bluetooth heart rate tracker. Lap times match the game's own to one tick, 16.6 ms."
   facts={[['Role', 'Solo: product, UX and dashboard design. Built with AI assistance.'], ['Runs on', 'Any browser on the home network. Server on a PC or Raspberry Pi.'], ['Built with', 'Python (aiohttp, bleak), WebSockets, HTML, CSS, JavaScript'], ['Year', '2026']]} /></div>
 
 <section class="sec split" id="wheel">
-  <div class="prose"><h2>On the wheel</h2><p style="margin-top: 14px">Running live during a race.</p></div>
-  <video src="/videos/simhud-demo.mp4" poster="/images/simhud-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="SimHUD running on a phone mounted on the wheel during a race in Gran Turismo 7"></video>
+  <div class="prose"><h2>Test drive</h2><p style="margin-top: 14px">Running live during a race, on a laptop behind the wheel. The phone mount isn't done yet.</p></div>
+  <video src="/videos/simhud-demo.mp4" poster="/images/simhud-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="SimHUD running on a laptop screen behind the wheel during a race in Gran Turismo 7"></video>
 </section>
 
 <section class="sec" id="glance">
@@ -72,14 +72,14 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
 <section class="sec" id="fits">
   <h2>No terminal needed</h2>
   <p>Setup happens in the browser, and a drag-and-drop editor lets you try changes to the dash first.</p>
-  <div class="shots"><img src="/images/simhud-layout-editor.jpg" alt="SimHUD layout editor with draggable dashboard boxes" width="1600" height="900" loading="lazy" /><img src="/images/simhud-setup.jpg" alt="SimHUD setup page with console, heart rate band and settings" width="775" height="1600" loading="lazy" /></div>
+  <div class="shots"><img src="/images/simhud-layout-editor.jpg" data-zoom alt="SimHUD layout editor with draggable dashboard boxes" width="1600" height="900" loading="lazy" /><img src="/images/simhud-setup.jpg" data-zoom alt="SimHUD setup page with console, heart rate band and settings" width="775" height="1600" loading="lazy" /></div>
   <details class="more"><summary>What runs where</summary><div class="prose"><p>The PS4 or PS5 sends telemetry over UDP, 60 packets a second, and the heart rate tracker broadcasts over Bluetooth LE. A small server on a PC or Raspberry Pi decrypts GT7's feed, works out the lap timing and delta, and pushes it all to every phone, tablet or laptop that's open. A slow screen gets the newest frame instead of a backlog, so it never holds up the others.</p></div></details>
 </section>
 
 <section class="sec" id="next">
   <h2>What's next, and what stuck</h2>
   <dl class="pts three">
-    <div><dt>A home on the wheel</dt><dd>A 3D-printed mount for my Logitech G29.</dd></div>
+    <div><dt>A home on the wheel</dt><dd>A 3D-printed mount to hold a phone on my Logitech G29.</dd></div>
     <div><dt>Running on the Pi</dt><dd>A Raspberry Pi 3B wired to the router replaces the laptop, using about 2 to 4% of one core.</dd></div>
     <div><dt>What I learned</dt><dd>Showing fuel only when it's tight calmed the dash more than any layout change.</dd></div>
   </dl>

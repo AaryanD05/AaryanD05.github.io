@@ -70,7 +70,8 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
       <div class="keys" role="group" aria-label="Steps" id="stepkeys">{steps.map((s, i) => <button class="key" type="button" aria-pressed={i ? 'false' : 'true'} aria-label={`Step ${i + 1}: ${s}`}>{i + 1}</button>)}</div></div>
   </div>
   <h3 class="sub">What it takes to fire one</h3>
-  <Stats items={[['1.77', 'J', 'Energy per staple', 'Enough to seat it fully in wood'], ['10', 'N', 'Push at the nose', 'Plus 4 N on the thumb button'], ['14', 'N', 'Force to wind', 'At most, on the crank knob'], ['~6', 'x', 'Safety factor', 'On the busiest pivot']]} />
+  <p>Calculated from the design, not measured yet.</p>
+  <Stats items={[['1.77', 'J', 'Energy per staple', 'Meant for softwood. Depth still to be tested'], ['10', 'N', 'Push at the nose', 'Plus 4 N on the thumb button'], ['14', 'N', 'Force to wind', 'At most, on the crank knob'], ['~6', 'x', 'Safety factor', 'On the busiest pivot']]} />
   <h3 class="sub">What that gives you</h3>
   <dl class="pts four">
     <div><dt>Fires only when you mean it</dt><dd>The nose won't fire unless the thumb button is held, right where your thumb rests.</dd></div>
@@ -88,7 +89,7 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 
 <section class="sec" id="made">
   <div class="split"><div><h2>Designed to be made</h2><p class="intro">The CAD went from 67 bodies in rev B to 49 in rev D: 41 part numbers, 45 pieces. Springs, pins, gears and the clutch are catalogue parts.</p></div>
-    <figure><img class="ex" src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" width="1400" height="1151" loading="lazy" /></figure></div>
+    <figure><img class="ex" data-zoom src="/images/coil-p43_0.jpg" alt="Exploded wireframe view of Coil's twelve component groups" width="1400" height="1151" loading="lazy" /></figure></div>
   <dl class="pts three">
     <div><dt>One datum</dt><dd>Every pivot pin presses into one steel back plate, so the mechanism is tested before the shells close.</dd></div>
     <div><dt>Few fasteners</dt><dd>Press-fit pins, snap hooks and one screw.</dd></div>

@@ -20,7 +20,7 @@ const mats = [
 <div class="lead"><Summary
   problem="Grip it, flip it, aim, squeeze. For someone with a limb disability, any of those can be the step that stops them."
   made="A stand for the existing bottle that holds it at the pouring angle, simple enough to print at home."
-  result="Best in class out of 8 teams. Tested with six children, then rebuilt in a softer material."
+  result="Best in class out of 8 teams. Tested with six children, rebuilt in a softer material, then tested again."
   facts={[['Team', 'With Hazza: research, concepts, CAD, printing and testing'], ['For', 'People of Determination with limited grip or fine motor control'], ['Made with', 'CAD, 3D printing in PLA and TPU'], ['When', 'Sep to Dec 2025']]} /></div>
 
 <section class="sec" id="pump">
@@ -57,14 +57,14 @@ const mats = [
 
 <section class="sec" id="fix">
   <h2>Softer where it grips</h2>
-  <p>We rounded every corner and swapped the material. Try both.</p>
+  <p>We rounded every corner and swapped the material. The next test backed both changes, but the grip was too loose, so we adjusted the infill. Try both materials.</p>
   <div class="mats">{mats.map((m) => <div class="mat-t" data-m={m.id}>
     <div class="film" role="img" aria-label={m.id === 'pla' ? 'The stand printed in rigid PLA' : 'The stand printed in flexible TPU, with rounded edges'}><img src={`/bench/stand-${m.id}.webp`} width="7840" height="560" alt="" /></div>
     <h3>{m.name}</h3><p class="st" aria-live="polite">{m.hint}</p>
     <button class="key" type="button" aria-label={`${m.key}, ${m.name}`}>{m.key}</button>
   </div>)}</div>
   <div class="two">
-    <figure><div class="pic pad"><img src="/images/heinz-drawing.jpg" alt="Technical drawing of the TPU stand assembly" width="800" height="564" loading="lazy" /></div><figcaption>TPU stand assembly</figcaption></figure>
+    <figure><div class="pic pad"><img src="/images/heinz-drawing.jpg" data-zoom alt="Technical drawing of the TPU stand assembly" width="800" height="564" loading="lazy" /></div><figcaption>TPU stand assembly. I don't have a photo of the final print, so the picture up top is a render.</figcaption></figure>
     <p class="big">Accessible also means available. Anyone with a 3D printer can make one, with no shipping.</p>
   </div>
 </section>

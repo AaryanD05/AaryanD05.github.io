@@ -40,7 +40,8 @@ h1, h2, h3, p, figure, dl, dd, ul, ol { margin: 0; padding: 0; }
 h1, h2, h3, .disp { font-family: var(--display); font-weight: var(--wght); letter-spacing: var(--track); line-height: 1.08; text-wrap: balance; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--key); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ring, var(--ink)); outline-offset: 3px; }
+.hero { --ring: var(--hero-ink); } .mat-bg { --ring: #F4C63D; } .paper { --ring: var(--ink); }
 button { font: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gut); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 50; background: #fff; color: #000; padding: 10px; }
@@ -192,3 +193,14 @@ body:not(.p-simhud) .prog { height: 3px; } body:not(.p-simhud) .prog i { display
 /* Filtering the Projects page only moves the tools */
 .filtering::view-transition-old(root) { animation: none; display: none; } .filtering::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Dense drawings open larger. The script adds the button, so without it they are plain pictures. */
+.zoomable { position: relative; display: block; } .zoomable img { cursor: zoom-in; }
+.zoomer { position: absolute; right: 10px; bottom: 10px; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 10px; background: rgba(16,18,17,.82); color: #fff; cursor: zoom-in; } .zoomer svg, .zoom-x svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.zoomer:focus-visible, .zoom-x:focus-visible { outline: 3px solid #fff; box-shadow: 0 0 0 7px #101211; }
+.zoom { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; } .zoom::backdrop { background: rgba(12,14,13,.93); }
+.zoom .pan { width: 100%; height: 100%; overflow: auto; display: grid; overscroll-behavior: contain; cursor: zoom-out; } .zoom .pan:focus-visible { outline-color: #fff; outline-offset: -4px; } .zoom .pan img { margin: auto; max-width: none; background: #fff; }
+.zoom-x { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 99px; background: #fff; color: #101211; box-shadow: 0 2px 10px rgba(0,0,0,.4); cursor: pointer; }
+/* Light screens inside dark or green surroundings */
+#cap, .p-latent .hero .phone { --ring: #24201E; } .p-restride .ask:focus-visible { outline-color: var(--accent); box-shadow: 0 0 0 3px #fff; }
+.next:focus-visible { outline: 3px solid #F4C63D; outline-offset: -8px; }

@@ -20,7 +20,7 @@ const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6',
 <Bench title="Valence | Aaryan Dwivedi" description="A soda maker that reads your state, and tells you what it thinks." theme="valence">
 <section class="hero"><div class="wrap h">
   <div class="ht"><h1>Valence</h1><p class="lede">What if the way you feel could change what you drink? A soda maker that reads your state, and tells you what it thinks.</p>
-    <p class="note">This demo only reads how much your pointer or finger moves.</p></div>
+    <p class="note">This demo only reads how much your pointer or finger moves. The picture is an AI-generated render.</p></div>
   <Fizz keyText="Hold the lever" hint="Stay still or fidget. It'll notice." />
 </div></section>
 <Dock items={[['summary', 'Summary'], ['brief', 'Brief'], ['hidden', 'Phase 2'], ['honest', 'Phase 3'], ['inside', 'Inside'], ['form', 'Form'], ['learned', 'Learned']]} />
@@ -29,7 +29,7 @@ const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6',
   problem="Could a domestic object sense how you feel and respond to it, without quietly taking over?"
   made="A redesigned soda maker that senses arousal through its lever and suggests a level of fizz."
   result="A full concept: behaviour, CAD, technical drawings and renders. The biggest change was from steering people to asking them."
-  facts={[['Course', 'PrS201 Design Objects, DIDI'], ['Phase 2', 'Concept, behaviour, anatomy'], ['Phase 3', 'Redesign, CAD, drawings, renders'], ['Started from', 'Crownline SM-455 soda maker']]} /></div>
+  facts={[['Role', 'Solo: concept, behaviour, form, CAD and drawings'], ['Course', 'PrS201 Design Objects, DIDI'], ['Made with', 'CAD, technical drawing, AI-generated renders'], ['Started from', 'Crownline SM-455 soda maker']]} /></div>
 
 <section class="sec" id="brief">
   <div class="split"><div><h2>Take apart a soda maker, then rethink it</h2>
@@ -59,15 +59,15 @@ const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6',
     {[['render1', 'Valence on a kitchen counter, green LEDs lit', 'At rest'], ['render3', 'Valence from the front with Sensing on its display', 'Sensing'], ['led-high', 'LED strips filling towards a HIGH suggestion', 'Suggesting high'], ['render2', 'Valence from behind, showing the canister indicator', 'Canister level']].map(([f, a, c]) => <figure><div class="pic fill"><img src={`/images/valence-${f}.jpg`} alt={`AI-generated render: ${a}`} loading="lazy" /></div><figcaption>{c}</figcaption></figure>)}
   </div>
   <p class="note rn">AI-generated concept renders</p>
-  <figure class="sb"><div class="white"><img src="/images/valence-storyboard.jpg" alt="Six-panel storyboard: bottle, contact, suggestion, meter, drink, equilibrium" width="1024" height="752" loading="lazy" /></div><figcaption>From fitting the bottle to equilibrium</figcaption></figure>
+  <figure class="sb"><div class="white"><img src="/images/valence-storyboard.jpg" data-zoom alt="Six-panel storyboard: bottle, contact, suggestion, meter, drink, equilibrium" width="1024" height="752" loading="lazy" /></div><figcaption>From fitting the bottle to equilibrium</figcaption></figure>
 </section>
 
 <section class="sec" id="inside">
   <h2>What's inside</h2>
   <p>Everything feeds one arousal score, worked out on the device.</p>
   <div class="specs">{specs.map(([t, rows]) => <div class="panel"><h3>{t}</h3><dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>)}</div>
-  <div class="duo"><figure><div class="white"><img src="/images/valence-exploded.jpg" alt="Exploded line drawing of Valence components" width="629" height="772" loading="lazy" /></div><figcaption>Exploded view</figcaption></figure>
-    <figure><div class="white"><img src="/images/valence-drawing.jpg" alt="Dimensioned technical drawing of Valence" width="1026" height="734" loading="lazy" /></div><figcaption>Technical drawing</figcaption></figure></div>
+  <div class="duo"><figure><div class="white"><img src="/images/valence-exploded.jpg" data-zoom alt="Exploded line drawing of Valence components" width="629" height="772" loading="lazy" /></div><figcaption>Exploded view</figcaption></figure>
+    <figure><div class="white"><img src="/images/valence-drawing.jpg" data-zoom alt="Dimensioned technical drawing of Valence" width="1026" height="734" loading="lazy" /></div><figcaption>Technical drawing</figcaption></figure></div>
 </section>
 
 <section class="sec" id="form">
