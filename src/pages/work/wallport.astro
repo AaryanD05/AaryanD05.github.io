@@ -11,8 +11,8 @@ import Next from '../../components/Next.astro';
     <p class="note" id="say" aria-live="polite">Desk down. It takes 63 × 66 cm of your room.</p></div>
   <div class="scene" id="scene" aria-hidden="true"><div class="unit">
     <div class="back"><i></i></div><div class="side"></div><div class="top"></div><div class="wall"></div><div class="sill"></div>
-    <svg class="front" viewBox="0 0 874 783"><path fill="#1F2022" fill-rule="evenodd" d="M0 0H874V783H660V735H0ZM22 22V170H130Q194 170 194 106V22ZM216 22V106Q216 170 280 170H574Q638 170 638 106V22ZM660 22V106Q660 170 724 170H852V22ZM22 192V735H638V256Q638 192 574 192Z" /><path fill="#A9ABA9" d="M724 192H852V528H724Q660 528 660 464V256Q660 192 724 192ZM724 550H852V761H660V614Q660 550 724 550Z" /><g fill="#F7F5EC"><circle cx="826" cy="350" r="11" /><circle cx="826" cy="650" r="11" /></g></svg>
-    <div class="desk"><i class="in"></i><i class="out"></i><i class="lip"></i><i class="edge"></i></div>
+    <svg class="front" viewBox="0 0 874 783"><path fill="#1F2022" fill-rule="evenodd" d="M0 0H874V783H0ZM22 22V170H130Q194 170 194 106V22ZM216 22V106Q216 170 280 170H574Q638 170 638 106V22ZM660 22V106Q660 170 724 170H852V22ZM22 192V735H638V256Q638 192 574 192Z" /><path fill="#A9ABA9" d="M724 192H852V528H724Q660 528 660 464V256Q660 192 724 192ZM724 550H852V761H660V614Q660 550 724 550Z" /><g fill="#F7F5EC"><circle cx="826" cy="350" r="11" /><circle cx="826" cy="650" r="11" /></g></svg>
+    <div class="desk"><i class="in"></i><i class="ply" style="--z: -3em"></i><i class="ply" style="--z: -2em"></i><i class="ply" style="--z: -1em"></i><i class="out"></i><i class="lip"></i><i class="edge"></i></div>
   </div></div>
 </div></section>
 <Dock items={[['summary', 'Summary'], ['research', 'Research'], ['shape', 'Finding the shape'], ['final', 'Final unit'], ['model', '1:8 model']]} />
@@ -56,16 +56,17 @@ import Next from '../../components/Next.astro';
 <Next href="/work/heinz-assist/" name="Heinz-Assist" line="A ketchup stand anyone can pour with" img="/bench/ketchup.webp" w={427} h={731} />
 </div>
 <style>
-  .h { display: grid; gap: 10px 40px; padding-block: 40px 30px; } .hero h1 { font-size: clamp(64px, 11vw, 156px); } .ht .keys { margin-top: 28px; } .ht .note { margin-top: 18px; color: #3E4138; font-size: 17px; min-height: 1.5em; }
+  .h { display: grid; gap: 10px 40px; padding-block: 40px 30px; } .hero h1 { font-size: clamp(64px, 11vw, 156px); } .ht .keys { margin-top: 28px; } .ht .note { margin-top: 18px; color: #3E4138; min-height: 1.5em; }
   /* 1em is 1cm of the real thing */
   .scene { font-size: clamp(2.7px, .92vw, 3.9px); height: 128em; perspective: 330em; display: grid; justify-items: center; }
   .unit { position: relative; width: 87.4em; height: 78.3em; margin-top: 12em; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(31deg); } .unit > * { position: absolute; }
   .front { inset: 0; width: 100%; height: 100%; } .back { inset: 1em; bottom: 4.8em; background: #F6F6F2; transform: translateZ(-13em); } .back i { position: absolute; left: 4em; top: 23em; width: 55em; height: 32em; background: #17181A; }
-  .side { left: 0; top: 0; width: 13em; height: 73.5em; background: #101113; transform-origin: 0 0; transform: rotateY(90deg); } .top { left: 0; top: 0; width: 87.4em; height: 13em; background: #2E3033; transform-origin: 0 0; transform: rotateX(90deg) scaleY(-1); }
+  .side { left: 0; top: 0; width: 13em; height: 78.3em; background: #101113; transform-origin: 0 0; transform: rotateY(90deg); } .top { left: 0; top: 0; width: 87.4em; height: 13em; background: #2E3033; transform-origin: 0 0; transform: rotateX(90deg) scaleY(-1); }
   .wall { right: 1em; top: 1em; width: 13em; height: 72em; background: #C9CBC7; transform-origin: 100% 0; transform: rotateY(-90deg); } .sill { left: 1em; bottom: 4.8em; width: 85em; height: 13em; background: #E4E5E0; transform-origin: 0 100%; transform: rotateX(-90deg) scaleY(-1); }
-  .desk { left: 0; bottom: 4.8em; width: 66em; height: 63.3em; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(-90deg); transition: transform 1.1s cubic-bezier(.5,0,.2,1); } .up .desk { transform: rotateX(0deg); }
-  .desk i { position: absolute; } .in, .out { inset: 0; border-radius: 0 7em 0 0; background: #BFC1BE; box-shadow: inset 0 0 0 .5em #A4A6A3; } .in { transform: translateZ(.1em); } .out { transform: translateZ(4em); background: #DCDDD9; border: 2.2em solid #1F2022; border-bottom-width: 1em; box-shadow: none; }
-  .lip { left: 0; top: 0; width: 59em; height: 4em; background: #26282A; transform-origin: 0 0; transform: rotateX(90deg); } .edge { left: 0; top: 0; width: 4em; height: 100%; background: #101113; transform-origin: 0 0; transform: rotateY(-90deg); }
+  /* The panel is cut to the opening, so it closes flush inside the frame */
+  .desk { left: 2.2em; bottom: 4.8em; width: 61.6em; height: 54.3em; transform-style: preserve-3d; transform-origin: 50% 100%; transform: rotateX(-90deg); transition: transform 1.1s cubic-bezier(.5,0,.2,1); } .up .desk { transform: rotateX(0deg); }
+  .desk i { position: absolute; } .ply { inset: 0; border-radius: 0 6.4em 0 0; background: #8F928E; transform: translateZ(var(--z)); } .in, .out { inset: 0; border-radius: 0 6.4em 0 0; background: #CFD1CD; box-shadow: inset 0 0 0 .4em #A9ABA8; } .in { transform: translateZ(-4em); } .out { background: #D9DAD6; }
+  .lip { left: 0; top: 0; width: 55.2em; height: 4em; background: #8F928E; transform-origin: 0 0; transform: translateZ(-4em) rotateX(90deg); } .edge { left: 0; top: 0; width: 4em; height: 100%; background: #7C7F7B; transform-origin: 0 0; transform: translateZ(-4em) rotateY(-90deg); }
   .pic.wide { aspect-ratio: 950 / 676; } .pic.dark { background: #000; padding: 6px; }
   .duo { display: grid; gap: 26px; margin-top: 30px; } .duo img, .full img { width: 100%; height: auto; border-radius: 4px; } .full { margin-top: 34px; } .pts { margin-top: 44px; } .pts + .full { margin-top: 48px; }
   .eq img { aspect-ratio: 1; object-fit: cover; }

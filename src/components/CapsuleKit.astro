@@ -1,0 +1,64 @@
+---
+// Icons and pictures for every Capsule demo, used through <svg><use href="#c-…">. Colours and shapes follow the app.
+const icons: Record<string, string> = {
+  search: 'M9.5 3a6.5 6.5 0 0 1 5.2 10.4l5.4 5.5-1.4 1.4-5.5-5.4A6.5 6.5 0 1 1 9.5 3Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z',
+  date: 'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Zm2 2v2h2v-2H7Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Zm-8 4v2h2v-2H7Zm4 0v2h2v-2h-2Z',
+  text: 'M3 5h18v2H3V5Zm0 6h18v2H3v-2Zm0 6h11v2H3v-2Z',
+  image: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 15h14l-4.5-6-3.5 4.5-2.5-3L5 18Z',
+  audio: 'M7 18h2V6H7v12Zm4 4h2V2h-2v20Zm-8-8h2v-4H3v4Zm12 4h2V6h-2v12Zm4-8v4h2v-4h-2Z',
+  archive: 'M20.5 5.2 19.1 3.5A1.5 1.5 0 0 0 18 3H6c-.5 0-.9.2-1.2.5L3.5 5.2C3.2 5.6 3 6 3 6.5V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.5c0-.5-.2-.9-.5-1.3ZM12 17.5 6.5 12H10v-2h4v2h3.5L12 17.5ZM5.1 5l.8-1h12l1 1H5.1Z',
+  dots: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
+  pin: 'M16 9V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v5a3 3 0 0 1-3 3v2h6v7l1 1 1-1v-7h6v-2a3 3 0 0 1-3-3Z',
+  clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7Z',
+  spark: 'm10 5 1.9 5.1L17 12l-5.1 1.9L10 19l-1.9-5.1L3 12l5.1-1.9L10 5Zm8-3 .9 2.1L21 5l-2.1.9L18 8l-.9-2.1L15 5l2.1-.9L18 2Zm0 14 .9 2.1L21 19l-2.1.9L18 22l-.9-2.1L15 19l2.1-.9L18 16Z',
+  days: 'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Zm2 2v5h5v-5H7Z',
+  notes: 'M5 3h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 10h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z',
+  doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z',
+  play: 'M8 5v14l11-7L8 5Z',
+  moon: 'M12.3 2a9.5 9.5 0 0 0 9.2 13.5A10 10 0 1 1 12.3 2Z',
+  back: 'M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12l4.6-4.6Z',
+  close: 'M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z',
+  add: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z',
+};
+const bars = [5, 9, 13, 8, 16, 11, 18, 13, 20, 12, 9, 17, 14, 20, 11, 15, 8, 12, 17, 10, 6, 9, 5];
+---
+<svg class="ckit" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-dusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F9BE7C" /><stop offset=".55" stop-color="#DC7657" /><stop offset="1" stop-color="#8C4A5C" /></linearGradient>
+    <linearGradient id="g-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5FA3D3" /><stop offset="1" stop-color="#D8ECF3" /></linearGradient>
+    <linearGradient id="g-green" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C5DB9A" /><stop offset="1" stop-color="#3F6B52" /></linearGradient>
+    <radialGradient id="g-tart" cx=".45" cy=".4"><stop offset="0" stop-color="#FFE08A" /><stop offset=".7" stop-color="#F0AE3C" /><stop offset="1" stop-color="#C9741F" /></radialGradient>
+  </defs>
+  {Object.entries(icons).map(([k, d]) => <symbol id={`c-${k}`} viewBox="0 0 24 24"><path d={d} /></symbol>)}
+  <symbol id="c-pill" viewBox="0 0 24 14"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 0 14H7A7 7 0 0 1 7 0Zm5 2.6v8.8h5a4.4 4.4 0 0 0 0-8.8h-5Z" /></symbol>
+  <symbol id="c-wave" viewBox="0 0 92 24">{bars.map((h, i) => <rect x={i * 4} y={12 - h / 2} width="2.4" height={h} rx="1.2" />)}</symbol>
+  <symbol id="c-stat" viewBox="0 0 54 14"><path d="M0 9h2.5v4H0zM4 6h2.5v7H4zM8 3h2.5v10H8zM12 0h2.5v13H12zM27 1.5c3 0 5.8 1.2 8 3l-1.6 2A10 10 0 0 0 27 4a10 10 0 0 0-6.4 2.5l-1.6-2c2.2-1.8 5-3 8-3Zm0 5c1.8 0 3.4.6 4.7 1.7L27 13.8l-4.7-5.6A7.4 7.4 0 0 1 27 6.5ZM44 1.5h2V0h3v1.5h2V14h-7z" /></symbol>
+  {/* Lisbon from the viewpoint */}
+  <symbol id="p-view" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><path fill="url(#g-dusk)" d="M0 0h160v100H0z" /><circle cx="112" cy="36" r="10" fill="#FFE6B0" /><path d="M0 26q20-5 44-1t50-2" stroke="#FFD9A6" stroke-width="2" opacity=".5" fill="none" /><path d="M0 60h160v14H0z" fill="#F2A878" opacity=".75" /><path d="M0 57q26-9 52-4t44 1 64-5v14H0z" fill="#8E4B5C" /><path d="M20 57V40m-7 5q7-9 14 0m18 12V42m-6 5q6-8 12 0M8 50q12-10 38-4" stroke="#6D3950" stroke-width="1.5" fill="none" /><path d="M0 100V76l14-7 12 6 10-8 13 9 12-10 14 10 11-7 15 9 12-8 13 8 10-7 14 7 10-5v27z" fill="#5A3049" /><path d="M0 100V88l18-8 16 8 18-9 17 10 20-10 16 9 20-10 17 10 18-7v19z" fill="#3E2440" /><g fill="#FFC77E"><path d="M10 80h3v4h-3zM40 78h3v4h-3zM62 76h3v4h-3zM98 78h3v4h-3zM128 79h3v4h-3zM24 90h3v4h-3zM54 91h3v4h-3zM86 90h3v4h-3zM116 92h3v4h-3zM144 91h3v4h-3z" /></g></symbol>
+  {/* Pastéis de nata */}
+  <symbol id="p-food" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><path fill="#4E7D93" d="M0 0h160v100H0z" /><g stroke="#E9EFEA" stroke-width="3" fill="none" opacity=".5"><path d="m0 20 20-20m0 0 20 20-20 20L0 20m40 0L60 0l20 20-20 20-20-20m40 0 20-20 20 20-20 20-20-20m40 0 20-20 20 20-20 20-20-20M0 100l20-20 20 20m0 0 20-20 20 20m0 0 20-20 20 20m0 0 20-20 20 20" /></g><ellipse cx="80" cy="60" rx="66" ry="32" fill="#2B3E48" opacity=".4" /><ellipse cx="80" cy="56" rx="66" ry="32" fill="#FBF7EE" /><ellipse cx="80" cy="56" rx="50" ry="23" fill="#EDE5D5" />{[[56, 50], [98, 46], [80, 64]].map(([x, y]) => <g transform={`translate(${x} ${y})`}><path d="M-20 0 -15 13Q0 20 15 13L20 0Z" fill="#B9742F" /><path d="m-16 4 3 9m3-7 2 9m5-8v9m5-9-1 9m6-10-2 9" stroke="#8C4F18" stroke-width="1.5" /><ellipse rx="20" ry="9.5" fill="#DFA252" /><ellipse rx="16.5" ry="7" fill="url(#g-tart)" /><path d="M-8-2q3-3 7-1t5 3q-6 3-9 1t-3-3Zm14-1 4 1-3 2z" fill="#7A3B12" opacity=".8" /></g>)}</symbol>
+  {/* From the plane window */}
+  <symbol id="p-fly" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><path fill="url(#g-sky)" d="M0 0h160v100H0z" /><path d="M0 62q40-8 80-4t80-4v46H0z" fill="#4C93A8" /><path d="M0 76q36-10 62-2t52 6 46-8v28H0z" fill="#CFA56F" /><path d="M0 84q36-8 62-2t52 6 46-6v18H0z" fill="#A56F49" /><g fill="#fff" opacity=".9"><path d="M14 40a7 7 0 0 1 12-5 10 10 0 0 1 18 2 6 6 0 0 1 2 11H18a6 6 0 0 1-4-8ZM96 24a6 6 0 0 1 10-4 8 8 0 0 1 15 2 5 5 0 0 1 1 9h-23a5 5 0 0 1-3-7Z" /></g><path d="M160 58 74 47l-8-11 6-1 12 8 76 1z" fill="#EEF3F5" /><path d="M160 58 74 47l86 3z" fill="#A9BAC4" /><path d="m66 36 6-1 12 8-8-1z" fill="#C4452F" /></symbol>
+  {/* Tram 28 */}
+  <symbol id="p-tram" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><path fill="#E8D8C3" d="M0 0h160v100H0z" /><path d="M0 0h42v72H0z" fill="#D99A78" /><path d="M118 0h42v72h-42z" fill="#7FA9A8" /><g fill="#fff" opacity=".85"><path d="M8 14h11v18H8zM25 14h11v18H25zM8 44h11v18H8zM126 12h11v18h-11zM143 12h11v18h-11zM143 42h11v18h-11z" /></g><path d="M0 72h160v28H0z" fill="#8B8078" /><path d="m66 100 8-22m20 22-6-22" stroke="#C9C2BB" stroke-width="2" /><path d="M80 14V4M0 6l160-4" stroke="#4A4340" stroke-width="1.2" /><rect x="52" y="16" width="56" height="66" rx="7" fill="#F2B91D" /><path d="M52 24a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8z" fill="#FFF3D2" /><path d="M58 30h12v20H58zM73 30h14v20H73zM90 30h12v20H90z" fill="#3B5864" /><path d="M60 32h5l-5 9zM75 32h6l-6 10z" fill="#A9C6CC" /><path d="M52 56h56v3H52z" fill="#fff" /><rect x="70" y="18" width="20" height="8" rx="2" fill="#2B2320" /><text x="80" y="25" text-anchor="middle" font-size="7.5" font-weight="700" font-family="Roboto, sans-serif" fill="#FFD66B">28</text><circle cx="80" cy="67" r="4" fill="#FFF7DB" /><path d="M54 78h52v6H54z" fill="#4A3A24" /></symbol>
+  {/* Basil, lemon, bowl */}
+  <symbol id="p-cook" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><path fill="url(#g-green)" d="M0 0h160v100H0z" /><ellipse cx="80" cy="60" rx="52" ry="26" fill="#1F3D30" opacity=".3" /><ellipse cx="80" cy="54" rx="50" ry="27" fill="#F6F1E4" /><ellipse cx="80" cy="52" rx="41" ry="20" fill="#E3C46E" /><path d="M46 52q14-14 30 0t34-2M50 60q16-12 30 0t30-4M54 44q14-8 26 2t28-4" stroke="#F7E3A6" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M72 46q2-14 16-14-1 13-16 14Zm-2 2q-13-2-17-13 14-1 17 13Zm3 2q12 0 16 11-13 1-16-11Z" fill="#4C8A3F" /><circle cx="60" cy="58" r="5" fill="#C8402C" /><circle cx="103" cy="45" r="5" fill="#C8402C" /></symbol>
+</svg>
+<style is:global>
+  .ckit { position: absolute; }
+  /* One set of parts for the hero phone, the feed and days phone, and the bench */
+  .cx { --e: #9D5534; background: #FAFAFA; color: #211A17; font: 400 14px/1.45 Roboto, system-ui, sans-serif; text-align: left; }
+  .cx svg { fill: currentColor; flex: none; display: block; } .cx .i { width: 1.25em; height: 1.25em; }
+  .cx .stat { display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 12.5px; padding: 0 8px; } .cx .stat svg { width: 46px; height: 12px; }
+  .cx .top { display: flex; align-items: center; gap: 8px; color: var(--e); font: 700 23px/1 'Google Sans Flex', 'Google Sans', Roboto, sans-serif; } .cx .top > svg:first-child { width: 22px; height: 13px; } .cx .top .i { width: 20px; height: 20px; color: #5C463C; } .cx .top > svg:nth-of-type(2) { margin-left: auto; }
+  .cx .lb { display: flex; align-items: center; gap: 6px; font: 500 12px/1 Roboto, sans-serif; text-transform: uppercase; color: #5C463C; } .cx .lb svg { width: 14px; height: 14px; color: var(--e); }
+  .cx .cc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; background: #F3F2F1; border: 1px solid #D7C8C1; border-radius: 18px; padding: 11px; min-width: 0; overflow-wrap: anywhere; }
+  .cx .cc b { font: 700 16.5px/1.2 'Google Sans Flex', 'Google Sans', Roboto, sans-serif; letter-spacing: -.005em; } .cx .cc p { white-space: pre-line; font-size: 13.5px; line-height: 1.42; } .cx mark { background: #F2CDB8; color: inherit; border-radius: 3px; }
+  .cx .pic { width: 100%; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden; }
+  .cx .file { display: inline-flex; align-items: center; gap: 6px; justify-self: start; max-width: 100%; border: 1px solid #C9BBB3; border-radius: 9px; padding: 5px 9px 5px 7px; font-weight: 500; font-size: 12px; line-height: 1.3; text-decoration: none; } .cx .file svg { width: 15px; height: 15px; color: var(--e); }
+  .cx .aud { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 500; color: #5C463C; } .cx .aud .pl { width: 30px; height: 30px; border-radius: 50%; background: var(--e); color: #fff; display: grid; place-items: center; flex: none; } .cx .aud .pl svg { width: 17px; height: 17px; } .cx .aud .wv { flex: 1 1 0; min-width: 0; height: 20px; color: var(--e); }
+  .cx .ft { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: #6F5A50; } .cx .ft .ty { display: flex; gap: 4px; } .cx .ft .ty i { width: 20px; height: 20px; border-radius: 50%; background: #E6E1DE; display: grid; place-items: center; } .cx .ft .ty svg { width: 12px; height: 12px; } .cx .ft span:last-child { margin-left: auto; }
+  .cx .kd { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; color: #5C463C; } .cx .kd svg { width: 13px; height: 13px; color: #211A17; }
+  .cx .dnav { display: flex; justify-content: center; gap: 8px; } .cx .dnav > span:first-child { display: flex; background: #EDE8E6; border-radius: 99px; padding: 5px; box-shadow: 0 2px 7px rgba(40,20,10,.3); } .cx .dnav > span:first-child > * { display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border-radius: 99px; font-weight: 500; font-size: 13.5px; color: #5C463C; } .cx .dnav .at { background: #F2E1D9; color: #211A17 !important; } .cx .dnav .i { width: 18px; height: 18px; } .cx .dnav .plus { width: 52px; height: 52px; border-radius: 16px; background: #EEEBD9; display: grid; place-items: center; box-shadow: 0 2px 7px rgba(40,20,10,.3); } .cx .dnav .plus svg { width: 22px; height: 22px; }
+  .cx .td { color: var(--e); font-weight: 500; font-size: 11.5px; } .cx .dd { font: 700 18px/1.2 'Google Sans Flex', 'Google Sans', Roboto, sans-serif; letter-spacing: -.01em; }
+</style>

@@ -7,7 +7,7 @@ interface Props { title: string; description?: string; current?: 'home' | 'proje
 const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', current = theme === 'home' ? 'home' : 'projects', extraFonts } = Astro.props;
 // Each project uses the typeface of the product itself. Bricolage stays everywhere for the shared header and footer.
 const type = {
-  home: 'family=Geist:wght@400;600',
+  home: 'family=Geist:wght@400;600&family=Google+Sans+Flex:wght,ROND@700,100&family=Roboto:wght@400;500;700',
   coil: 'family=Inter:wght@400;600;700',
   simhud: 'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600',
   latent: 'family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600',

@@ -13,7 +13,7 @@ const mats = [
   <div class="ht"><h1>Heinz-Assist</h1><p class="lede">A ketchup bottle stand anyone can pour with, printable at home.</p>
     <div class="keys"><button class="key" type="button" id="pour">Hold to pour</button><button class="key wipe" type="button" id="wipe" hidden>Clean plate</button></div>
     <p class="note" id="say" aria-live="polite">No squeezing. The stand holds the angle.</p></div>
-  <div class="serve"><div class="plate" aria-hidden="true"><i class="pool" id="pool"></i></div><i class="stream" id="stream" aria-hidden="true"></i><img src="/bench/ketchup.webp" width="427" height="731" alt="The final red stand holding a ketchup bottle at a pouring angle" id="bottle" /><p class="cap">AI-generated concept image</p></div>
+  <div class="serve"><img src="/bench/ketchup.webp" width="427" height="731" alt="The final red stand holding a ketchup bottle at a pouring angle" id="bottle" /><div class="plate" aria-hidden="true"><i class="pool" id="pool"></i></div><i class="stream" id="stream" aria-hidden="true"></i><p class="cap">AI-generated concept image</p></div>
 </div></section>
 <Dock items={[['summary', 'Summary'], ['pump', 'Not a pump'], ['tries', 'First tries'], ['test', 'Testing'], ['fix', 'The fix'], ['ahead', 'Next']]} />
 <div class="wrap">
@@ -59,12 +59,7 @@ const mats = [
   <h2>Softer where it grips</h2>
   <p>We rounded every corner and swapped the material. Try both.</p>
   <div class="mats">{mats.map((m) => <div class="mat-t" data-m={m.id}>
-    <svg viewBox="0 -76 300 322" aria-hidden="true">
-      <g class="btl"><path d="M112 8h76a14 14 0 0 1 14 14v72c0 14-8 20-8 34s8 20 8 34a52 40 0 0 1-104 0c0-14 8-20 8-34s-8-20-8-34V22a14 14 0 0 1 14-14Z" fill="#8E1A10" /><path d="M118 30h64l8 12v44l-14 14h-52l-14-14V42Z" fill="#F4EDD6" /><path d="M128 52h44M132 64h36M138 76h24" stroke="#2B1511" stroke-width="5" /></g>
-      <path class="body" d="M70 168h160v74H70Z" />
-      <path class="scoop" d="M92 168a58 44 0 0 0 116 0Z" />
-      <g class="arm l"><path d="M72 172V92l26-10 6 12-14 10v68Z" /></g><g class="arm r"><path d="M228 172V92l-26-10-6 12 14 10v68Z" /></g>
-    </svg>
+    <div class="film" role="img" aria-label={m.id === 'pla' ? 'The stand printed in rigid PLA' : 'The stand printed in flexible TPU, with rounded edges'}><img src={`/bench/stand-${m.id}.webp`} width="7840" height="560" alt="" /></div>
     <h3>{m.name}</h3><p class="st" aria-live="polite">{m.hint}</p>
     <button class="key" type="button" aria-label={`${m.key}, ${m.name}`}>{m.key}</button>
   </div>)}</div>
@@ -87,21 +82,18 @@ const mats = [
 <style>
   .h { padding-block: 40px 56px; display: grid; gap: 24px 48px; } .hero h1 { font-size: clamp(60px, 11.4vw, 160px); line-height: .86; color: var(--accent); }
   .ht .keys { margin-top: 30px; } .key { font-size: 18px; } .ht .note { margin-top: 18px; min-height: 1.5em; font-size: 18px; } .wipe { background: #fff; box-shadow: 0 5px 0 #D3B98F; }
-  .serve { position: relative; width: min(58vw, 330px); margin: 0 auto 62px; } .serve img { position: relative; width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .14s; } .serve.on img { transform: scale(1.015, .98); }
-  .plate { position: absolute; left: -26%; bottom: -8%; width: 108%; aspect-ratio: 2.5; border-radius: 50%; background: radial-gradient(ellipse at 50% 46%, #FFFDF8 0 57%, #E9DFD0 58% 60%, #FBF5EA 61%); box-shadow: 0 10px 22px -4px rgba(90,50,10,.4); }
-  .pool { position: absolute; left: 49%; top: 50%; width: calc(var(--p, 0) * 60%); aspect-ratio: 2.5; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse at 36% 28%, #EE5A46 0 5%, #C4200F 26%, #A3140A 78%, #8C0E07); }
-  .stream { position: absolute; z-index: 1; left: 27%; top: 79%; width: 4.2%; height: 19%; translate: -50% 0; border-radius: 0 0 9px 9px; background: linear-gradient(90deg, #8C0E07, #DE3A26 40%, #8C0E07); transform: scaleY(0); transform-origin: bottom; transition: transform .16s ease-in; } .on .stream { transform: none; transform-origin: top; }
-  .cap { position: absolute; right: -4px; bottom: -72px; font-size: 15px; color: var(--muted); }
+  .serve { container-type: inline-size; position: relative; width: min(46vw, 330px); margin: 0 auto; } .serve img { position: relative; margin-bottom: 38cqw; width: 100%; height: auto; transform-origin: 50% 100%; transition: transform .14s; } .serve.on img { transform: scale(1.015, .98); }
+  /* The plate stands in front of the stand, centred under the cap (25% across) */
+  .plate { position: absolute; left: -23%; bottom: 0; width: 96%; aspect-ratio: 2.5; border-radius: 50%; background: radial-gradient(ellipse at 50% 46%, #FFFDF8 0 57%, #E9DFD0 58% 60%, #FBF5EA 61%); box-shadow: 0 10px 22px -4px rgba(90,50,10,.4); }
+  .pool { position: absolute; left: 50%; top: 50%; width: calc(var(--p, 0) * 56%); aspect-ratio: 2.5; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse at 36% 28%, #EE5A46 0 5%, #C4200F 26%, #A3140A 78%, #8C0E07); }
+  .stream { position: absolute; z-index: 1; left: 25%; bottom: 18.6cqw; width: 4.2%; height: 54cqw; margin-left: -2.1%; border-radius: 0 0 9px 9px; background: linear-gradient(90deg, #8C0E07, #DE3A26 40%, #8C0E07); transform: scaleY(0); transform-origin: bottom; transition: transform .16s ease-in; } .on .stream { transform: none; transform-origin: top; }
+  .cap { position: absolute; right: -4px; bottom: 0; text-align: right; max-width: 6.5em; line-height: 1.3; font-size: 15px; color: var(--muted); }
   .pic.pad { padding: 14px; } .pts.one { grid-template-columns: 1fr; } .shot { width: 100%; height: auto; border-radius: 10px; }
-  .mats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; } .mat-t { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 2.6vw, 32px); display: flex; flex-direction: column; align-items: flex-start; }
-  .mat-t svg { width: 100%; max-width: 380px; align-self: center; overflow: visible; margin-block: 0 14px; } .mat-t h3 { font-size: clamp(22px, 2.6vw, 32px); } .st { min-height: 3em; margin-bottom: 8px; color: var(--muted); } .mat-t .key { margin-top: auto; }
-  .body, .arm path { fill: #D02A20; } .scoop { fill: #9C1A12; } [data-m="tpu"] .body { d: path("M88 168h124a18 18 0 0 1 18 18v38a18 18 0 0 1-18 18H88a18 18 0 0 1-18-18v-38a18 18 0 0 1 18-18Z"); }
-  .btl { transform: translateY(-80px); transition: transform .5s cubic-bezier(.5,0,.8,.6); } .arm { transform-box: fill-box; transition: transform .22s .24s; } .arm.l { transform-origin: 20% 100%; } .arm.r { transform-origin: 80% 100%; }
-  .in .btl { transform: translateY(6px); transition: transform .5s cubic-bezier(.3,0,.3,1); }
-  [data-m="tpu"].in .arm.l { animation: flexl .75s; } [data-m="tpu"].in .arm.r { animation: flexr .75s; } @keyframes flexl { 0%, 20%, 100% { transform: none; } 55% { transform: rotate(-17deg); } 82% { transform: rotate(3deg); } } @keyframes flexr { 0%, 20%, 100% { transform: none; } 55% { transform: rotate(17deg); } 82% { transform: rotate(-3deg); } }
-  [data-m="pla"].in .arm.l { transform: translate(-46px, 58px) rotate(-96deg); transition: transform .5s .26s cubic-bezier(.3,0,.8,.7); } [data-m="pla"].in .arm.r { transform: translate(44px, 60px) rotate(112deg); transition: transform .55s .28s cubic-bezier(.3,0,.8,.7); }
-  [data-m="pla"].in .btl { transform: translateY(6px) rotate(5deg); transform-origin: 150px 190px; }
+  .mats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; } .mat-t { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: clamp(14px, 2.6vw, 32px); display: flex; flex-direction: column; align-items: flex-start; }
+  .film { min-width: 0; width: 100%; max-width: 440px; aspect-ratio: 1; align-self: center; overflow: hidden; margin-block: -8px 6px; } .film img { height: 100%; width: auto; max-width: none; transform: translateX(calc(var(--f, 0) / 14 * -100%)); }
+  .mat-t h3 { font-size: clamp(22px, 2.6vw, 32px); } .st { min-height: 3em; margin-bottom: 8px; color: var(--muted); } .mat-t .key { margin-top: auto; }
   .two { display: grid; gap: 26px 56px; margin-top: 36px; align-items: center; } .two .pic { background: #fff; border-radius: 10px; } .two .pic img { width: 100%; height: auto; } .two .big { margin: 0; }
+  @media (max-width: 799px) { .serve { margin-bottom: 34px; } .cap { right: auto; left: -23%; width: 146%; max-width: none; bottom: -40px; text-align: center; } }
   @media (min-width: 800px) { .h { grid-template-columns: 7fr 5fr; align-items: center; } .two { grid-template-columns: 1fr 1fr; } }
 </style>
 <script>
@@ -112,6 +104,17 @@ const mats = [
   const set = () => pool.style.setProperty('--p', String(Math.sqrt(v)));
   hold($('pour'), () => { serve.classList.add('on'); wipe.hidden = false; buzz(10); let last = performance.now() + 150; const f = (n: number) => { if (n > last) { v = Math.min(1, v + ((n - last) / 1000) * 0.18); last = n; set(); if (v >= 1) $('say').textContent = "That's plenty of ketchup."; } raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); log('pour', () => 'Poured ketchup, no squeezing'); }, () => { cancelAnimationFrame(raf); serve.classList.remove('on'); });
   wipe.addEventListener('click', () => { v = 0; set(); wipe.hidden = true; $('say').textContent = 'No squeezing. The stand holds the angle.'; $('pour').focus({ preventScroll: true }); });
-  document.querySelectorAll<HTMLElement>('.mat-t').forEach((m) => { const b = m.querySelector('button')!, st = m.querySelector('.st')!, pla = m.dataset.m === 'pla', hint = st.textContent!; b.addEventListener('click', () => { const on = m.classList.toggle('in'); b.textContent = on ? (pla ? 'Print another' : 'Take it out') : 'Push the bottle in'; b.removeAttribute('aria-label'); st.textContent = on ? (pla ? 'Snap. The arms are too brittle for a tight fit.' : 'The arms bend, then hug the bottle.') : hint; if (on) setTimeout(() => buzz(pla ? [20, 30, 60] : 12), 280); log(pla ? 'snap' : 'flex', () => (pla ? 'Snapped the arms off a ketchup stand' : 'Fitted a bottle in the softer stand')); }); });
+  // Each material is a short film of the real CAD, played forwards to push the bottle in and back to take it out
+  const LAST = 13, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('.mat-t').forEach((m) => {
+    const b = m.querySelector('button')!, st = m.querySelector('.st')!, film = m.querySelector<HTMLElement>('.film')!, pla = m.dataset.m === 'pla', hint = st.textContent!; let on = false, at = 0, raf = 0;
+    const to = (goal: number) => { cancelAnimationFrame(raf); if (calm.matches) { at = goal; film.style.setProperty('--f', String(at)); return; } const from = at, t0 = performance.now(), ms = Math.abs(goal - from) * 62; const f = (n: number) => { const t = Math.min(1, Math.max(0, (n - t0) / ms)); at = Math.round(from + (goal - from) * t); film.style.setProperty('--f', String(at)); if (t < 1) raf = requestAnimationFrame(f); }; if (ms) raf = requestAnimationFrame(f); };
+    b.addEventListener('click', () => {
+      on = !on; if (!on && pla) { cancelAnimationFrame(raf); at = 0; film.style.setProperty('--f', '0'); } else to(on ? LAST : 0); // a snapped print can't be un-snapped, only replaced
+      b.textContent = on ? (pla ? 'Print another' : 'Take it out') : 'Push the bottle in'; b.removeAttribute('aria-label');
+      st.textContent = on ? (pla ? 'Snap. The arms are too brittle for a tight fit.' : 'The arms bend, then hug the bottle.') : hint;
+      if (on) { setTimeout(() => buzz(pla ? [20, 30, 60] : 12), 280); log(pla ? 'snap' : 'flex', () => (pla ? 'Snapped the arms off a ketchup stand' : 'Fitted a bottle in the softer stand')); }
+    });
+  });
 </script>
 </Bench>

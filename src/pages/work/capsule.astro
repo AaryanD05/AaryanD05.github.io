@@ -4,6 +4,7 @@ import Summary from '../../components/Summary.astro';
 import Dock from '../../components/Dock.astro';
 import Stats from '../../components/Stats.astro';
 import Next from '../../components/Next.astro';
+import Kit from '../../components/CapsuleKit.astro';
 const heard = [
   ['"How is this different from Keep?"', 'The grid and top search bar looked like a clone. I moved navigation to the bottom, raised the capture button and made cards show what each note holds.'],
   ['Asked for colours, pins and checklists', "Mostly workarounds for search they didn't trust yet. I fixed retrieval instead."],
@@ -26,22 +27,22 @@ const found = [
   ['Streaks cause guilt', 'No streaks. Empty days stay plain grey'],
   ['On-device AI only works on some phones', 'Everything works without AI. Evening prompts come from templates'],
 ];
-// One day's captures, for the feed / days switch. [text, time, day]
-const caps: [string, string, string][] = [
-  ['Pastéis de nata before the tram. Still warm.', '8:12', 'Wed'], ['Check-out is 11, leave bags at desk', '10:40', 'Thu'], ['Ask about the hinge', '9:05', 'Mon'],
-  ['The whole city in one look', '13:40', 'Wed'], ['Landed. The Tejo looks like the sea from up here.', '16:20', 'Mon'], ['Voice note, 0:42', '18:05', 'Wed'],
-];
 ---
 <Bench title="Capsule | Aaryan Dwivedi" description="Capture anything, find it later, and keep it on your phone." theme="capsule">
+<Kit />
 <section class="hero"><div class="wrap h">
   <div class="ht"><h1><svg viewBox="0 0 24 14" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 0 14H7A7 7 0 0 1 7 0Zm5 2.6v8.8h5a4.4 4.4 0 0 0 0-8.8h-5Z" /></svg>Capsule</h1>
     <p class="lede">Capture anything, find it later, and keep it on your phone.</p>
     <div class="demo"><p class="dt">Search it by what you mean</p>
       <div class="keys" id="asks"><button class="key" type="button">passport stuff</button><button class="key" type="button">somewhere with a view</button><button class="key" type="button">locked out</button><button class="key" type="button">tram</button></div>
       <p class="note">Or type your own. Matches here are hand-picked for the demo. The app uses a small model on the phone.</p></div></div>
-  <div class="phone" role="group" aria-label="Interactive demo of Capsule's search">
-    <form id="sf"><label class="vh" for="q">Search Capsule</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3a6.5 6.5 0 0 1 5.2 10.4l5.4 5.5-1.4 1.4-5.5-5.4A6.5 6.5 0 1 1 9.5 3Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" /></svg><input id="q" type="search" autocomplete="off" placeholder="Search" enterkeyhint="search" /></form>
+  <div class="phone cx" role="group" aria-label="Interactive demo of Capsule's search">
+    <div class="stat" aria-hidden="true"><span>9:41</span><svg><use href="#c-stat" /></svg></div>
+    <div class="top" aria-hidden="true"><svg><use href="#c-pill" /></svg>Capsule<svg class="i"><use href="#c-archive" /></svg><svg class="i"><use href="#c-dots" /></svg></div>
+    <form id="sf"><label class="vh" for="q">Search your notes</label><svg class="i" aria-hidden="true"><use href="#c-search" /></svg><input id="q" type="search" autocomplete="off" placeholder="Search your notes" enterkeyhint="search" /><button type="button" id="qx" aria-label="Clear search" hidden><svg class="i" aria-hidden="true"><use href="#c-close" /></svg></button></form>
+    <div class="chips" role="group" aria-label="Filter by type">{[['text', 'Text'], ['image', 'Image'], ['audio', 'Audio'], ['doc', 'File']].map(([k, n]) => <button type="button" data-k={k} aria-pressed="false"><svg class="i" aria-hidden="true"><use href={`#c-${k}`} /></svg>{n}</button>)}</div>
     <div class="res" id="res" aria-live="polite"></div>
+    <div class="dnav" aria-hidden="true"><span><span><svg class="i"><use href="#c-days" /></svg>Days</span><span class="at"><svg class="i"><use href="#c-notes" /></svg>Notes</span></span><span class="plus"><svg><use href="#c-add" /></svg></span></div>
   </div>
 </div></section>
 <Dock items={[['summary', 'Summary'], ['v1', 'Version one'], ['testing', 'Testing'], ['pivot', 'The pivot'], ['days', 'The redesign'], ['trade', 'Tradeoffs'], ['ahead', 'Next']]} />
@@ -56,9 +57,9 @@ const caps: [string, string, string][] = [
   <h2>Dump and retrieve</h2>
   <p>It grew out of a university project about an always-listening device. That was too invasive, so capture became a choice, and the job was making it fast. One rule: you never organise anything.</p>
   <div class="rail shots" style="--ar: 720 / 1600" tabindex="0" role="group" aria-label="Capsule version one">
-    <figure><div class="pic"><img src="/images/capsule-v1-feed.png" alt="Capsule v1 home: notes as cards in a two-column grid" loading="lazy" /></div><figcaption>Everything in one feed</figcaption></figure>
-    <figure><div class="pic"><img src="/images/capsule-v1-capture.png" alt="Capsule v1 capture sheet with text, voice, camera and attachments" loading="lazy" /></div><figcaption>One sheet for any capture</figcaption></figure>
-    <figure><div class="pic"><img src="/images/capsule-v1-search.png" alt="Searching 'vacation' finds the Japan Trip note, though it never says vacation" loading="lazy" /></div><figcaption>"Vacation" finds Japan Trip</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-v1-feed.png" alt="Capsule v1 home: notes as cards in a two-column grid" /></div><figcaption>Everything in one feed</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-v1-capture.png" alt="Capsule v1 capture sheet with text, voice, camera and attachments" /></div><figcaption>One sheet for any capture</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-v1-search.png" alt="Searching 'vacation' finds the Japan Trip note, though it never says vacation" /></div><figcaption>"Vacation" finds Japan Trip</figcaption></figure>
   </div>
   <dl class="pts four">
     <div><dt>Voice</dt><dd>The phone's own recogniser, or Vosk if it has none. The 1 GB accurate model is opt-in.</dd></div>
@@ -76,12 +77,18 @@ const caps: [string, string, string][] = [
 </section>
 
 <section class="sec" id="pivot">
-  <h2>Why it became a journal</h2>
-  <p>I mostly used it to journal, and every quick capture cluttered the feed. People remember by time, and the feed had no idea of days. Same six captures, two ways to keep them:</p>
-  <div class="keys sw" role="group" aria-label="How the captures are organised"><button class="key" type="button" id="b-feed" aria-pressed="true">As a feed</button><button class="key" type="button" id="b-days" aria-pressed="false">As days</button></div>
-  <ul class="board feed" id="board">{caps.map(([t, h, d], i) => <li data-d={d} data-h={h} style={`--o: ${i}`}><time>{h}</time><p>{t}</p></li>)}
-    {['Mon', 'Wed', 'Thu'].map((d) => <li class="day" data-day={d}>{{ Mon: 'Monday', Wed: 'Wednesday', Thu: 'Thursday' }[d]}</li>)}</ul>
-  <p class="note" id="boardsay" aria-live="polite">One pile, and no idea what belongs together.</p>
+  <div class="piv"><div><h2>Why it became a journal</h2>
+    <p>I mostly used it to journal, and every quick capture cluttered the feed. People remember by time, and the feed had no idea of days. Same six captures, two ways to keep them:</p>
+    <div class="keys sw" role="group" aria-label="How the captures are organised"><button class="key" type="button" id="b-feed" aria-pressed="true">As a feed</button><button class="key" type="button" id="b-days" aria-pressed="false">As days</button></div>
+    <p class="note" id="boardsay" aria-live="polite">One pile, and no idea what belongs together.</p></div>
+  <div class="phone cx two feed" id="two" role="group" aria-label="The same six captures in the app">
+    <div class="stat" aria-hidden="true"><span>9:41</span><svg><use href="#c-stat" /></svg></div>
+    <div class="fh" aria-hidden="true"><div class="top"><svg><use href="#c-pill" /></svg>Capsule<svg class="i"><use href="#c-archive" /></svg><svg class="i"><use href="#c-dots" /></svg></div><div class="fake"><svg class="i"><use href="#c-search" /></svg>Search your notes</div><p class="lb"><svg><use href="#c-clock" /></svg>Earlier</p></div>
+    <div class="dh"><p class="td" id="td">Today</p><p class="dd" id="dd">Wednesday, 11 November</p>
+      <div class="wk" role="group" aria-label="Pick a day">{[...'MTWTFSS'].map((d, i) => <button type="button" data-n={9 + i} disabled={i > 2} aria-label={['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i] + ` ${9 + i}`}><small>{d}</small>{9 + i}</button>)}</div></div>
+    <ul class="board" id="board"></ul>
+    <div class="dnav" aria-hidden="true"><span><span class="nd"><svg class="i"><use href="#c-days" /></svg>Days</span><span class="nn"><svg class="i"><use href="#c-notes" /></svg>Notes</span></span><span class="plus"><svg><use href="#c-add" /></svg></span></div>
+  </div></div>
   <p class="big">Journals can't hold a trip folder. Note apps never bring anything back. Organised by day, Capsule could do both.</p>
   <details class="more"><summary>The five apps I compared</summary><div class="tw"><table><thead><tr><th scope="col">App</th><th scope="col">Reason to come back</th><th scope="col">Lesson</th></tr></thead><tbody>{apps.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div></details>
 </section>
@@ -90,10 +97,10 @@ const caps: [string, string, string][] = [
   <h2>Designing around the day</h2>
   <p>Two places now. <strong>Days</strong> takes quick, untitled moments. <strong>Notes</strong> holds titled bundles you can share, like a trip folder, and a dated note shows up on Today while its dates are on.</p>
   <div class="rail shots app" tabindex="0" role="group" aria-label="Capsule redesign">
-    <figure><div class="pic"><img src="/images/capsule-today-reflected.png" alt="Today after reflecting: the evening reflection pinned above the day's moments" loading="lazy" /></div><figcaption>Today</figcaption></figure>
-    <figure><div class="pic"><img src="/images/capsule-notes.png" alt="Notes feed: pinned and earlier notes as cards" loading="lazy" /></div><figcaption>Notes</figcaption></figure>
-    <figure><div class="pic"><img src="/images/capsule-capture-shortcut.png" alt="Capture sheet opened over another app, with a photo, voice clip and text" loading="lazy" /></div><figcaption>Capture, over any app</figcaption></figure>
-    <figure><div class="pic"><img src="/images/capsule-reflect.png" alt="Reflect screen: a mood rating and two short prompts about the day" loading="lazy" /></div><figcaption>Reflect</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-today-reflected.png" alt="Today after reflecting: the evening reflection pinned above the day's moments" /></div><figcaption>Today</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-notes.png" alt="Notes feed: pinned and earlier notes as cards" /></div><figcaption>Notes</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-capture-shortcut.png" alt="Capture sheet opened over another app, with a photo, voice clip and text" /></div><figcaption>Capture, over any app</figcaption></figure>
+    <figure><div class="pic"><img src="/images/capsule-reflect.png" alt="Reflect screen: a mood rating and two short prompts about the day" /></div><figcaption>Reflect</figcaption></figure>
   </div>
   <dl class="pts three">
     <div><dt>Capture</dt><dd>Moments save straight to today, so the common path has no decisions.</dd></div>
@@ -129,69 +136,93 @@ const caps: [string, string, string][] = [
   .h { display: grid; gap: 40px 64px; padding-block: 34px 52px; }
   .ht h1 { color: var(--accent); font-size: clamp(60px, 11vw, 150px); display: flex; align-items: center; gap: .16em; line-height: 1; } .ht h1 svg { width: .72em; fill: currentColor; }
   .demo { margin-top: 32px; } .dt { font-weight: 700; margin-bottom: 12px; } .demo .note { margin-top: 18px; max-width: 34em; }
-  .phone { width: min(100%, 340px); aspect-ratio: 376 / 700; margin-inline: auto; background: #FAFAFA; border-radius: 40px; box-shadow: 0 0 0 9px #14100E; padding: 26px 16px 0; overflow: hidden; display: flex; flex-direction: column; }
-  form { display: flex; align-items: center; gap: 10px; background: #E8E5E3; border-radius: 99px; padding: 0 16px; } form svg { width: 22px; fill: #644B40; flex: none; } input { flex: 1; min-width: 0; height: 50px; border: 0; background: none; font: 400 17px Roboto, sans-serif; color: inherit; outline: 0; } form:focus-within { outline: 3px solid var(--key); outline-offset: 2px; }
-  .res { flex: 1; overflow-y: auto; margin-top: 6px; padding-bottom: 20px; scrollbar-width: none; font-size: 15px; line-height: 1.42; }
-  .res :global(h3) { font: 700 14px Roboto, sans-serif; letter-spacing: 0; color: #644B40; margin: 16px 4px 8px; } .res :global(ul) { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
-  .res :global(li) { background: #F3F2F1; border: 1px solid #D7C8C1; border-radius: 18px; padding: 11px 12px; animation: in .3s both cubic-bezier(.2,.8,.2,1); } .res :global(li b) { display: block; color: #9D5534; font-size: 12px; margin-bottom: 4px; } .res :global(mark) { background: #F2D9CB; color: inherit; border-radius: 3px; } .res :global(.none) { margin: 20px 4px; color: #644B40; } @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  .phone { position: relative; width: min(100%, 350px); height: 720px; margin-inline: auto; border-radius: 42px; box-shadow: 0 0 0 9px #14100E, 0 24px 40px -14px rgba(70,35,20,.5); padding: 14px 14px 0; overflow: hidden; display: flex; flex-direction: column; } .phone .top { margin: 20px 4px 14px; }
+  form, .fake { display: flex; align-items: center; gap: 10px; background: #E9E5E3; border-radius: 16px; padding: 0 6px 0 14px; min-height: 48px; color: #5C463C; font-size: 16px; } form .i, .fake .i { font-size: 17px; } input { flex: 1; min-width: 0; height: 48px; border: 0; background: none; font: 400 16px Roboto, sans-serif; color: #211A17; outline: 0; } input::placeholder { color: #5C463C; opacity: 1; } input::-webkit-search-cancel-button { display: none; } form:focus-within { outline: 2px solid var(--key); outline-offset: 1px; } form button { width: 40px; height: 44px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+  .chips { display: flex; gap: 6px; margin-top: 8px; } .chips button { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; border: 1px solid #C9BBB3; border-radius: 10px; background: none; font: 500 12.5px Roboto, sans-serif; color: #3B2D27; padding: 0 7px; cursor: pointer; } .chips button .i { color: var(--e); width: 15px; height: 15px; } .chips button[aria-pressed="true"] { background: #F2D9CB; border-color: #9D5534; }
+  .res { flex: 1; min-height: 0; overflow-y: auto; margin: 4px -14px 0; padding: 0 14px 90px; scrollbar-width: none; } .res :global(.lb) { margin: 14px 4px 9px; } .res :global(.cols) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; } .res :global(.cols > div) { display: grid; gap: 10px; min-width: 0; }
+  .res :global(.cc) { animation: in .3s both cubic-bezier(.2,.8,.2,1); } .res :global(.none) { margin: 24px 4px; color: #5C463C; } @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  .phone .dnav { position: absolute; left: 0; right: 0; bottom: 18px; pointer-events: none; }
   .sw { margin-top: 26px; }
-  .board { list-style: none; margin-top: 26px; display: grid; gap: 12px; } .board li:not(.day) { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; line-height: 1.4; } .board time { font-weight: 700; font-size: 14px; color: var(--accent); }
-  .board.feed { grid-template-columns: 1fr 1fr; } .board.feed .day { display: none; } .board .day { font: 700 24px var(--display); }
-  .board.byday { gap: 10px; } .board + .note { margin-top: 14px; min-height: 1.5em; }
+  .piv { display: grid; gap: 36px clamp(28px, 6vw, 88px); } .piv p { margin-top: 16px; } .piv .note { min-height: 3em; margin-top: 22px; } .piv .phone p { margin-top: 0; }
+  .fake { margin-bottom: 14px; } .fh .lb { margin: 0 4px 10px !important; } .dh { padding: 16px 4px 4px; } .feed .dh, .byday .fh { display: none; }
+  .wk { display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px -4px 12px; } .wk button { position: relative; border: 0; background: none; border-radius: 13px; padding: 7px 0 17px; font: 500 14px/1.5 Roboto, sans-serif; color: inherit; cursor: pointer; } .wk small { display: block; font-size: 10.5px; } .wk button:disabled { color: #B4ACA8; cursor: default; } .wk button:not(:disabled)::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--e); } .wk button[aria-pressed="true"] { background: #ECDFD9; }
+  .board { list-style: none; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin-inline: -14px; padding: 0 14px 92px; } .board :global(time) { font-weight: 500; font-size: 11.5px; color: #5C463C; white-space: nowrap; } .board :global(.kd) { display: none; }
+  .feed .board { columns: 2; column-gap: 10px; } .feed .board :global(li) { break-inside: avoid; padding-bottom: 10px; } .feed .board :global(time) { display: none; }
+  .byday .board { display: grid; gap: 11px; align-content: start; } .byday .board :global(li) { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px; } .byday .board :global(li[hidden]) { display: none; } .byday .board :global(time) { padding-top: 13px; } .byday .board :global(.cc) { background: #EBE9E8; border-color: transparent; border-radius: 13px; } .byday .board :global(.ft) { display: none; } .feed .nn, .byday .nd { background: #F2E1D9; color: #211A17 !important; }
+  @media (min-width: 800px) { .piv { grid-template-columns: minmax(0, 1fr) 350px; align-items: center; } }
   .big { margin-top: 44px !important; }
   .tw { overflow-x: auto; } table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: 16px; } th, td { padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; } thead th { border: 0; color: var(--muted); }
   @media (min-width: 800px) {
-    .h { grid-template-columns: 7fr 5fr; align-items: center; }
-    .board.feed { grid-template-columns: repeat(3, 1fr); }
-    .board.byday { grid-template-columns: repeat(3, 1fr); gap: 12px 24px; align-items: stretch; grid-auto-flow: dense; }
-    .board.byday [data-day="Mon"], .board.byday [data-d="Mon"] { grid-column: 1; } .board.byday [data-day="Wed"], .board.byday [data-d="Wed"] { grid-column: 2; } .board.byday [data-day="Thu"], .board.byday [data-d="Thu"] { grid-column: 3; }
+    .h { grid-template-columns: minmax(0, 1fr) 350px; align-items: center; }
   }
 </style>
 <script>
   import { log } from '../../scripts/moments';
+  import { el, ico, parts, type Cap } from '../../scripts/capsule-card';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   // Search. Word matches are real; meaning matches come from a hand-written list per capture.
-  const items: [string, string, string][] = [
-    ['Moment', 'Pastéis de nata at Manteigaria before the tram. Still warm.', 'food breakfast bakery dessert sweet snack coffee eat hungry portugal'],
-    ['Note', 'Lisbon trip. Tram 28 from Martim Moniz before 9, or it fills up.', 'travel holiday vacation transport portugal bus commute'],
-    ['Moment', 'Miradouro da Senhora do Monte. The whole city in one look.', 'view somewhere viewpoint sunset lookout scenery photo pretty travel vacation portugal'],
-    ['File', 'tram-28-times.pdf', 'transport timetable schedule bus travel'],
-    ['Note', 'ID scans, visa copy, travel insurance.', 'passport documents papers border airport travel identity vacation'],
-    ['Note', 'Backup codes for email. Keep these offline.', 'locked password login account 2fa security recover access'],
-    ['Moment', 'Landed. The Tejo looks like the sea from up here.', 'flight plane airport view arrival travel vacation water ocean portugal somewhere'],
-    ['Voice', 'Leak under the sink again. Call the building.', 'plumber repair broken water home fix kitchen landlord'],
+  const items: (Cap & { m: string })[] = [
+    { title: 'Lisbon trip', pic: 'tram', text: 'Tram 28 from Martim Moniz before 9, or it fills up.', file: 'boarding-pass.pdf', when: '2 d ago', pin: true, m: 'travel holiday vacation transport portugal bus commute flight' },
+    { title: 'Wifi & door codes', text: 'Flat door: 4417#\nWifi: AlfamaGuest', when: '5 d ago', pin: true, m: 'locked password login internet key security access flat' },
+    { title: 'Documents', text: 'ID scans and travel insurance.', file: 'visa-copy.pdf', when: '5 d ago', pin: true, m: 'passport papers border airport travel identity vacation' },
+    { text: 'Miradouro da Senhora do Monte. The whole city in one look.', pic: 'view', when: '1:40 PM', moment: 'Wed 11 Nov', m: 'view somewhere viewpoint sunset lookout scenery photo pretty travel vacation portugal' },
+    { text: 'Pastéis de nata at Manteigaria before the tram. Still warm.', pic: 'food', when: '8:12 AM', moment: 'Wed 11 Nov', m: 'food breakfast bakery dessert sweet snack coffee eat hungry portugal' },
+    { title: 'Chorus idea', audio: '0:36', when: '1 wk ago', m: 'song music singing melody recording tune' },
+    { title: 'Recipes to try', pic: 'cook', when: '1 wk ago', m: 'food dinner cooking pasta meal eat hungry' },
+    { text: 'Landed. The Tejo looks like the sea from up here.', pic: 'fly', when: '4:20 PM', moment: 'Mon 9 Nov', m: 'flight plane airport view arrival travel vacation water ocean portugal somewhere' },
+    { title: 'Backup codes', text: 'For my email. Keep these offline.', when: '3 wk ago', m: 'locked password login account 2fa security recover access' },
   ];
   const stop = new Set(['a', 'an', 'the', 'with', 'my', 'of', 'out', 'in', 'on', 'for', 'stuff', 'to', 'i', 'it', 'something', 'thing', 'things', 'where', 'what', 'is', 'was', 'and']);
-  const res = $('res'), q = $<HTMLInputElement>('q');
-  const card = ([kind, text]: string[], hit = '') => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = kind; li.append(b); const at = hit ? text.toLowerCase().indexOf(hit) : -1; if (at < 0) li.append(text); else { const m = document.createElement('mark'); m.textContent = text.slice(at, at + hit.length); li.append(text.slice(0, at), m, text.slice(at + hit.length)); } return li; };
-  const block = (name: string, cards: HTMLElement[]) => { if (!cards.length) return []; const h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = name; ul.append(...cards); return [h, ul]; };
+  const has: Record<string, (c: Cap) => boolean> = { text: (c) => !!c.text, image: (c) => !!c.pic, audio: (c) => !!c.audio, doc: (c) => !!c.file };
+  const res = $('res'), q = $<HTMLInputElement>('q'), qx = $('qx'), chips = [...document.querySelectorAll<HTMLElement>('.chips button')];
+  let kind = '';
+  const card = (c: Cap, hit = '', label = false) => {
+    const ty = el('span', 'ty', ...Object.keys(has).filter((k) => has[k](c)).map((k) => el('i', '', ico('c-' + k)))), e = el('div', 'cc');
+    if (label) e.append(el('span', 'kd', ico(c.moment ? 'c-days' : 'c-notes'), c.moment ? `Moment · ${c.moment}` : 'Note'));
+    e.append(...parts(c, hit), el('div', 'ft', ty, el('span', '', c.when))); return e;
+  };
+  // Two columns, filled in turn, like the app's staggered grid
+  const block = (icon: string, name: string, cards: HTMLElement[]) => { if (!cards.length) return []; const a = el('div'), b = el('div'); cards.forEach((c, i) => { c.style.animationDelay = i * 35 + 'ms'; (i % 2 ? b : a).append(c); }); return [el('h3', 'lb', ico(icon), name), el('div', 'cols', a, b)]; };
   const find = (raw: string) => {
-    const ts = raw.toLowerCase().split(/[^\p{L}\d]+/u).filter((t) => t.length > 1 && !stop.has(t));
-    if (!ts.length) { res.replaceChildren(...block('Everything', items.map((i) => card(i)))); return; }
+    const ts = raw.toLowerCase().split(/[^\p{L}\d]+/u).filter((t) => t.length > 1 && !stop.has(t)), pool = items.filter((i) => !kind || has[kind](i)); qx.hidden = !raw; res.scrollTop = 0;
+    if (!ts.length) { res.replaceChildren(...block('c-pin', 'Pinned', pool.filter((i) => i.pin).map((i) => card(i))), ...block('c-clock', 'Earlier', pool.filter((i) => !i.pin).map((i) => card(i)))); return; }
     const word: HTMLElement[] = [], mean: HTMLElement[] = [];
-    for (const i of items) { const hit = ts.find((t) => i[1].toLowerCase().includes(t)); if (hit) word.push(card(i, hit)); else if (ts.some((t) => t.length > 2 && i[2].split(' ').some((c) => c.startsWith(t) || (c.length > 3 && t.startsWith(c))))) mean.push(card(i)); }
-    if (!word.length && !mean.length) { const p = document.createElement('p'); p.className = 'none'; p.textContent = 'Nothing like that among these eight captures.'; res.replaceChildren(p); return; }
-    res.replaceChildren(...block('Word matches', word), ...block('Meaning matches', mean)); res.scrollTop = 0;
+    for (const i of pool) { const all = [i.title, i.text, i.file].join(' ').toLowerCase(), hit = ts.find((t) => all.includes(t)); if (hit) word.push(card(i, hit, true)); else if (ts.some((t) => t.length > 2 && i.m.split(' ').some((c) => c.startsWith(t) || (c.length > 3 && t.startsWith(c))))) mean.push(card(i, '', true)); }
+    if (!word.length && !mean.length) { res.replaceChildren(el('p', 'none', 'Nothing like that among these nine captures.')); return; }
+    res.replaceChildren(...block('c-text', 'Word matches', word), ...block('c-spark', 'Meaning matches', mean));
   };
   let typing = 0;
-  const ask = (t: string) => { clearInterval(typing); log('search', () => `Searched Capsule for "${t}"`); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { q.value = t; find(t); return; } let n = 0; q.value = ''; typing = window.setInterval(() => { q.value = t.slice(0, ++n); if (n >= t.length) { clearInterval(typing); find(t); } }, 28); };
+  const ask = (t: string) => { clearInterval(typing); kind = ''; chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); log('search', () => `Searched Capsule for "${t}"`); if (calm.matches) { q.value = t; find(t); return; } let n = 0; q.value = ''; typing = window.setInterval(() => { q.value = t.slice(0, ++n); if (n >= t.length) { clearInterval(typing); find(t); } }, 28); };
   $('asks').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { ask(b.textContent!); if (innerWidth < 800) q.closest<HTMLElement>('.phone')!.scrollIntoView({ block: 'center', behavior: 'smooth' }); }));
+  chips.forEach((c) => c.addEventListener('click', () => { kind = kind === c.dataset.k ? '' : c.dataset.k!; chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.k === kind))); find(q.value); }));
+  qx.addEventListener('click', () => { clearInterval(typing); q.value = ''; find(''); q.focus(); });
   q.addEventListener('input', () => { clearInterval(typing); find(q.value); }); $('sf').addEventListener('submit', (e) => { e.preventDefault(); find(q.value); q.blur(); }); find('');
 
-  // Feed or days
-  const board = $('board'), cards = [...board.children] as HTMLElement[], order = ['Mon', 'Wed', 'Thu'];
-  const mins = (e: HTMLElement) => { const [h, m] = e.dataset.h!.split(':').map(Number); return h * 60 + m; };
-  const by = (days: boolean) => {
-    const f = () => {
-      board.className = 'board ' + (days ? 'byday' : 'feed');
-      if (!days) board.append(...cards); else for (const d of order) board.append(cards.find((c) => c.dataset.day === d)!, ...cards.filter((c) => c.dataset.d === d).sort((a, b) => mins(a) - mins(b)));
-      $('b-feed').setAttribute('aria-pressed', String(!days)); $('b-days').setAttribute('aria-pressed', String(days));
-      $('boardsay').textContent = days ? 'Filed by when they happened. Nobody had to sort anything.' : 'One pile, and no idea what belongs together.';
-    };
-    const d = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } };
-    if (!d.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { f(); return; }
-    cards.forEach((c, i) => c.style.setProperty('view-transition-name', 'cap' + i)); d.startViewTransition(f).finished.finally(() => cards.forEach((c) => c.style.removeProperty('view-transition-name')));
+  // The same captures as a feed, or as days
+  const caps: (Cap & { d: number })[] = [
+    { text: 'Pastéis de nata before the tram. Still warm.', pic: 'food', when: '8:12 AM', d: 11 }, { text: 'Check-out is 11, leave bags at the desk.', file: 'booking.pdf', when: '10:40 AM', d: 10 }, { text: 'Ask about the hinge', when: '9:05 AM', d: 9 },
+    { audio: '0:42', when: '6:05 PM', d: 11 }, { text: 'Landed. The Tejo looks like the sea from up here.', pic: 'fly', when: '4:20 PM', d: 9 }, { text: 'The whole city in one look.', pic: 'view', when: '1:40 PM', d: 11 },
+  ];
+  const ago: Record<number, string> = { 9: '2 d ago', 10: '1 d ago', 11: 'today' }, names: Record<number, string> = { 9: 'Monday', 10: 'Tuesday', 11: 'Wednesday' };
+  const two = $('two'), board = $('board'), week = [...two.querySelectorAll<HTMLButtonElement>('.wk button')];
+  const cards = caps.map((c) => { const li = el('li', '', el('time', '', c.when), el('div', 'cc', ...parts(c), el('div', 'ft', el('span', '', ago[c.d])))); li.dataset.d = String(c.d); return li; });
+  const mins = (c: Cap) => { const [, h, m, p] = c.when.match(/(\d+):(\d+) (.)/)!; return (Number(h) % 12 + (p === 'P' ? 12 : 0)) * 60 + Number(m); };
+  const order = cards.map((_, i) => i).sort((a, b) => mins(caps[a]) - mins(caps[b]));
+  let days = false, on = 11;
+  const paint = () => {
+    two.classList.toggle('byday', days); two.classList.toggle('feed', !days);
+    board.append(...(days ? order.map((i) => cards[i]) : cards)); cards.forEach((c, i) => { c.hidden = days && caps[i].d !== on; }); board.scrollTop = 0;
+    $('td').textContent = on === 11 ? 'Today' : on === 10 ? 'Yesterday' : '2 days ago'; $('dd').textContent = `${names[on]}, ${on} November`; week.forEach((w) => w.setAttribute('aria-pressed', String(Number(w.dataset.n) === on)));
+    $('b-feed').setAttribute('aria-pressed', String(!days)); $('b-days').setAttribute('aria-pressed', String(days));
+    $('boardsay').textContent = days ? 'Filed by when they happened. Nobody had to sort anything. Tap Monday or Tuesday to go back.' : 'One pile, and no idea what belongs together.';
   };
-  $('b-feed').addEventListener('click', () => by(false)); $('b-days').addEventListener('click', () => by(true));
+  const show = () => {
+    const d = document as Document & { startViewTransition?: (f: () => void) => { finished: Promise<void> } };
+    if (!d.startViewTransition || calm.matches) { paint(); return; }
+    cards.forEach((c, i) => c.style.setProperty('view-transition-name', 'cap' + i)); d.startViewTransition(paint).finished.finally(() => cards.forEach((c) => c.style.removeProperty('view-transition-name')));
+  };
+  $('b-feed').addEventListener('click', () => { days = false; show(); }); $('b-days').addEventListener('click', () => { days = true; on = 11; show(); });
+  week.forEach((w) => w.addEventListener('click', () => { on = Number(w.dataset.n); paint(); })); paint();
 </script>
 </Bench>

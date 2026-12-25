@@ -16,7 +16,7 @@ const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6',
 <section class="hero"><div class="wrap h">
   <div class="ht"><h1>Valence</h1><p class="lede">What if the way you feel could change what you drink? A soda maker that reads your state, and tells you what it thinks.</p>
     <p class="note">This demo only reads how much your pointer or finger moves. The concept uses sensors in the lever.</p></div>
-  <Fizz mode="honest" keyText="Hold the lever" hint="Stay still or fidget. It'll notice." />
+  <Fizz keyText="Hold the lever" hint="Stay still or fidget. It'll notice." />
 </div></section>
 <Dock items={[['summary', 'Summary'], ['brief', 'Brief'], ['hidden', 'Phase 2'], ['honest', 'Phase 3'], ['inside', 'Inside'], ['form', 'Form'], ['learned', 'Learned']]} />
 <div class="wrap">
@@ -38,8 +38,7 @@ const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6',
 <section class="sec" id="hidden">
   <h2>Phase 2: the hidden agent</h2>
   <p>My first version looked like a normal soda maker. It read you through the lever, picked the carbonation, and used MR fluid to make the lever heavier or lighter, nudging you toward neutral without you knowing.</p>
-  <div class="split trial"><Fizz mode="hidden" keyText="Pull the lever" hint="Just an ordinary soda maker." />
-    <dl class="pts one"><div><dt>What it shows</dt><dd>An easy lever, and LEDs guiding you to the "optimal" level.</dd></div><div><dt>What it hides</dt><dd>That it's reading you, and that "optimal" is its decision.</dd></div><div><dt>Who else finds out</dt><dd>Share the 900 ml bottle, and its fizz tells others something you never chose to disclose.</dd></div></dl></div>
+  <dl class="pts three"><div><dt>What it shows</dt><dd>An easy lever, and LEDs guiding you to the "optimal" level.</dd></div><div><dt>What it hides</dt><dd>That it's reading you, and that "optimal" is its decision.</dd></div><div><dt>Who else finds out</dt><dd>Share the 900 ml bottle, and its fizz tells others something you never chose to disclose.</dd></div></dl>
   <p class="big">Should an appliance know more about your state than you do, and quietly act on it?</p>
 </section>
 
@@ -96,7 +95,7 @@ const scale: [string, string, number, number][] = [['Undetectable', 'under 0.6',
   .gap { margin-top: 18px; max-width: 34em; } .p { margin-top: 10px; color: var(--muted); }
   .white { background: #fff; border-radius: 6px; padding: clamp(10px, 2vw, 24px); } .white img { width: 100%; height: auto; } .pic.pad { padding: 10px; }
   .scale { list-style: none; margin: 18px 0 14px; } .scale li { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 10px 0; } .scale span { color: var(--muted); } .scale i { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: linear-gradient(var(--accent), var(--accent)) no-repeat calc(var(--a) / (1 - var(--b)) * 100%) 0 / calc(var(--b) * 100%) 100%, var(--line); }
-  .trial { margin-top: 36px; align-items: center; } .pts.one { grid-template-columns: 1fr; margin-top: 0; } .big { margin-top: 48px !important; }
+  .big { margin-top: 48px !important; }
   .vs { list-style: none; margin-top: 30px; } .vs li { display: grid; gap: 6px 32px; padding: 16px 0; border-top: 1px solid var(--line); } .vs span { color: var(--muted); } .vs .now { color: var(--ink); } .vs li:first-child { display: none; }
   .vs [data-l]::before { content: attr(data-l) ': '; font-weight: 600; } .vs .now::before { color: var(--accent); }
   .rail.tall .pic { aspect-ratio: 4 / 5; } .rail.tall .fill img { object-position: 50% 0; } .rn { margin-top: 14px !important; } .sb { margin-top: 44px; max-width: 860px; } .duo { display: grid; gap: 28px; margin-top: 40px; } .duo .white img { height: clamp(320px, 38vw, 480px); object-fit: contain; }
