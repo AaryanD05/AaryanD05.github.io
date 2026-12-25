@@ -47,4 +47,5 @@ const { items } = Astro.props;
   links.forEach((a, i) => a.addEventListener('click', () => { jump = i; ask(); clearTimeout(t); t = window.setTimeout(land, 1500); }));
   addEventListener('scrollend', land); addEventListener('wheel', land, { passive: true }); addEventListener('touchmove', land, { passive: true });
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { ask(); mark(); }); sync(); document.fonts.ready.then(mark);
+  list.addEventListener('transitionend', (e) => { if (e.target === list) mark(); }); // the labels shift when the back button slides in
 </script>
