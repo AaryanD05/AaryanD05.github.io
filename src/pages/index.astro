@@ -138,6 +138,8 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
     .o-heinz .place, .o-cap .place { grid-column: 1 / 4; } .o-heinz .tag, .o-cap .tag { grid-column: 4 / 7; } .o-heinz .place { margin: 0 0 18% 12px; width: calc(100% - 12px); }
   }
   @media (min-width: 800px) and (max-width: 1099px) { .o-coil { grid-column: 8 / 13; padding-left: 20px; } .o-heinz, .o-cap { gap: 0 16px; } .o-heinz { grid-column: 1 / 6; } .o-heinz .tag { grid-column: 4 / 6; } .o-cap { grid-column: 6 / 13; } .o-cap .place { grid-column: 1 / 5; } .o-cap .tag { grid-column: 5 / 8; padding-left: 14px; } .tabs button { padding: 0 9px; } .tag h2 { font-size: 24px; } .tag { font-size: 16px; } }
+  .mat :global(.air) { position: absolute; inset: 0; z-index: 40; pointer-events: none; } .mat :global(.air i) { position: absolute; border-radius: 50%; will-change: transform; } .mat :global(.broom) { position: absolute; left: 0; top: 0; transform-origin: 50% 70%; filter: drop-shadow(0 10px 8px rgba(4,28,20,.4)); } .mat :global(.broom svg) { height: 100%; width: auto; display: block; }
+  .cap-b :global(li:last-child .mo) { animation: pop .3s cubic-bezier(.3,1.3,.5,1); } @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.94); } }
   .tidy { position: relative; display: flex; justify-content: center; align-items: flex-start; min-height: 62px; margin-top: 28px; }
   /* Not a key: it puts things away, it doesn't make anything happen */
   .sweep { appearance: none; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 18px 0 14px; border: 2px dashed rgba(255,255,255,.6); border-radius: 99px; background: none; color: #fff; font-weight: 600; font-size: 16px; cursor: pointer; animation: up2 .35s cubic-bezier(.2,.8,.2,1); transition: background .2s, border-color .2s; } .sweep:hover { background: rgba(255,255,255,.12); border-color: #fff; } .sweep svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .25s; } .sweep:hover svg { rotate: -14deg; } @keyframes up2 { from { opacity: 0; transform: translateY(8px); } }
@@ -155,6 +157,7 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   import { Coil, spot } from '../scripts/coil';
   import { Dash } from '../scripts/dash';
   import { hold } from '../scripts/hold';
+  import { sweep } from '../scripts/tidy';
   import { log, moments, buzz } from '../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const marks = $('marks'), tidy = $('tidy');
@@ -277,6 +280,11 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
   say(0); document.fonts.ready.then(() => say(w)); addEventListener('resize', () => say(w));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden && !pill.matches(':hover')) say((w + 1) % ws.length); }, 2200);
 
-  tidy.addEventListener('click', () => { marks.replaceChildren(); reset.forEach((f) => f()); tidy.hidden = true; log('tidy', () => 'Tidied up. Thank you'); $('coilkey').focus({ preventScroll: true }); });
+  let sweeping = false;
+  tidy.addEventListener('click', async (e) => {
+    if (sweeping) return; sweeping = true; const kb = e.detail === 0; buzz([12, 60, 12, 60, 12]);
+    await sweep($('mat'), tidy, () => { marks.replaceChildren(); reset.forEach((f) => f()); log('tidy', () => 'Swept the bench'); });
+    sweeping = false; tidy.hidden = !marks.childElementCount && !pools.length; if (kb && tidy.hidden) $('coilkey').focus({ preventScroll: true });
+  });
 </script>
 </Bench>
