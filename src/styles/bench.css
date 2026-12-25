@@ -135,7 +135,10 @@ details.more > :last-child { padding-bottom: 20px; }
 
 /* Dock: jump between sections. Thumb-side on phones, top on desktop. The strip is scroll progress. */
 .dock { position: sticky; top: 0; z-index: 20; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
-.dock ul { list-style: none; display: flex; gap: 4px; max-width: 1240px; margin: 0 auto; padding-inline: calc(var(--gut) - 12px); overflow-x: auto; scrollbar-width: none; position: relative; }
+.dock .row { display: flex; max-width: 1240px; margin: 0 auto; }
+.dock .goback { flex: none; width: 0; min-width: 0; min-height: 46px; padding: 0; overflow: clip; visibility: hidden; opacity: 0; color: var(--ink); transition: width .28s cubic-bezier(.2,.8,.2,1), margin .28s cubic-bezier(.2,.8,.2,1), opacity .2s, visibility .28s; }
+.dock.far .goback { width: 48px; margin-left: calc(var(--gut) - 14px); margin-right: calc(14px - var(--gut)); visibility: visible; opacity: 1; }
+.dock ul { flex: 1; min-width: 0; list-style: none; display: flex; gap: 4px; padding-inline: calc(var(--gut) - 12px); overflow-x: auto; scrollbar-width: none; position: relative; }
 .dock .mk { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); transition: transform .38s cubic-bezier(.3,.7,.2,1), width .38s cubic-bezier(.3,.7,.2,1); }
 .dock ul::-webkit-scrollbar { display: none; }
 .dock a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; white-space: nowrap; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s; }
@@ -171,6 +174,7 @@ body:not(.p-simhud) .prog { height: 3px; } body:not(.p-simhud) .prog i { display
 /* Coming from another page: a bare mat with the object on it, then the sheet slides up over it. See Arrive.astro */
 .flyer { position: fixed; z-index: 30; width: auto; max-width: none; translate: -50% -50%; pointer-events: none; }
 .hold body::before, .arrive body::before { content: ''; position: fixed; inset: 0; z-index: 20; } .hold :is(main, footer) { visibility: hidden; }
+.flying { opacity: 0 !important; animation: none !important; }
 /* Arriving on a page (leaving is in go.ts): the title comes up in steps, objects drop into their outlines */
 @media (prefers-reduced-motion: no-preference) {
   .came .hero :is(.ht > *, .wrap > h1, .wrap > .lede), .came :is(.hero .phone, #tool, #bottle, .hero .mc, #scene) { animation: none !important; }

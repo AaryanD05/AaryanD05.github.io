@@ -1,4 +1,5 @@
 ---
+import Back from './Back.astro';
 // One header for every page: a strip of the workbench from the homepage.
 // It keeps its own type and colour whatever the project below it does.
 interface Props { current?: 'home' | 'projects' | 'about' }
@@ -7,13 +8,14 @@ const path = Astro.url.pathname;
 const on = (id: 'projects' | 'about') => (current !== id ? undefined : path.startsWith('/work/') ? 'true' : 'page');
 ---
 <header class="bench-top mat-bg"><div class="in">
-  <a href="/" class="mark" aria-label="Aaryan, home">aaryan<span aria-hidden="true">.</span></a>
+  <div class="l">{path.startsWith('/work/') && <Back label />}<a href="/" class="mark" aria-label="Aaryan, home">aaryan<span aria-hidden="true">.</span></a></div>
   <nav aria-label="Main"><a href="/projects/" aria-current={on('projects')}>Projects</a><a href="/about/" aria-current={on('about')}>About</a></nav>
 </div></header>
 <style>
   .bench-top { --s: 40px; position: relative; z-index: 21; color: #fff; view-transition-name: bench-top; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
   .in { max-width: 1240px; margin: 0 auto; padding: 12px clamp(20px, 4vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   a { display: inline-flex; align-items: center; min-height: 48px; color: #fff; text-decoration: none; }
+  .l { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); }
   .mark { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -.04em; } .mark span { color: #F4C63D; }
   nav { display: flex; gap: clamp(20px, 3vw, 36px); }
   nav a { position: relative; font-weight: 600; font-size: clamp(18px, 1.6vw, 21px); letter-spacing: -.02em; }
@@ -23,6 +25,11 @@ const on = (id: 'projects' | 'about') => (current !== id ? undefined : path.star
   @media (prefers-reduced-motion: reduce) { nav a::after { transition: none; } }
 </style>
 <style is:global>
+  .goback { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; }
+  .goback svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.2,.8,.2,1); } .goback:hover svg { transform: translateX(-4px); }
+  .goback:active svg { transform: translateX(-8px); }
+  .bench-top .goback { border: 2px solid rgba(255,255,255,.6); border-radius: 99px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; transition: background .2s, border-color .2s; } .bench-top .goback:hover { background: rgba(255,255,255,.14); border-color: #fff; } .bench-top .goback:focus-visible { outline: 3px solid #F4C63D; outline-offset: 3px; }
+  .bench-top .goback span { display: none; } @media (min-width: 700px) { .bench-top .goback { padding: 0 16px 0 11px; } .bench-top .goback span { display: inline; } }
   /* The cutting mat: header, homepage bench, next-project strip */
   .mat-bg, .hold body::before, .arrive body::before { --g: rgba(255,255,255,.10); background-color: #1F6F5B;
     background-image: linear-gradient(var(--g) 2px, transparent 2px), linear-gradient(90deg, var(--g) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);

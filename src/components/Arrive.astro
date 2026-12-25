@@ -1,49 +1,69 @@
 ---
-// Arriving on a project. In the page itself, not a module, so it runs before the first paint and never waits on the network.
-// part="head" puts the object back where the last page left it, on a bare mat. part="end" slides the page up and flies the object home.
+// Arriving from another page. In the page itself, not a module, so it runs before the first paint and never waits on the network.
+// part="head" puts the object back where the last page left it. part="end" flies it home:
+// into a project, the page slides up over the mat underneath it. Back out, it lands in the tile or outline it belongs to.
 import { things } from '../data/things';
 const { part } = Astro.props as { part: 'head' | 'end' };
-const slug = Astro.url.pathname.match(/\/work\/([\w-]+)/)?.[1] ?? '', { k = 1, ox = 0, oy = 0 } = things[slug] ?? {};
+const slug = Astro.url.pathname.match(/\/work\/([\w-]+)/)?.[1] ?? '', t = things[slug], { k = 1, ox = 0, oy = 0 } = t ?? {};
 ---
-{slug && part === 'head' && <script is:inline define:vars={{ slug }}>
+{part === 'head' && t && <link rel="prefetch" as="image" href={t.src} data-thing={slug} data-k={k} data-ox={ox} data-oy={oy} />}
+{part === 'head' && t?.small && <link rel="prefetch" as="image" href={t.small} data-small={slug} />}
+{part === 'head' && <script is:inline define:vars={{ slug }}>
   (() => {
     const K = 'bench-go', d = document.documentElement; let n = null;
     try { n = JSON.parse(sessionStorage.getItem(K) || 'null'); sessionStorage.removeItem(K); } catch { if (window.name.startsWith(K)) { try { n = JSON.parse(window.name.slice(K.length)); } catch {} window.name = ''; } }
-    if (!n || n.slug !== slug || Date.now() - n.t > 30000 || !d.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let pic = null; d.classList.add('came', 'hold');
+    if (!n || Date.now() - n.t > 30000 || !d.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (slug ? n.slug !== slug : !n.back) return;
+    let pic = null; if (slug) d.classList.add('came', 'hold');
     if (n.src) { pic = new Image(); pic.src = n.src; pic.alt = ''; pic.className = 'flyer'; pic.style.cssText = `left:${n.x}px;top:${n.y}px;height:${n.h}px`; d.append(pic); }
-    // whatever goes wrong, the page is never left hidden
-    window.benchGo = { n, pic, bail: setTimeout(() => { d.classList.remove('hold'); pic?.remove(); document.querySelectorAll('[data-landing], .dock').forEach((o) => { o.style.opacity = o.style.visibility = ''; }); }, 5000) };
+    // whatever goes wrong, nothing is left hidden
+    window.benchGo = { n, pic, bail: setTimeout(() => { d.classList.remove('hold'); pic?.remove(); document.querySelectorAll('.flying').forEach((o) => o.classList.remove('flying')); document.querySelectorAll('[data-landing], .dock').forEach((o) => { o.style.opacity = o.style.visibility = ''; }); }, 5000) };
   })();
 </script>}
-{slug && part === 'end' && <script is:inline define:vars={{ k, ox, oy }}>
+{part === 'end' && <script is:inline define:vars={{ slug, k, ox, oy }}>
   (() => {
     const g = window.benchGo; if (!g) return;
-    const { n, pic } = g, d = document.documentElement, main = document.querySelector('main'), o = document.querySelector('.hero .phone, #tool, #bottle, .hero .mc, #scene'), EASE = 'cubic-bezier(.25,.8,.25,1)';
+    const { n, pic } = g, d = document.documentElement, main = document.querySelector('main'), EASE = 'cubic-bezier(.25,.8,.25,1)', TOP = document.querySelector('.bench-top');
     const nap = (ms) => new Promise((r) => setTimeout(r, ms)), cap = (p, ms) => Promise.race([p.catch(() => {}), nap(ms)]);
-    const spot = () => { const r = o.getBoundingClientRect(); return { x: r.left + r.width / 2 + ox * r.height, y: r.top + scrollY + r.height / 2 + oy * r.height, h: r.height * k }; };
     const ready = new Promise((r) => { if (document.readyState !== 'loading') r(); else addEventListener('DOMContentLoaded', r); });
+    const FLY = { duration: 520, easing: 'cubic-bezier(.4,.1,.2,1)' };
+    // fly from where the last page left it to `spot()`, stand in until the real one is up, then hand over
+    const fly = async (o, spot, show) => {
+      const to = spot(); pic.style.cssText = `position:absolute;left:${to.x}px;top:${to.y}px;height:${to.h}px`;
+      await pic.animate([{ transform: `translate(${n.x - to.x}px, ${n.y + scrollY - to.y}px) scale(${n.h / to.h})` }, { transform: 'none' }], FLY).finished;
+      await cap(Promise.all([ready, ...[...o.querySelectorAll('img'), ...(o.matches('img') ? [o] : [])].filter((i) => o === i || i.loading !== 'lazy').map((i) => i.decode().catch(() => {}))]), 2500);
+      const now = spot(); if (Math.hypot(now.x - to.x, now.y - to.y) > 1) await pic.animate([{ transform: 'none' }, { transform: `translate(${now.x - to.x}px, ${now.y - to.y}px) scale(${now.h / to.h})` }], { duration: 140, easing: 'ease-out', fill: 'forwards' }).finished;
+      show(); await pic.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished; pic.remove();
+    };
     (async () => {
-      await cap(Promise.all([pic ? pic.decode() : 0, document.fonts.ready]), 400);
-      const dock = main.querySelector('.dock'), low = dock && getComputedStyle(dock).position === 'fixed'; if (low) dock.style.visibility = 'hidden';
-      let shown = !low; const bar = () => { if (shown) return; shown = true; dock.style.visibility = ''; dock.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 260, easing: EASE }); };
-      const to = pic && o && spot(), up = innerHeight - main.getBoundingClientRect().top;
-      d.classList.remove('hold'); d.classList.add('arrive');
-      const slide = main.animate([{ transform: `translateY(${up}px)` }, { transform: 'none' }], { duration: 460, easing: EASE }); let fly;
-      if (to) {
-        o.dataset.landing = ''; o.style.opacity = 0;
-        pic.style.cssText = `position:absolute;left:${to.x}px;top:${to.y}px;height:${to.h}px`;
-        fly = pic.animate([{ transform: `translate(${n.x - to.x}px, ${n.y - to.y}px) scale(${n.h / to.h})` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.4,.1,.2,1)' });
-      } else pic?.remove();
-      await slide.finished; d.classList.remove('arrive');
-      if (fly) {
-        await fly.finished;
-        // the picture stands in until the real one is up and running underneath
-        await cap(Promise.all([ready, ...[...o.querySelectorAll('img'), ...(o.matches('img') ? [o] : [])].filter((i) => i.loading !== 'lazy').map((i) => i.decode().catch(() => {}))]), 2500);
-        const now = spot(); if (Math.hypot(now.x - to.x, now.y - to.y) > 1) await pic.animate([{ transform: 'none' }, { transform: `translate(${now.x - to.x}px, ${now.y - to.y}px) scale(${now.h / to.h})` }], { duration: 140, easing: 'ease-out', fill: 'forwards' }).finished;
-        o.style.opacity = ''; bar(); await pic.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished; pic.remove();
+      if (!slug) { // back on the mat
+        const all = [...document.querySelectorAll(`main a[href*="work/${n.back}/"]`)], live = all.map((a) => a.closest('[data-obj]')?.querySelector('.thing')).find(Boolean), o = live ?? all.map((a) => a.querySelector('img[data-fly]')).find(Boolean);
+        if (!o) { pic?.remove(); return; }
+        if (pic) o.classList.add('flying');
+        const mid = () => o.getBoundingClientRect(), a = mid(), pad = 150;
+        if (a.bottom > innerHeight - pad || a.top < 90) { // only as far as it takes to see its place
+          scrollTo({ top: Math.max(0, a.top + a.height / 2 - innerHeight / 2), behavior: 'instant' });
+          if (scrollY > 60) { const b = TOP.cloneNode(true); b.inert = true; b.style.cssText = 'position:fixed;inset:0 0 auto;z-index:29'; document.body.append(b); b.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).finished.then(() => b.remove()); }
+        }
+        if (pic) {
+          await cap(Promise.all([pic.decode(), document.fonts.ready]), 400);
+          await fly(o, () => { const r = mid(), q = pic.naturalWidth / pic.naturalHeight || r.width / r.height; return { x: r.left + scrollX + r.width / 2, y: r.top + scrollY + r.height / 2, h: live ? r.height : Math.min(r.height, r.width / q) }; }, () => { o.classList.remove('flying'); o.style.animation = 'none'; });
+        }
+        clearTimeout(g.bail); return;
       }
-      bar(); clearTimeout(g.bail);
+      // into a project. First, remember the way back
+      const link = { home: ['.bench-top .mark', 'Back to the bench'], about: ['.bench-top nav a:last-child', 'Back to About'] }[n.from];
+      if (link) document.querySelectorAll('[data-back]').forEach((b) => { b.href = document.querySelector(link[0]).getAttribute('href'); b.setAttribute('aria-label', link[1]); b.dataset.back = n.from; });
+      const o = document.querySelector('.hero .phone, #tool, #bottle, .hero .mc, #scene');
+      await cap(Promise.all([pic ? pic.decode() : 0, document.fonts.ready]), 400);
+      const dock = main.querySelector('.dock'); let shown = !dock || getComputedStyle(dock).position !== 'fixed'; if (!shown) dock.style.visibility = 'hidden';
+      const bar = () => { if (shown) return; shown = true; dock.style.visibility = ''; dock.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 260, easing: EASE }); };
+      const spot = () => { const r = o.getBoundingClientRect(); return { x: r.left + r.width / 2 + ox * r.height, y: r.top + scrollY + r.height / 2 + oy * r.height, h: r.height * k }; };
+      const up = innerHeight - main.getBoundingClientRect().top; let f;
+      d.classList.remove('hold'); d.classList.add('arrive');
+      if (pic && o) { o.dataset.landing = ''; o.style.opacity = 0; f = fly(o, spot, () => { o.style.opacity = ''; bar(); }); } else pic?.remove();
+      await main.animate([{ transform: `translateY(${up}px)` }, { transform: 'none' }], { duration: 460, easing: EASE }).finished; d.classList.remove('arrive');
+      await f; bar(); clearTimeout(g.bail);
     })();
   })();
 </script>}
