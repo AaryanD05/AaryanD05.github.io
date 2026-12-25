@@ -137,8 +137,9 @@ details.more > :last-child { padding-bottom: 20px; }
 .dock { position: sticky; top: 0; z-index: 20; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
 .dock .row { display: flex; max-width: 1240px; margin: 0 auto; }
 .dock .goback { flex: none; width: 0; min-width: 0; min-height: 46px; padding: 0; overflow: clip; visibility: hidden; opacity: 0; color: var(--ink); transition: width .28s cubic-bezier(.2,.8,.2,1), margin .28s cubic-bezier(.2,.8,.2,1), opacity .2s, visibility .28s; }
-.dock.far .goback { width: 48px; margin-left: calc(var(--gut) - 14px); margin-right: calc(14px - var(--gut)); visibility: visible; opacity: 1; }
-.dock ul { flex: 1; min-width: 0; list-style: none; display: flex; gap: 4px; padding-inline: calc(var(--gut) - 12px); overflow-x: auto; scrollbar-width: none; position: relative; }
+.dock.far .goback { width: 48px; margin-left: calc(var(--gut) - 14px); visibility: visible; opacity: 1; }
+.dock ul { transition: padding .28s cubic-bezier(.2,.8,.2,1); flex: 1; min-width: 0; list-style: none; display: flex; gap: 4px; padding-inline: calc(var(--gut) - 12px); overflow-x: auto; scrollbar-width: none; position: relative; }
+.dock.far ul { padding-left: 2px; }
 .dock .mk { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); transition: transform .38s cubic-bezier(.3,.7,.2,1), width .38s cubic-bezier(.3,.7,.2,1); }
 .dock ul::-webkit-scrollbar { display: none; }
 .dock a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; white-space: nowrap; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s; }
