@@ -22,6 +22,7 @@ const on = (id: 'projects' | 'about') => (current !== id ? undefined : path.star
   nav a::after { content: ''; position: absolute; inset: auto 0 7px; height: 3px; border-radius: 2px; background: #F4C63D; transform: scaleX(0); transform-origin: left; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
   nav a:hover::after, nav a[aria-current]::after { transform: none; }
   a:focus-visible { outline: 3px solid #F4C63D; outline-offset: 3px; border-radius: 4px; }
+  @media (max-width: 349px) { .mark { font-size: 25px; } nav { gap: 13px; } nav a { font-size: 17px; } }
   @media (prefers-reduced-motion: reduce) { nav a::after { transition: none; } }
 </style>
 <style is:global>
