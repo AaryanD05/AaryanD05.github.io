@@ -231,7 +231,8 @@ const words = [['apps', '#9D5534'], ['products', '#1F6F5B'], ['objects', '#B3241
 
   // SimHUD
   const dash = new Dash($('dash'), { auto: true, shake: $('dash').parentElement! });
-  const rev = () => { dash.throttle(true); log('rev', (n) => `Revved SimHUD ${times(n)}`); }, lift = () => dash.throttle(false);
+  reset.push(() => dash.reset());
+  const rev = () => { dash.throttle(true); messy(); log('rev', (n) => `Revved SimHUD ${times(n)}`); }, lift = () => dash.throttle(false);
   hold($('rev'), rev, lift);
 
   // Ketchup

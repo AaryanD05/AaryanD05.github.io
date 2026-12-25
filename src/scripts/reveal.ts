@@ -1,4 +1,4 @@
-/** Sections arrive as one move: the band sweeps in, then the heading and what's under it follow, quickly.
+/** Sections rise in, one row after another and quickly. Things side by side come up together, so nothing runs across the page.
     Anything further down a long section comes in as you reach it. Only ever hides what is still below the fold. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GROUPS = '.split, .pts, .piv, .pairs, .vs, .mats, .two, .duo, .stepper, .scale, .prose, .pair, .specs, .list, .swaps';
@@ -9,31 +9,34 @@ if (!calm && 'IntersectionObserver' in window && 'animate' in Element.prototype)
     if (!waiting.delete(k)) return; late.unobserve(k.closest<HTMLElement>('.rail') ?? k); k.classList.remove('wait'); if (quiet) return;
     const slot = k.matches('.slot'), pic = !slot && (k.matches('figure, .phone') || !!k.querySelector('img, canvas')), o: KeyframeAnimationOptions = { duration: MS, delay: Math.min(8, i) * GAP, easing: EASE, fill: 'backwards' };
     k.animate([{ opacity: 0, transform: pic ? 'translateY(30px) scale(.96)' : 'translateY(20px)' }, { opacity: 1, transform: 'none' }], o);
-    // the next project drops into its outline, and the rule above each point draws itself
+    // the next project drops into its outline
     if (slot) k.querySelector('img')?.animate([{ transform: 'translate(40px, -56px) rotate(11deg)' }, { transform: 'none' }], { ...o, duration: 480 });
-    if (k.parentElement!.matches('.pts')) k.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { ...o, duration: 480, pseudoElement: '::before' });
+  };
+  const rise = (ks: HTMLElement[], from = 0) => { // what shares a row shares a delay
+    const tops = ks.map((k) => Math.round(k.getBoundingClientRect().top / 12)), rows = [...new Set(tops)].sort((a, b) => a - b);
+    ks.forEach((k, i) => show(k, from + rows.indexOf(tops[i])));
   };
   const near = (k: HTMLElement) => k.getBoundingClientRect().top < innerHeight;
   const parts = (root: HTMLElement): HTMLElement[] => ([...root.children] as HTMLElement[]).flatMap((c) => (c.matches('script, style, .swipe, .bed') ? [] : c.matches(GROUPS) || c.matches('.rail') ? parts(c) : [c]));
   const late = new IntersectionObserver((es) => {
-    let n = 0;
-    for (const e of es) { const el = e.target as HTMLElement, gone = e.boundingClientRect.bottom < 0; if (!e.isIntersecting && !gone) continue; (el.matches('.rail') ? ([...el.children] as HTMLElement[]) : [el]).forEach((k) => show(k, n++, gone)); }
+    const up: HTMLElement[] = [];
+    for (const e of es) { const el = e.target as HTMLElement, gone = e.boundingClientRect.bottom < 0; if (!e.isIntersecting && !gone) continue; const ks = el.matches('.rail') ? ([...el.children] as HTMLElement[]) : [el]; if (gone) ks.forEach((k) => show(k, 0, true)); else up.push(...ks); }
+    rise(up);
   }, { rootMargin: '0px 0px -4% 0px' });
   const arrive = new IntersectionObserver((es) => {
     for (const e of es) {
       const s = e.target as HTMLElement, gone = e.boundingClientRect.bottom < 0; if (!e.isIntersecting && !gone) continue;
-      arrive.unobserve(s); s.classList.remove('unband'); const ks = parts(s);
+      arrive.unobserve(s); const ks = parts(s);
       if (gone) { ks.forEach((k) => show(k, 0, true)); continue; }
-      if (s.matches('.sec')) s.animate([{ transform: 'translateX(-100%)' }, { transform: 'none' }], { duration: MS + 60, easing: EASE, pseudoElement: '::before' });
-      let n = 1; ks.forEach((k) => { if (near(k)) show(k, n++); else late.observe(k.closest<HTMLElement>('.rail') ?? k); });
+      rise(ks.filter(near), 1); ks.forEach((k) => { if (waiting.has(k)) late.observe(k.closest<HTMLElement>('.rail') ?? k); });
     }
   }, { rootMargin: '0px 0px -14% 0px' });
   const main = document.querySelector('main')!, slid = new DOMMatrix(getComputedStyle(main).transform).m42; // the page may still be sliding up
   document.querySelectorAll<HTMLElement>('main .sec, main .next, main .sum').forEach((s) => {
     if (s.getBoundingClientRect().top - slid < innerHeight * 0.9) return;
-    s.classList.add('unband'); parts(s).forEach((k) => { k.classList.add('wait'); waiting.add(k); }); arrive.observe(s);
+    parts(s).forEach((k) => { k.classList.add('wait'); waiting.add(k); }); arrive.observe(s);
   });
-  const all = () => { document.querySelectorAll('.unband').forEach((s) => s.classList.remove('unband')); [...waiting].forEach((k) => show(k, 0, true)); };
+  const all = () => { [...waiting].forEach((k) => show(k, 0, true)); };
   addEventListener('beforeprint', all);
   document.addEventListener('focusin', (e) => { const w = (e.target as Element).closest?.<HTMLElement>('.wait'); if (w) show(w, 0, true); });
 }

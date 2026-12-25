@@ -96,7 +96,7 @@ body:not(.p-home) main > .hero { border-radius: 26px 26px 0 0; }
 @media (max-width: 799px) { .nums.odd > :last-child { grid-column: 1 / -1; } }
 /* Points: a heading and a line each, in their own cell */
 .pts { margin-top: 24px; display: grid; gap: 26px 40px; }
-.pts > div { position: relative; padding-top: 16px; } .pts > div::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent); transform-origin: left; }
+.pts > div { position: relative; padding-top: 16px; } .pts > div::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent); }
 .pts dt { font-family: var(--display); font-weight: var(--wght); font-size: 22px; letter-spacing: calc(var(--track) * .6); line-height: 1.2; } .pts dd { margin-top: 6px; color: var(--muted); }
 @media (min-width: 640px) { .pts { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .pts.three { grid-template-columns: repeat(3, 1fr); } .pts.four { grid-template-columns: repeat(4, 1fr); } }
 details.more { margin-top: 36px; border-block: 1px solid var(--line); }
@@ -189,7 +189,6 @@ body:not(.p-simhud) .prog { height: 3px; } body:not(.p-simhud) .prog i { display
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes land { from { opacity: .4; transform: translateY(12px) scale(.98); } }
 @keyframes drop { from { opacity: 0; transform: translate(14px, -38px) rotate(5deg) scale(1.05); } }
-.unband::before { transform: translateX(-100%); } @media print { .unband::before { transform: none; } }
 /* Filtering the Projects page only moves the tools */
 .filtering::view-transition-old(root) { animation: none; display: none; } .filtering::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

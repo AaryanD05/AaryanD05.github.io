@@ -1,22 +1,29 @@
 import { buzz } from './moments';
 import { Car, RED } from './car';
 const SHIFT = 8400, FIRST = 5200, LAP = 5800; // rpm for all lights, rpm for the first, metres a lap
+const COLD = [71, 65, 64, 70]; // tyres before the first lap
 export const ZONES: [string, number, string][] = [['Calm', 0, '#B08CF0'], ['Focused', 85, '#5BA8FF'], ['Elevated', 100, '#3DDC84'], ['High', 118, '#FFB020'], ['Peak', 143, '#FF4D4D']];
 type Opts = { auto?: boolean; bpm?: number; shake?: HTMLElement; onShift?: (lights: number, gear: number) => void };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** The dash, fed by a simulated car. The loop stops when the car does, or when the dash is off screen. */
 export class Dash {
   car: Car; lap = 0; lapNo = 7; dist = 0; delta = 0; bpm: number; lights = 0; seen = true;
-  private raf = 0; private prev = 0; private flash = 0; private kick = 0; private tyre = [71, 65, 64, 70]; private f: Record<string, HTMLElement> = {}; private leds: Element[]; private zs: Element[]; private ty: HTMLElement[]; private pinned = false;
+  private raf = 0; private prev = 0; private flash = 0; private kick = 0; private tyre = [...COLD]; private last: string; private f: Record<string, HTMLElement> = {}; private leds: Element[]; private zs: Element[]; private ty: HTMLElement[]; private pinned = false;
   constructor(public el: HTMLElement, private o: Opts = {}) {
     this.car = new Car(o.auto);
     el.querySelectorAll<HTMLElement>('[data-f]').forEach((n) => (this.f[n.dataset.f!] = n));
     this.leds = [...el.querySelectorAll('.lights i')]; this.zs = [...el.querySelectorAll('.zones i')]; this.ty = [...el.querySelectorAll<HTMLElement>('.tyres i')];
-    this.bpm = o.bpm ?? 82; this.paint();
+    this.last = this.f.last?.textContent ?? ''; this.bpm = o.bpm ?? 82; this.paint();
     new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) this.run(); else { this.throttle(false); this.brake(false); } }).observe(el);
   }
   /** Show a frozen moment, for dashes nobody is driving. */
   pose(gear: number, rpm: number, lap = 23.4, delta = -0.309) { this.car.pose(gear, rpm); this.lap = lap; this.delta = delta; this.seen = false; this.pinned = true; this.paint(); }
+  /** Back to the start line. */
+  reset() {
+    cancelAnimationFrame(this.raf); this.raf = 0; this.car = new Car(this.o.auto);
+    this.lap = this.dist = this.delta = this.flash = this.kick = 0; this.lapNo = 7; this.bpm = this.o.bpm ?? 82; this.tyre = [...COLD];
+    this.set('last', this.last); if (this.o.shake) this.o.shake.style.transform = ''; this.paint();
+  }
   private get live() { return this.car.tIn > 0 || this.car.v > 0 || this.car.rpm > 930 || Math.abs(this.car.g) > 0.01; }
   private run() { if (!this.raf && this.seen && this.live && !this.pinned) { this.prev = performance.now(); this.raf = requestAnimationFrame(this.step); } }
   throttle(on: boolean) { this.car.tIn = on ? 1 : 0; this.run(); }
