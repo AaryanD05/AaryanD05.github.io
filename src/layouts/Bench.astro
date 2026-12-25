@@ -39,12 +39,32 @@ const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} />
+    <link rel="expect" href="#foot" blocking="render" />
+    <script is:inline>
+      // Carry the clicked project's object across to the next page. Browsers without cross-page transitions just load it.
+      (() => {
+        const path = (u) => new URL(u, location.href).pathname.replace(/index\.html$/, '');
+        const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 40 && r.top < innerHeight - 40; };
+        const pick = (other) => {
+          for (const a of document.querySelectorAll('main a[href]')) {
+            if (path(a.href) !== other) continue;
+            const o = a.querySelector('img') || (a.closest('[data-obj]') && a.closest('[data-obj]').querySelector('.thing'));
+            if (o && seen(o)) return o;
+          }
+          const h = document.querySelector('.hero .phone, #tool, #bottle, .hero .mc, #scene');
+          return h && seen(h) ? h : null;
+        };
+        const carry = (vt, other) => { const o = other && pick(path(other)); if (!o) return; o.style.viewTransitionName = 'obj'; const off = () => { o.style.viewTransitionName = ''; }; vt.finished.then(off, off); };
+        addEventListener('pageswap', (e) => { if (e.viewTransition && e.activation) carry(e.viewTransition, e.activation.entry && e.activation.entry.url); });
+        addEventListener('pagereveal', (e) => { const a = window.navigation && navigation.activation; if (e.viewTransition) carry(e.viewTransition, a && a.from && a.from.url); });
+      })();
+    </script>
   </head>
   <body class={`p-${theme}`}>
     <a class="skip" href="#main">Skip to content</a>
     <Header current={current} />
     <main id="main"><slot /></main>
     <Footer />
-    <script>import '../scripts/rail';</script>
+    <script>import '../scripts/rail'; import '../scripts/reveal';</script>
   </body>
 </html>

@@ -96,7 +96,7 @@ const zones = [['Calm', 'under 85'], ['Focused', '85 to 99'], ['Elevated', '100 
   #coach { min-height: 1.6em; font-size: 19px; font-weight: 600; }
   #wheel video { height: min(78vh, 760px); width: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
   .lab { margin-top: 28px; } .stage { margin-block: 26px 12px; }
-  .lab .phone { max-width: 900px; } .lab .phone.port { max-width: 330px; padding: 24px 9px; }
+  .lab .phone { max-width: 900px; margin-inline: auto; } .lab [aria-live] { text-align: center; } .lab .phone.port { max-width: 330px; padding: 24px 9px; }
   .hp { margin-top: 14px; }
   .pulse { --z: #5BA8FF; } .bpm { display: flex; align-items: baseline; gap: 12px; font: 700 clamp(84px, 13vw, 160px)/.9 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
   .hrt { color: var(--z); font-size: .5em; animation: beat var(--beat, .65s) infinite; } @keyframes beat { 0%, 45%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } }

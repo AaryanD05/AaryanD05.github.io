@@ -16,8 +16,4 @@ const { charge = 3, crank = false } = Astro.props;
   .coil-crank:active { cursor: grabbing; }
   .coil-crank::before { content: ''; position: absolute; left: 45.5%; top: 5%; width: 9%; height: 49.5%; border-radius: 99px; background: linear-gradient(90deg, #A9ADB2, #6E7277); }
   .coil-crank span { position: absolute; left: 39%; top: -3%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #FFE188, var(--key) 45%, var(--key-edge)); box-shadow: 0 3px 5px rgba(0,0,0,.35); }
-  .coil.fire { animation: jolt .22s ease-out; }
-  .coil.dry { animation: dry .2s; }
-  @keyframes jolt { 0% { transform: none; } 30% { transform: translateY(2.2%); } 55% { transform: translateY(-2.6%) rotate(.8deg); } 100% { transform: none; } }
-  @keyframes dry { 50% { transform: translateY(.8%); } }
 </style>

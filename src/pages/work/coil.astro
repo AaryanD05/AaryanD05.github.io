@@ -110,9 +110,10 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
 <style>
   .h { display: grid; gap: 0 48px; padding-block: 20px 36px; }
   .toy { position: relative; margin-top: 34px; }
-  .tool { width: min(66%, 440px); margin-left: 4%; position: relative; z-index: 1; translate: var(--x, 0px) 0; transition: translate .22s cubic-bezier(.2,.8,.2,1); }
+  .tool { width: min(66%, 440px); margin-left: 4%; position: relative; z-index: 1; translate: var(--x, 0px) 0; transition: translate .11s ease-out; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .plank { position: relative; height: 54px; margin-top: -1.6%; z-index: 2; margin-inline: calc(var(--gut) * -1); background: linear-gradient(#EFD3A2 0 8px, #D3A667 8px); }
-  .plank :global(i) { position: absolute; top: 0; width: 17px; height: 25px; border: solid #8D969C; border-width: 4px 3px 0; border-top-color: #F4F7F8; border-radius: 2px 2px 0 0; }
+  #press { min-width: 5.2em; } .plank :global(i) { animation: driven .12s ease-out; position: absolute; top: 0; width: 17px; height: 25px; border: solid #8D969C; border-width: 4px 3px 0; border-top-color: #F4F7F8; border-radius: 2px 2px 0 0; }
+  @keyframes driven { from { transform: translateY(-9px); opacity: 0; } }
   .ht h1 { font-size: clamp(110px, 21vw, 300px); line-height: .8; margin-left: -.05em; } .ht .lede { margin-top: 32px; }
   .ctl { margin-top: 24px; }
   .shots { display: flex; align-items: center; gap: 12px; min-height: 48px; } .shots > span:first-child { display: flex; gap: 6px; }
@@ -130,11 +131,12 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
   }
 </style>
 <script>
-  import { Coil } from '../../scripts/coil';
+  import { Coil, spot } from '../../scripts/coil';
   import { log } from '../../scripts/moments';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const wind = $<HTMLButtonElement>('wind'), press = $<HTMLButtonElement>('press'), say = $('say'), tool = $('tool'), plank = $('plank');
   const pips = document.querySelectorAll('.shots i');
+  const STEP = 28;
   let x = 0, was = 0;
   const words = ['Empty. Wind it again.', 'One staple left.', 'Two staples left.', 'Click. Three staples ready.'];
   const tell = (s: string) => { if (say.textContent !== s) say.textContent = s; };
@@ -143,22 +145,19 @@ const steps = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose
     pips.forEach((p, i) => p.classList.toggle('on', i < n));
     press.disabled = n < 1 || k.winding; wind.disabled = k.charge >= 3 || k.winding;
     if (n !== was) { if (n === 3) log('wind', (t) => (t === 1 ? 'Wound Coil until it clicked' : `Wound Coil ${t} times`)); was = n; tell(words[n]); }
-  });
-  wind.addEventListener('click', () => { c.wind().then(() => press.focus({ preventScroll: true })); });
-  const STEP = 28;
-  const fire = () => {
-    if (!c.fire()) return;
-    const p = plank.getBoundingClientRect(), t = tool.getBoundingClientRect(), s = document.createElement('i');
-    s.style.left = t.left - p.left + t.width * 0.055 - 8 + 'px'; plank.append(s);
+  }, () => {
+    const s = document.createElement('i'); s.style.left = spot(tool, plank.parentElement!).x - plank.offsetLeft + x + tool.offsetWidth * 0.055 - 8 + 'px'; plank.append(s);
     log('staple', (n) => (n === 1 ? 'Fired one staple' : `Fired ${n} staples`));
-    const room = plank.parentElement!.clientWidth - tool.offsetWidth - tool.offsetLeft;
-    x += STEP; const back = x > Math.max(STEP * 2, room);
-    if (back) x = 0;
-    setTimeout(() => { if (back) plank.replaceChildren(); tool.style.setProperty('--x', x + 'px'); }, 130);
-    if (c.charge < 1) wind.focus({ preventScroll: true });
-  };
-  press.addEventListener('click', fire);
-  tool.addEventListener('click', (e) => { if (!(e.target as Element).closest('.coil-crank')) fire(); });
+    const room = plank.parentElement!.clientWidth - tool.offsetWidth - tool.offsetLeft, back = x + STEP > Math.max(STEP * 2, room);
+    x = back ? 0 : x + STEP;
+    setTimeout(() => { if (back) plank.replaceChildren(); tool.style.setProperty('--x', x + 'px'); }, 105);
+    if (keys_ && c.charge < 1) requestAnimationFrame(() => wind.focus({ preventScroll: true }));
+  });
+  // Focus only follows along for the keyboard. On a phone, moving it can interrupt a scroll.
+  let keys_ = false;
+  wind.addEventListener('click', (e) => { const kb = e.detail === 0; c.wind().then(() => { if (kb) press.focus({ preventScroll: true }); }); });
+  press.addEventListener('click', (e) => { keys_ = e.detail === 0; c.press(); });
+  tool.addEventListener('click', (e) => { keys_ = false; if (!(e.target as Element).closest('.coil-crank')) c.press(); });
 
   const frames = [...document.querySelectorAll<HTMLImageElement>('#frames img')], keys = [...document.querySelectorAll('#stepkeys button')];
   const names = ['Wind the crank', 'The cam lifts the striker', 'Pressing the nose releases it', 'It fires and re-cocks itself'];

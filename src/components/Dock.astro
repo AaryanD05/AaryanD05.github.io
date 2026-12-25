@@ -4,20 +4,31 @@ const { items } = Astro.props;
 ---
 <nav class="dock" aria-label="On this page">
   <div class="prog" aria-hidden="true">{Array.from({ length: 15 }, () => <i />)}</div>
-  <ul>{items.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+  <ul>{items.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}<li class="mk" role="presentation"></li></ul>
 </nav>
 <script>
   const dock = document.querySelector<HTMLElement>('.dock')!;
   const links = [...dock.querySelectorAll<HTMLAnchorElement>('a')];
   const secs = links.map((a) => document.getElementById(a.hash.slice(1))!);
-  const segs = [...dock.querySelectorAll('.prog i')];
-  const list = dock.querySelector('ul')!;
-  let cur = -1, queued = false, jump = -1;
+  const prog = dock.querySelector<HTMLElement>('.prog')!, segs = [...prog.children];
+  const list = dock.querySelector('ul')!, mk = dock.querySelector<HTMLElement>('.mk')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let cur = -1, queued = false, jump = -1, slide = 0;
+  // The marker glides from one label to the next, and the strip glides with it
+  const mark = () => { const a = links[cur]; mk.style.width = a.offsetWidth + 'px'; mk.style.transform = `translateX(${a.offsetLeft}px)`; };
+  const bring = () => {
+    const a = links[cur], from = list.scrollLeft, to = Math.max(0, Math.min(list.scrollWidth - list.clientWidth, a.offsetLeft - list.clientWidth / 2 + a.offsetWidth / 2));
+    cancelAnimationFrame(slide);
+    if (calm.matches || Math.abs(to - from) < 2) { list.scrollLeft = to; return; }
+    const t0 = performance.now(), step = (n: number) => { const t = Math.min(1, Math.max(0, (n - t0) / 380)); list.scrollLeft = from + (to - from) * (1 - (1 - t) ** 3); if (t < 1) slide = requestAnimationFrame(step); };
+    slide = requestAnimationFrame(step);
+  };
+  list.addEventListener('pointerdown', () => cancelAnimationFrame(slide));
   const sync = () => {
     queued = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const on = Math.round(Math.min(1, scrollY / Math.max(1, max)) * segs.length);
-    segs.forEach((s, i) => s.classList.toggle('on', i < on));
+    const max = document.documentElement.scrollHeight - innerHeight, p = Math.min(1, Math.max(0, scrollY / Math.max(1, max)));
+    prog.style.setProperty('--p', p.toFixed(4));
+    segs.forEach((s, i) => s.classList.toggle('on', i < Math.round(p * segs.length)));
     let k = 0;
     secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
     if (scrollY >= max - 4) k = secs.length - 1;
@@ -25,13 +36,12 @@ const { items } = Astro.props;
     if (k === cur) return;
     cur = k;
     links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    // keep the current label in view without moving the page
-    list.scrollTo({ left: links[k].offsetLeft - list.clientWidth / 2 + links[k].offsetWidth / 2, behavior: 'auto' });
+    mark(); bring();
   };
-  links.forEach((a, i) => a.addEventListener('click', () => { jump = i; ask(); clearTimeout(t); t = window.setTimeout(land, 1500); }));
   let t = 0;
-  const land = () => { jump = -1; ask(); };
-  addEventListener('scrollend', land); addEventListener('wheel', land, { passive: true }); addEventListener('touchmove', land, { passive: true });
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(sync); } };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); sync();
+  const land = () => { jump = -1; ask(); };
+  links.forEach((a, i) => a.addEventListener('click', () => { jump = i; ask(); clearTimeout(t); t = window.setTimeout(land, 1500); }));
+  addEventListener('scrollend', land); addEventListener('wheel', land, { passive: true }); addEventListener('touchmove', land, { passive: true });
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { ask(); mark(); }); sync(); document.fonts.ready.then(mark);
 </script>

@@ -36,7 +36,7 @@ const work: { n: string; s: string; l: string; k: 'digital' | 'physical'; i: str
   btns.forEach((b) => b.addEventListener('click', () => {
     const f = () => { btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); tools.forEach((t) => { t.hidden = b.dataset.f !== 'all' && t.dataset.k !== b.dataset.f; }); };
     if (!d.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { f(); return; }
-    tools.forEach((t, i) => t.style.setProperty('view-transition-name', 'tool' + i)); d.startViewTransition(f).finished.finally(() => tools.forEach((t) => t.style.removeProperty('view-transition-name')));
+    tools.forEach((t, i) => t.style.setProperty('view-transition-name', 'tool' + i)); document.documentElement.classList.add('filtering'); d.startViewTransition(f).finished.finally(() => { document.documentElement.classList.remove('filtering'); tools.forEach((t) => t.style.removeProperty('view-transition-name')); });
   }));
 </script>
 </Bench>

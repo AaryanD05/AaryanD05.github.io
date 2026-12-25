@@ -95,7 +95,7 @@ body:not(.p-home) main > .hero { border-radius: 26px 26px 0 0; }
 @media (max-width: 799px) { .nums.odd > :last-child { grid-column: 1 / -1; } }
 /* Points: a heading and a line each, in their own cell */
 .pts { margin-top: 24px; display: grid; gap: 26px 40px; }
-.pts > div { border-top: 2px solid var(--accent); padding-top: 14px; }
+.pts > div { position: relative; padding-top: 16px; } .pts > div::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent); transform-origin: left; }
 .pts dt { font-family: var(--display); font-weight: var(--wght); font-size: 22px; letter-spacing: calc(var(--track) * .6); line-height: 1.2; } .pts dd { margin-top: 6px; color: var(--muted); }
 @media (min-width: 640px) { .pts { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { .pts.three { grid-template-columns: repeat(3, 1fr); } .pts.four { grid-template-columns: repeat(4, 1fr); } }
 details.more { margin-top: 36px; border-block: 1px solid var(--line); }
@@ -122,7 +122,7 @@ details.more > :last-child { padding-bottom: 20px; }
 
 /* Screenshots: tall, already framed, so no white box behind them */
 .rail.shots { justify-content: safe center; } .rail.shots figure { flex: 0 0 62%; } .rail.shots .pic { aspect-ratio: var(--ar, 412 / 915); background: none; border-radius: 22px; } .rail.shots.app .pic { box-shadow: 0 0 0 1px var(--line); }
-@media (min-width: 800px) { .rail.shots { gap: 32px; justify-content: flex-start; } .rail.shots figure { flex: 0 1 270px; } }
+@media (min-width: 800px) { .rail.shots { gap: 32px; justify-content: center; } .rail.shots figure { flex: 0 1 270px; } }
 
 /* Two-column facts: what I saw, what I did */
 .pairs { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); } .pairs li { display: grid; gap: 2px 40px; padding: 16px 0; border-bottom: 1px solid var(--line); } .pairs b { font-weight: 700; } .pairs span { color: var(--muted); }
@@ -135,17 +135,18 @@ details.more > :last-child { padding-bottom: 20px; }
 
 /* Dock: jump between sections. Thumb-side on phones, top on desktop. The strip is scroll progress. */
 .dock { position: sticky; top: 0; z-index: 20; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line); }
-.dock ul { list-style: none; display: flex; gap: 4px; max-width: 1240px; margin: 0 auto; padding-inline: calc(var(--gut) - 12px); overflow-x: auto; scrollbar-width: none; }
+.dock ul { list-style: none; display: flex; gap: 4px; max-width: 1240px; margin: 0 auto; padding-inline: calc(var(--gut) - 12px); overflow-x: auto; scrollbar-width: none; position: relative; }
+.dock .mk { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); transition: transform .38s cubic-bezier(.3,.7,.2,1), width .38s cubic-bezier(.3,.7,.2,1); }
 .dock ul::-webkit-scrollbar { display: none; }
-.dock a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; white-space: nowrap; font-size: 15px; text-decoration: none; color: var(--muted); }
+.dock a { display: flex; align-items: center; min-height: 46px; padding: 0 12px; white-space: nowrap; font-size: 15px; text-decoration: none; color: var(--muted); transition: color .25s; }
 .dock a:hover { color: var(--ink); }
-.dock a[aria-current] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+.dock a[aria-current] { color: var(--ink); }
 .prog { display: flex; gap: 3px; height: 5px; }
-.prog i { flex: 1; background: var(--line); }
+.prog i { flex: 1; background: var(--line); transition: background .2s; }
 .p-simhud .prog { height: 7px; gap: 4px; padding: 0 4px; }
 .p-simhud .prog i { border-radius: 1px; } .p-simhud .prog i.on { background: #22E27A; } .p-simhud .prog i.on:nth-child(n+6) { background: #FF3D3D; } .p-simhud .prog i.on:nth-child(n+11) { background: #2F8BFF; }
 /* Everywhere else: one quiet line */
-body:not(.p-simhud) .prog { gap: 0; height: 3px; } body:not(.p-simhud) .prog i { background: transparent; } body:not(.p-simhud) .prog i.on { background: var(--accent); }
+body:not(.p-simhud) .prog { height: 3px; } body:not(.p-simhud) .prog i { display: none; } body:not(.p-simhud) .prog::before { content: ''; flex: 1; background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .12s linear; }
 @media (max-width: 799px) {
   .dock { position: fixed; inset: auto 0 0; border-bottom: 0; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   body:has(.dock) { padding-bottom: 58px; }
@@ -161,5 +162,19 @@ body:not(.p-simhud) .prog { gap: 0; height: 3px; } body:not(.p-simhud) .prog i {
 .next .disp { font-family: inherit; font-weight: 700; letter-spacing: -.03em; font-size: clamp(30px, 6vw, 72px); margin-block: 4px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; } .next .note { color: #fff; font-size: 17px; }
 @media (min-width: 800px) { .next { grid-template-columns: 220px 1fr; gap: 56px; } }
 
+/* Waiting to be scrolled to. Set and cleared by reveal.ts */
+.wait { opacity: 0; } @media print { .wait { opacity: 1; } }
+/* On wide screens the title hangs back a little as the hero leaves */
+@media (min-width: 800px) and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .hero .ht { animation: hang linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; } @keyframes hang { to { translate: 0 70px; opacity: .2; } } } }
+
+/* Between pages: the mat stays put, the old sheet drops away and the new one slides up onto it.
+   The object you clicked travels to its place on the next page (see the script in Bench.astro). */
 @view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3,.75,.2,1); }
+::view-transition-old(root) { animation: sheet-out .22s ease-in both; } ::view-transition-new(root) { animation: sheet-in .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(-14px); } } @keyframes sheet-in { from { opacity: 0; transform: translateY(56px); } }
+::view-transition-group(obj) { z-index: 5; animation-duration: .6s; } ::view-transition-old(obj), ::view-transition-new(obj) { height: 100%; object-fit: contain; animation-duration: .34s; }
+.dock { view-transition-name: dock; }
+/* Filtering the Projects page only moves the tools */
+.filtering::view-transition-old(root) { animation: none; display: none; } .filtering::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } @view-transition { navigation: none; } }
