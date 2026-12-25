@@ -1,0 +1,49 @@
+---
+// Arriving on a project. In the page itself, not a module, so it runs before the first paint and never waits on the network.
+// part="head" puts the object back where the last page left it, on a bare mat. part="end" slides the page up and flies the object home.
+import { things } from '../data/things';
+const { part } = Astro.props as { part: 'head' | 'end' };
+const slug = Astro.url.pathname.match(/\/work\/([\w-]+)/)?.[1] ?? '', { k = 1, ox = 0, oy = 0 } = things[slug] ?? {};
+---
+{slug && part === 'head' && <script is:inline define:vars={{ slug }}>
+  (() => {
+    const K = 'bench-go', d = document.documentElement; let n = null;
+    try { n = JSON.parse(sessionStorage.getItem(K) || 'null'); sessionStorage.removeItem(K); } catch { if (window.name.startsWith(K)) { try { n = JSON.parse(window.name.slice(K.length)); } catch {} window.name = ''; } }
+    if (!n || n.slug !== slug || Date.now() - n.t > 30000 || !d.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pic = null; d.classList.add('came', 'hold');
+    if (n.src) { pic = new Image(); pic.src = n.src; pic.alt = ''; pic.className = 'flyer'; pic.style.cssText = `left:${n.x}px;top:${n.y}px;height:${n.h}px`; d.append(pic); }
+    // whatever goes wrong, the page is never left hidden
+    window.benchGo = { n, pic, bail: setTimeout(() => { d.classList.remove('hold'); pic?.remove(); document.querySelectorAll('[data-landing], .dock').forEach((o) => { o.style.opacity = o.style.visibility = ''; }); }, 5000) };
+  })();
+</script>}
+{slug && part === 'end' && <script is:inline define:vars={{ k, ox, oy }}>
+  (() => {
+    const g = window.benchGo; if (!g) return;
+    const { n, pic } = g, d = document.documentElement, main = document.querySelector('main'), o = document.querySelector('.hero .phone, #tool, #bottle, .hero .mc, #scene'), EASE = 'cubic-bezier(.25,.8,.25,1)';
+    const nap = (ms) => new Promise((r) => setTimeout(r, ms)), cap = (p, ms) => Promise.race([p.catch(() => {}), nap(ms)]);
+    const spot = () => { const r = o.getBoundingClientRect(); return { x: r.left + r.width / 2 + ox * r.height, y: r.top + scrollY + r.height / 2 + oy * r.height, h: r.height * k }; };
+    const ready = new Promise((r) => { if (document.readyState !== 'loading') r(); else addEventListener('DOMContentLoaded', r); });
+    (async () => {
+      await cap(Promise.all([pic ? pic.decode() : 0, document.fonts.ready]), 400);
+      const dock = main.querySelector('.dock'), low = dock && getComputedStyle(dock).position === 'fixed'; if (low) dock.style.visibility = 'hidden';
+      let shown = !low; const bar = () => { if (shown) return; shown = true; dock.style.visibility = ''; dock.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 260, easing: EASE }); };
+      const to = pic && o && spot(), up = innerHeight - main.getBoundingClientRect().top;
+      d.classList.remove('hold'); d.classList.add('arrive');
+      const slide = main.animate([{ transform: `translateY(${up}px)` }, { transform: 'none' }], { duration: 460, easing: EASE }); let fly;
+      if (to) {
+        o.dataset.landing = ''; o.style.opacity = 0;
+        pic.style.cssText = `position:absolute;left:${to.x}px;top:${to.y}px;height:${to.h}px`;
+        fly = pic.animate([{ transform: `translate(${n.x - to.x}px, ${n.y - to.y}px) scale(${n.h / to.h})` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.4,.1,.2,1)' });
+      } else pic?.remove();
+      await slide.finished; d.classList.remove('arrive');
+      if (fly) {
+        await fly.finished;
+        // the picture stands in until the real one is up and running underneath
+        await cap(Promise.all([ready, ...[...o.querySelectorAll('img'), ...(o.matches('img') ? [o] : [])].filter((i) => i.loading !== 'lazy').map((i) => i.decode().catch(() => {}))]), 2500);
+        const now = spot(); if (Math.hypot(now.x - to.x, now.y - to.y) > 1) await pic.animate([{ transform: 'none' }, { transform: `translate(${now.x - to.x}px, ${now.y - to.y}px) scale(${now.h / to.h})` }], { duration: 140, easing: 'ease-out', fill: 'forwards' }).finished;
+        o.style.opacity = ''; bar(); await pic.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished; pic.remove();
+      }
+      bar(); clearTimeout(g.bail);
+    })();
+  })();
+</script>}

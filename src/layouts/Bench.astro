@@ -3,21 +3,13 @@
 import '../styles/bench.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title: string; description?: string; current?: 'home' | 'projects' | 'about'; theme?: 'home' | 'coil' | 'simhud' | 'latent' | 'capsule' | 'heinz' | 'valence' | 'restride' | 'wallport'; extraFonts?: string }
-const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', current = theme === 'home' ? 'home' : 'projects', extraFonts } = Astro.props;
+import Arrive from '../components/Arrive.astro';
+import fonts from '../data/fonts.json';
+interface Props { title: string; description?: string; current?: 'home' | 'projects' | 'about'; theme?: 'home' | 'coil' | 'simhud' | 'latent' | 'capsule' | 'heinz' | 'valence' | 'restride' | 'wallport' }
+const { title, description = 'Aaryan Dwivedi, product design student at DIDI. Design and prototyping across hardware and software.', theme = 'home', current = theme === 'home' ? 'home' : 'projects' } = Astro.props;
 // Each project uses the typeface of the product itself. Bricolage stays everywhere for the shared header and footer.
-const type = {
-  home: 'family=Geist:wght@400;600&family=Google+Sans+Flex:wght,ROND@700,100&family=Roboto:wght@400;500;700',
-  coil: 'family=Inter:wght@400;600;700',
-  simhud: 'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600',
-  latent: 'family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;600',
-  capsule: 'family=Google+Sans+Flex:wght,ROND@700,100&family=Roboto:wght@400;500;700',
-  heinz: 'family=Alegreya+Sans:wght@400;700;800',
-  valence: 'family=Rajdhani:wght@500;600&family=Geist:wght@400;600',
-  restride: 'family=Noto+Sans:wght@400;600;800',
-  wallport: 'family=Jost:wght@400;500;600',
-}[theme];
-const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&' + type + (extraFonts ? `&${extraFonts}` : '');
+// Hosted here, so no page waits on another server before it can show.
+const { css: faces, files } = fonts[theme];
 ---
 <!doctype html>
 <html lang="en">
@@ -36,15 +28,16 @@ const fonts = 'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1F6F5B" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${fonts}&display=swap`} />
+    {files.map((f) => <link rel="preload" as="font" type="font/woff2" href={f} crossorigin />)}
+    <style is:inline set:html={faces}></style>
+    <Arrive part="head" />
   </head>
   <body class={`p-${theme}`}>
     <a class="skip" href="#main">Skip to content</a>
     <Header current={current} />
     <main id="main"><slot /></main>
     <Footer />
+    <Arrive part="end" />
     <script>import '../scripts/rail'; import '../scripts/reveal'; import '../scripts/go';</script>
   </body>
 </html>

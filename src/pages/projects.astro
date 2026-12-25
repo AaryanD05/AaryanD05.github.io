@@ -1,34 +1,34 @@
 ---
 import Bench from '../layouts/Bench.astro';
-// t: a traced outline for cut-out images
-const work: { n: string; s: string; l: string; k: 'digital' | 'physical'; i: string; t?: string; inset?: string; alt: string }[] = [
-  { n: 'SimHUD', s: 'simhud', l: 'Live racing dash for Gran Turismo 7, with heart rate', k: 'digital', i: '/images/simhud-race-phone-landscape.jpg', alt: 'SimHUD dash on a landscape phone' },
-  { n: 'Coil', s: 'coil', l: 'A staple gun you wind, then press', k: 'physical', i: '/bench/coil.webp', t: '/bench/coil-trace.webp', inset: '-5.54% -5.14%', alt: 'Coil wind-up staple gun' },
-  { n: 'Capsule', s: 'capsule', l: 'An offline journal you search by meaning', k: 'digital', i: '/images/capsule-today.png', alt: 'Capsule Today screen' },
-  { n: 'Heinz-Assist', s: 'heinz-assist', l: 'A ketchup stand anyone can pour with. Best in class', k: 'physical', i: '/bench/ketchup.webp', t: '/bench/ketchup-trace.webp', inset: '-5.01% -8.57%', alt: 'AI-generated concept image of the red stand holding a ketchup bottle' },
-  { n: 'Latent', s: 'latent', l: 'A browser with friction by design', k: 'digital', i: '/images/latent-browsing.png', alt: 'Latent showing an article in its reading layout' },
-  { n: 'Valence', s: 'valence', l: 'A soda maker that suggests, and never steers', k: 'physical', i: '/images/valence-render1.jpg', alt: 'AI-generated render of Valence' },
-  { n: 'Restride', s: 'restride', l: 'A low-guilt scheduler with a quiet assistant', k: 'digital', i: '/images/restride-today.png', alt: 'Restride today view' },
-  { n: 'WallPort', s: 'wallport', l: 'A desk that folds into the wall', k: 'physical', i: '/images/wallport-final-3q.jpg', alt: 'WallPort wall-mounted fold-down desk' },
+import { things } from '../data/things';
+const work: { n: string; s: string; l: string; k: 'digital' | 'physical'; alt: string }[] = [
+  { n: 'SimHUD', s: 'simhud', l: 'Live racing dash for Gran Turismo 7, with heart rate', k: 'digital', alt: 'SimHUD dash on a landscape phone' },
+  { n: 'Coil', s: 'coil', l: 'A staple gun you wind, then press', k: 'physical', alt: 'Coil wind-up staple gun' },
+  { n: 'Capsule', s: 'capsule', l: 'An offline journal you search by meaning', k: 'digital', alt: 'Capsule notes screen' },
+  { n: 'Heinz-Assist', s: 'heinz-assist', l: 'A ketchup stand anyone can pour with. Best in class', k: 'physical', alt: 'AI-generated concept image of the red stand holding a ketchup bottle' },
+  { n: 'Latent', s: 'latent', l: 'A browser with friction by design', k: 'digital', alt: 'A chat with two shared links, from the Latent demo' },
+  { n: 'Valence', s: 'valence', l: 'A soda maker that suggests, and never steers', k: 'physical', alt: 'AI-generated render of Valence, seen from the front' },
+  { n: 'Restride', s: 'restride', l: 'A low-guilt scheduler with a quiet assistant', k: 'digital', alt: 'Restride day view' },
+  { n: 'WallPort', s: 'wallport', l: 'A desk that folds into the wall', k: 'physical', alt: 'WallPort with its desk folded down' },
 ];
 ---
 <Bench title="Projects | Aaryan Dwivedi" description="Digital and physical product design projects by Aaryan Dwivedi." current="projects">
 <section class="mat-bg board"><div class="wrap">
   <div class="hd"><h1>Projects</h1>
     <div class="keys" role="group" aria-label="Filter projects"><button class="key" type="button" data-f="all" aria-pressed="true">All 8</button><button class="key" type="button" data-f="digital" aria-pressed="false">Digital</button><button class="key" type="button" data-f="physical" aria-pressed="false">Physical</button></div></div>
-  <ul id="tools">{work.map((p, i) => <li data-k={p.k} style={`--tilt: ${[3, -2.5, 2, -3][i % 4]}deg`}><a href={`/work/${p.s}/`}>
-    <span class="bay"><span class="slot"><span class:list={['trace', p.t && 'img']} style={p.t && `--t: url(${p.t}); inset: ${p.inset}`}></span><img class:list={[p.t && 'cut']} src={p.i} alt={p.alt} /></span></span>
+  <ul id="tools">{work.map((p, i) => <li data-k={p.k} style={`--tilt: ${[3, -2.5, 2, -3][i % 4]}deg; --r: ${things[p.s].r > .1 ? 31 : 16}px; --a: ${things[p.s].w / things[p.s].h}`}><a href={`/work/${p.s}/`}>
+    <span class="bay"><span class="slot"><span class:list={['trace', things[p.s].t && 'img']} style={things[p.s].t && `--t: url(${things[p.s].t}); inset: ${things[p.s].inset}`}></span><picture>{things[p.s].small && <source media="(max-width: 799px)" srcset={things[p.s].small} />}<img data-fly src={things[p.s].src} width={things[p.s].w} height={things[p.s].h} alt={p.alt} /></picture></span></span>
     <span class="disp">{p.n}</span><span class="ln">{p.l}</span></a></li>)}</ul>
 </div></section>
 <style>
   .board { color: #fff; background-position: 0 -72px; padding-block: 34px 72px; min-height: 70vh; }
   .hd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 22px; } h1 { font-size: clamp(56px, 9vw, 128px); line-height: .95; } .hd .key[aria-pressed="false"] { color: #fff; }
   ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 44px 20px; margin-top: 48px; } a { display: block; text-decoration: none; }
-  .bay { height: 210px; display: flex; align-items: end; justify-content: center; padding: 14px; } .slot { position: relative; display: block; } .slot img { position: relative; max-width: 100%; max-height: 182px; width: auto; height: auto; border-radius: 10px; transition: transform .35s cubic-bezier(.2,.8,.2,1); box-shadow: 0 8px 14px -6px rgba(4,28,20,.6); } .slot img.cut { box-shadow: none; border-radius: 0; }
+  .bay { height: 210px; display: flex; align-items: end; justify-content: center; padding: 14px; } .slot { position: relative; display: block; width: min(100%, calc(var(--mh, 182px) * var(--a))); } .slot img { position: relative; display: block; width: 100%; height: auto; transition: transform .35s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 7px 7px rgba(4,28,20,.42)); }
   a:hover .slot img, a:focus-visible .slot img { transform: translate(6px, -12px) rotate(var(--tilt)); }
-  .trace { position: absolute; inset: -9px; border: 3px solid #fff; border-radius: 18px; opacity: .55; } .trace.img { border: 0; border-radius: 0; background: #fff; -webkit-mask: var(--t) center / 100% 100% no-repeat; mask: var(--t) center / 100% 100% no-repeat; }
+  .trace { position: absolute; inset: -9px; border: 3px solid #fff; border-radius: var(--r, 18px); opacity: .55; } .trace.img { border: 0; border-radius: 0; background: #fff; -webkit-mask: var(--t) center / 100% 100% no-repeat; mask: var(--t) center / 100% 100% no-repeat; }
   .disp { display: block; margin-top: 16px; font-size: clamp(24px, 2.6vw, 34px); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; } .ln { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
-  @media (min-width: 800px) { ul { grid-template-columns: repeat(4, 1fr); gap: 60px 32px; margin-top: 60px; } .bay { height: 330px; } .slot img { max-height: 300px; } }
+  @media (min-width: 800px) { ul { grid-template-columns: repeat(4, 1fr); gap: 60px 32px; margin-top: 60px; } .bay { height: 330px; } .slot { --mh: 300px; } }
 </style>
 <script>
   const btns = document.querySelectorAll<HTMLElement>('[data-f]'), tools = document.querySelectorAll<HTMLElement>('#tools li');

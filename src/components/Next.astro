@@ -1,9 +1,10 @@
 ---
-interface Props { href: string; name: string; line: string; img: string; w: number; h: number; wide?: boolean }
-const { href, name, line, img, w, h, wide } = Astro.props;
+import { things } from '../data/things';
+interface Props { slug: string; name: string; line: string }
+const { slug, name, line } = Astro.props, p = things[slug], wide = p.w > p.h * 1.5;
 ---
-<a class="next" href={href}>
+<a class="next" href={`/work/${slug}/`}>
   <span class="bed mat-bg" aria-hidden="true"></span>
-  <div class="slot" style={wide ? 'width: 100%' : 'width: min(100%, 150px)'}><img src={img} alt="" width={w} height={h} style="width: 100%; height: auto" loading="lazy" /></div>
+  <div class:list={['slot', p.t && 'cut']} style={`width: ${wide ? '100%' : 'min(100%, 150px)'}; --r: ${p.r}; --w: ${wide ? 220 : 150}px;${p.t ? ` --t: url(${p.t}); --in: ${p.inset}` : ''}`}><picture>{p.small && <source media="(max-width: 799px)" srcset={p.small} />}<img data-fly src={p.src} alt="" width={p.w} height={p.h} style="width: 100%; height: auto" loading="lazy" /></picture></div>
   <div><p>Next project</p><p class="disp">{name}</p><p class="note">{line}</p></div>
 </a>

@@ -24,7 +24,7 @@ const on = (id: 'projects' | 'about') => (current !== id ? undefined : path.star
 </style>
 <style is:global>
   /* The cutting mat: header, homepage bench, next-project strip */
-  .mat-bg { --g: rgba(255,255,255,.10); background-color: #1F6F5B;
+  .mat-bg, .hold body::before, .arrive body::before { --g: rgba(255,255,255,.10); background-color: #1F6F5B;
     background-image: linear-gradient(var(--g) 2px, transparent 2px), linear-gradient(90deg, var(--g) 2px, transparent 2px), linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
     background-size: calc(var(--s, 40px) * 5) calc(var(--s, 40px) * 5), calc(var(--s, 40px) * 5) calc(var(--s, 40px) * 5), var(--s, 40px) var(--s, 40px), var(--s, 40px) var(--s, 40px); }
 </style>

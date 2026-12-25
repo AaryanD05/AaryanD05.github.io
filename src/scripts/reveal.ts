@@ -28,8 +28,9 @@ if (!calm && 'IntersectionObserver' in window && 'animate' in Element.prototype)
       let n = 1; ks.forEach((k) => { if (near(k)) show(k, n++); else late.observe(k.closest<HTMLElement>('.rail') ?? k); });
     }
   }, { rootMargin: '0px 0px -14% 0px' });
+  const main = document.querySelector('main')!, slid = new DOMMatrix(getComputedStyle(main).transform).m42; // the page may still be sliding up
   document.querySelectorAll<HTMLElement>('main .sec, main .next, main .sum').forEach((s) => {
-    if (s.getBoundingClientRect().top < innerHeight * 0.9) return;
+    if (s.getBoundingClientRect().top - slid < innerHeight * 0.9) return;
     s.classList.add('unband'); parts(s).forEach((k) => { k.classList.add('wait'); waiting.add(k); }); arrive.observe(s);
   });
   const all = () => { document.querySelectorAll('.unband').forEach((s) => s.classList.remove('unband')); [...waiting].forEach((k) => show(k, 0, true)); };
