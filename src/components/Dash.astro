@@ -57,11 +57,21 @@ const tyres = [[71, 'g'], [65, 'cool'], [64, 'cool'], [70, 'g']] as const;
   .nohr.nofuel .scr { grid-template-areas: "lights lights lights lights" "lap delta pos lapn" "last gear speed speed" "best gear speed speed" "tyres gear speed speed"; }
   .nohr.nofuel .speed b { font-size: calc(var(--u) * 9); }
   @container (max-width: 420px) { .dash:not(.up) .c > small { display: none; } .dash:not(.up) .c.row > small { display: block; font-size: 2.2cqw; } }
-  /* upright: the same cells, gear first */
+  /* upright: read top down. Gear, speed and delta own the full width, lap times pair up, and the slow stuff sits low */
   .up { aspect-ratio: 700 / 1420; --u: 2.1cqw; }
-  .up .scr { grid-template: "lights lights" 2.6fr "gear gear" 23fr "delta speed" 13fr "lap lap" 10fr "last last" 7fr "best best" 7fr "pos lapn" 11fr "hr fuel" 14fr "tyres tyres" 14fr / 1fr 1fr; }
-  .up .gbox { --u: 2.1cqw; } .up .gear b { font-size: 19cqh; }
-  .up.nohr .scr { grid-template-areas: "lights lights" "gear gear" "delta speed" "lap lap" "last last" "best best" "pos lapn" "fuel fuel" "tyres tyres"; }
-  .up.nofuel .scr { grid-template-areas: "lights lights" "gear gear" "delta speed" "lap lap" "last last" "best best" "pos lapn" "hr hr" "tyres tyres"; }
-  .up.nohr.nofuel .scr { grid-template: "lights lights" 2.6fr "gear gear" 26fr "speed speed" 17fr "delta delta" 13fr "lap lap" 10fr "last last" 7fr "best best" 7fr "pos lapn" 11fr "tyres tyres" 13fr / 1fr 1fr; }
+  .up .scr { gap: 1.5cqw; padding: 2.4cqw; grid-template: "lights lights" 3.5fr "gear gear" 28fr "speed speed" 13fr "delta delta" 12fr "lap last" 6.5fr "lap best" 6.5fr "pos lapn" 8.5fr "hr fuel" 11fr "tyres tyres" 12fr / 1fr 1fr; }
+  .up .c { padding: 1.6cqw 2.6cqw; border-radius: 1.6cqw; } .up .lights { padding: 0; gap: 1cqw; }
+  .up .c > small { font-size: 3.6cqw; }
+  .up .gbox { grid-template-columns: 3.4cqw 1fr 3.4cqw; gap: 1.5cqw; } .up .gear { padding: 0; } .up .gear b { font-size: 29cqh; line-height: .8; transform: translateY(-.045em); } .up .tcl { top: 4%; right: 3%; font-size: 4cqw; }
+  .up .speed b { font-size: 11cqh; line-height: .8; } .up .speed b small { font-size: .36em; }
+  .up .speed > small { position: absolute; top: 2cqw; left: 2.6cqw; } .up .speed > small:last-child { left: auto; right: 2.6cqw; font-variant-numeric: tabular-nums; }
+  .up .delta { gap: 1.4cqw; } .up .delta b { font-size: 6cqh; line-height: .9; } .up .bar { max-height: none; }
+  .up .lap { gap: 1.4cqw; } .up .lap b { font-size: 11.4cqw; } .up .row b { font-size: 7.6cqw; }
+  .up .pos b, .up .lapn b { font-size: 10cqw; }
+  .up .hr b, .up .fuel b { font-size: 9.6cqw; line-height: .9; } .up .zones { height: 1.3cqw; }
+  .up .tyres { flex-direction: row; align-items: center; gap: 3cqw; } .up .tyres > small { width: 13cqw; line-height: 1.25; } .up .tyres div { align-self: stretch; gap: 1.2cqw; } .up .tyres i { font-size: 5.6cqw; border-radius: 1cqw; }
+  .up.nohr .scr { grid-template-areas: "lights lights" "gear gear" "speed speed" "delta delta" "lap last" "lap best" "pos lapn" "fuel fuel" "tyres tyres"; }
+  .up.nofuel .scr { grid-template-areas: "lights lights" "gear gear" "speed speed" "delta delta" "lap last" "lap best" "pos lapn" "hr hr" "tyres tyres"; }
+  .up.nohr.nofuel .scr { grid-template: "lights lights" 3.5fr "gear gear" 32fr "speed speed" 20fr "delta delta" 12fr "lap last" 6.5fr "lap best" 6.5fr "pos lapn" 8.5fr "tyres tyres" 12fr / 1fr 1fr; }
+  .up.nohr.nofuel .gear b { font-size: 33cqh; } .up.nohr.nofuel .speed b { font-size: 17cqh; }
 </style>
